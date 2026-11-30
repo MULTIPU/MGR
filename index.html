@@ -998,64 +998,7 @@ body.light-mode .mrg-v57-billboard{background:linear-gradient(145deg,#f8f6ef,#dc
 @media(max-width:650px){.mrg-v57-billboard-wrap{margin-top:12px}.mrg-v57-billboard{width:min(94vw,500px);padding:7px;border-radius:14px}.mrg-v57-overlay{left:9px;right:9px;bottom:9px}.mrg-v57-caption{font-size:.88rem}.mrg-v57-pole{height:68px;width:15px}.mrg-v57-pole:before,.mrg-v57-pole:after{width:74px;height:10px;bottom:-13px}.mrg-v57-adpanel{width:min(94vw,500px)}}
 </style>
 
-<style id="mrg-v58-profile-css">
-#mrgProfileModal{width:min(620px,94vw)!important;max-height:min(92vh,900px)!important;overflow:auto!important;padding:0!important;border:1px solid rgba(216,180,95,.28)!important;border-radius:26px!important;background:linear-gradient(160deg,#11132a 0%,#090b19 62%,#100b20 100%)!important;box-shadow:0 28px 90px rgba(0,0,0,.58),0 0 45px rgba(126,75,197,.12)!important;scrollbar-width:thin}
-#mrgProfileModal>.modal-close{z-index:8;top:13px;right:14px;width:38px;height:38px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(8,8,20,.56);color:#f7e8bc;backdrop-filter:blur(12px)}
-.mrg-profile-hero{position:relative;margin:-1px -1px 0;padding-bottom:12px;overflow:hidden}
-.mrg-profile-cover{height:142px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 125%,rgba(216,180,95,.36),transparent 48%),radial-gradient(ellipse at 82% 20%,rgba(138,79,224,.42),transparent 38%),linear-gradient(120deg,#15142d,#0a0c1d 55%,#21133a)}
-.mrg-profile-cover:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.06) 48%,transparent 70%);transform:translateX(-100%);animation:mrgProfileSheen 9s ease-in-out infinite}
-.mrg-profile-cover:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(243,217,140,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(243,217,140,.055) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(180deg,black,transparent)}
-.mrg-profile-cover-mark{position:absolute;right:22px;top:24px;color:rgba(243,217,140,.17);font:700 2.4rem 'Cormorant Garamond',serif;letter-spacing:.28em}
-.mrg-profile-orbit{position:absolute;display:block;border:1px solid rgba(243,217,140,.18);border-radius:50%;transform:rotate(-24deg)}
-.mrg-profile-orbit-one{width:230px;height:90px;right:12%;top:28px}
-.mrg-profile-orbit-two{width:290px;height:120px;right:4%;top:13px;transform:rotate(28deg)}
-.mrg-profile-head{position:relative;display:flex;align-items:flex-end;gap:15px;margin:-48px 18px 0;z-index:2}
-.mrg-profile-avatar-wrap{position:relative;flex:0 0 auto}
-.mrg-profile-avatar{width:104px;height:104px;border-radius:29px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#30204d,#10152d 62%,#c79d50);border:3px solid #121327;box-shadow:0 0 0 1px rgba(243,217,140,.65),0 12px 32px rgba(0,0,0,.4);color:#f3d98c;font-size:2rem;font-weight:900;position:relative}
-.mrg-profile-avatar img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
-.mrg-avatar-edit{position:absolute;right:-5px;bottom:-5px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f3d98c,#bd8c36);border:3px solid #111327;color:#171020;font-size:1.1rem;font-weight:900;cursor:pointer;box-shadow:0 5px 16px rgba(0,0,0,.32);transition:transform .2s ease,filter .2s ease}
-.mrg-avatar-edit:hover{transform:rotate(-12deg) scale(1.08);filter:brightness(1.08)}
-.mrg-profile-heading-copy{min-width:0;padding-bottom:7px}
-.mrg-profile-eyebrow{font-size:.58rem;font-weight:900;letter-spacing:.16em;color:#c9a85d}
-.mrg-profile-heading-copy h2{margin:4px 0 1px!important;font:700 clamp(1.3rem,4vw,1.75rem) 'Cormorant Garamond',serif!important;color:#fff1c9!important;line-height:1.05}
-.mrg-profile-heading-copy .modal-tag{margin:4px 0 0!important;color:#b8b2ca!important;font-size:.68rem}
-#mrgProfileGuest,#mrgProfileMember{width:100%;padding:0 17px 18px;box-sizing:border-box}
-.mrg-profile-card,.mrg-profile-section{padding:17px;border:1px solid rgba(216,180,95,.17);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));margin-top:11px;box-shadow:0 10px 30px rgba(0,0,0,.12);box-sizing:border-box;width:100%;text-align:left}
-.mrg-profile-card-title{display:flex;align-items:center;gap:10px;margin:0 0 15px}
-.mrg-profile-card-title strong{display:block;color:#f4e4bb;font-size:.9rem}
-.mrg-profile-card-title small{display:block;color:#aaa6bb;font-size:.65rem;margin-top:2px}
-.mrg-profile-section-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;color:#f3d98c;background:rgba(216,180,95,.1);border:1px solid rgba(216,180,95,.22)}
-.mrg-profile-card label:not(.mrg-photo-range){display:flex;flex-direction:column;gap:6px;font-size:.68rem;font-weight:750;color:#c5c0d0;margin-bottom:12px}
-.mrg-profile-card input:not([type=range]):not([type=file]),.mrg-profile-card select{width:100%;box-sizing:border-box;padding:12px 13px;border-radius:12px;border:1px solid rgba(216,180,95,.18);background:rgba(7,9,23,.72);color:#f5f0e5;font:500 .78rem Manrope,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
-.mrg-profile-card input:focus,.mrg-profile-card select:focus{border-color:rgba(243,217,140,.72);box-shadow:0 0 0 3px rgba(216,180,95,.09)}
-.mrg-profile-card input:read-only{opacity:.68}
-.mrg-profile-card select option{background:#101326;color:#fff}
-.mrg-profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0 14px}
-.mrg-profile-grid>div{padding:12px;border-radius:13px;background:rgba(9,11,26,.62);border:1px solid rgba(255,255,255,.07)}
-.mrg-profile-grid small{display:block;color:#918da5;font-size:.56rem;letter-spacing:.1em;font-weight:900}
-.mrg-profile-grid strong{display:block;margin-top:5px;color:#f3d98c;font-size:.76rem;overflow-wrap:anywhere}
-.mrg-profile-section h3{margin:0;color:#f3d98c;font:700 1.1rem 'Cormorant Garamond',serif}
-.mrg-profile-section .modal-note,.mrg-profile-card .modal-note{color:#aaa6bb;text-align:left;font-size:.68rem;line-height:1.55}
-.mrg-profile-hint{font-size:.64rem;color:#aaa6bb;margin:-5px 0 10px;line-height:1.5}
-.mrg-profile-photo-input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
-.mrg-profile-photo-tools{margin:10px 0 0;padding:13px 14px;border:1px solid rgba(138,79,224,.28);border-radius:16px;background:linear-gradient(135deg,rgba(138,79,224,.12),rgba(216,180,95,.06))}
-.mrg-profile-photo-tools[hidden]{display:none!important}
-.mrg-photo-tool-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.mrg-photo-tool-head strong{color:#f2e4c3;font-size:.78rem}
-.mrg-photo-remove{border:0;background:none;color:#e7b7bb;font-size:.65rem;font-weight:800;cursor:pointer}
-.mrg-profile-photo-tools p{margin:5px 0 10px;color:#a9a4b9;font-size:.62rem;line-height:1.45}
-.mrg-photo-range{display:grid;grid-template-columns:105px 1fr;align-items:center;gap:10px;color:#d4cde0;font-size:.65rem;margin-top:8px}
-.mrg-photo-range input{width:100%;accent-color:#d8b45f}
-.mrg-profile-save{width:100%;display:flex!important;justify-content:space-between!important;align-items:center;padding:13px 16px!important;border-radius:13px!important;font-weight:900!important;box-shadow:0 8px 22px rgba(216,180,95,.14)}
-.mrg-profile-save span:last-child{font-size:1.2rem;transition:transform .2s}.mrg-profile-save:hover span:last-child{transform:translateX(4px)}
-.mrg-promotion-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.mrg-promotion-status{margin-top:10px;font-size:.7rem;color:#aaa6bb}
-.mrg-promotion-status .mrg-app-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-.mrg-profile-account-actions{display:flex;justify-content:flex-end}
-@keyframes mrgProfileSheen{0%,55%,100%{transform:translateX(-100%)}75%{transform:translateX(100%)}}
-@media(max-width:520px){#mrgProfileModal{width:96vw!important;border-radius:22px!important}.mrg-profile-cover{height:125px}.mrg-profile-head{margin:-43px 14px 0;gap:12px}.mrg-profile-avatar{width:88px;height:88px;border-radius:24px}.mrg-profile-heading-copy h2{font-size:1.35rem!important}#mrgProfileGuest,#mrgProfileMember{padding:0 12px 14px}.mrg-profile-card,.mrg-profile-section{padding:14px}.mrg-profile-grid,.mrg-promotion-actions{grid-template-columns:1fr}.mrg-photo-range{grid-template-columns:85px 1fr}}
-@media(prefers-reduced-motion:reduce){.mrg-profile-cover:before,.mrg-profile-avatar img{animation:none!important;transition:none!important}}
-</style>
+
 <style id="mgr-journey-css">
 #pageJourney{padding:0!important;display:block!important;overflow:hidden!important;background:#07050f}
 #jTrack{height:100%;position:relative}
@@ -1146,10 +1089,64 @@ body.light-mode .mrg-v57-billboard{background:linear-gradient(145deg,#f8f6ef,#dc
 .mgr-board-tabs,.mgr-challenge-tabs{display:flex;gap:7px;overflow-x:auto;padding:12px 0 10px;scrollbar-width:none}.mgr-board-tabs button,.mgr-challenge-tabs button{flex:0 0 auto;border:1px solid rgba(255,255,255,.1);border-radius:99px;background:rgba(255,255,255,.035);color:#bcb6ca;padding:8px 11px;font-size:.63rem;font-weight:800}.mgr-board-tabs button.active,.mgr-challenge-tabs button.active{background:rgba(216,180,95,.14);border-color:rgba(216,180,95,.55);color:#f3d98c}.mgr-board-feed{display:grid;gap:8px}.mgr-board-empty{padding:16px;border:1px dashed rgba(216,180,95,.2);border-radius:13px;text-align:center;color:#a9a4b9;font-size:.7rem}.mgr-notice-item{padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:13px;background:rgba(255,255,255,.035)}.mgr-notice-meta{display:flex;justify-content:space-between;gap:8px;color:#a9a4b9;font-size:.58rem}.mgr-notice-item h3{margin:6px 0 4px;color:#f2dfb2;font-size:.82rem}.mgr-notice-item p{margin:0;color:#c2bdcc;font-size:.68rem;line-height:1.5;white-space:pre-wrap}.mgr-notice-status{font-size:.55rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#d8b45f}.mgr-board-admin{margin-top:13px;padding:13px;border:1px solid rgba(216,180,95,.2);border-radius:14px;background:rgba(0,0,0,.18)}.mgr-board-admin[hidden]{display:none}.mgr-board-admin-title{color:#f3d98c;font-size:.76rem;font-weight:900;margin-bottom:10px}.mgr-board-admin-title small{display:block;color:#aaa6bb;font-size:.58rem;font-weight:500;margin-top:3px}.mgr-board-admin label{display:flex;flex-direction:column;gap:5px;color:#c8c1d3;font-size:.62rem;font-weight:750;margin:8px 0}.mgr-board-admin input,.mgr-board-admin select,.mgr-board-admin textarea{width:100%;box-sizing:border-box;border:1px solid rgba(216,180,95,.2);border-radius:9px;background:#0a0d20;color:#f5f0e5;padding:9px;font:500 .7rem Manrope,sans-serif}.mgr-board-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mgr-board-admin #mgrNoticeAdminStatus{font-size:.63rem;color:#b8d8bd}.mgr-challenge-heading{align-items:flex-end}.mgr-challenge-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mgr-challenge-card{padding:12px;border:1px solid rgba(216,180,95,.15);border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}.mgr-challenge-card strong{display:block;color:#f1dfb5;font-size:.75rem}.mgr-challenge-card span{display:block;margin-top:4px;color:#aaa6bb;font-size:.6rem;line-height:1.45}.mgr-challenge-foot{grid-column:1/-1;color:#9993aa;font-size:.59rem;padding:3px 2px}
 @media(max-width:520px){.mgr-live-board,.mgr-challenge-hub{padding:13px;border-radius:17px;margin:13px auto 17px}.mgr-board-form-grid,.mgr-challenge-content{grid-template-columns:1fr}.mgr-challenge-foot{grid-column:auto}.mgr-board-head h2,.mgr-challenge-heading h2{font-size:1.35rem}}
 /* Make the profile's identity header unmistakable on the first screen. */
-#mrgProfileModal .mrg-profile-hero{padding-bottom:15px;background:linear-gradient(180deg,rgba(18,16,38,.3),rgba(9,11,25,.0))}#mrgProfileModal .mrg-profile-cover{height:174px}#mrgProfileModal .mrg-profile-head{margin-top:-55px}#mrgProfileModal .mrg-profile-heading-copy{padding-bottom:9px}#mrgProfileModal .mrg-profile-card{margin-top:8px}
-@media(max-width:520px){#mrgProfileModal .mrg-profile-cover{height:154px}}
 </style>
 
+<style id="mgr-studio-css">
+/* profile */
+#mrgProfileModal{width:min(560px,94vw)!important;max-height:92dvh;overflow:auto;padding:0!important;border-radius:26px!important;background:linear-gradient(170deg,#141733,#0a0c1c)!important;border:1px solid rgba(216,180,95,.3)!important;scrollbar-width:thin}
+#mrgProfileModal>.modal-close{z-index:5;background:rgba(8,8,20,.6);border-radius:50%}
+.pf-cover{height:120px;position:relative;background:radial-gradient(ellipse at 20% 120%,rgba(216,180,95,.4),transparent 55%),radial-gradient(ellipse at 85% 0,rgba(138,79,224,.5),transparent 50%),#0f1128}
+.pf-cover:after{content:"";position:absolute;inset:0;opacity:.18;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49'%3E%3Cpath d='M14 2l12 7v14l-12 7-12-7V9zM0 28l12 7v14M28 28l-12 7' fill='none' stroke='%23f3d98c' stroke-width='1'/%3E%3C/svg%3E")}
+.pf-cover span{position:absolute;right:18px;bottom:10px;font:700 1.4rem 'Cormorant Garamond',serif;letter-spacing:.3em;color:rgba(243,217,140,.35)}
+.pf-head{text-align:center;padding:0 16px 6px}
+.pf-hexw{position:relative;width:116px;margin:-62px auto 8px;filter:drop-shadow(0 8px 18px rgba(216,180,95,.35))}
+.pf-hex{width:116px;height:132px;padding:4px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(135deg,#f3d98c,#a37dfc 60%,#d8b45f)}
+.pf-hex-in{width:100%;height:100%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#12152c;display:grid;place-items:center;overflow:hidden;font:700 2.8rem Georgia,serif;color:#f3d98c}
+.pf-hex-in img{width:100%;height:100%;object-fit:cover}
+.pf-cam{position:absolute;right:-4px;bottom:8px;width:38px;height:42px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(135deg,#f3d98c,#d8b45f);cursor:pointer;font-size:1rem}
+.pf-head h2{margin:2px 0;font:700 1.45rem 'Cormorant Garamond',serif;color:#f3d98c;word-break:break-word}
+.pf-role{margin:0 0 6px;color:var(--muted);font-size:.78rem}
+.pf-chip{display:inline-block;padding:4px 12px;border-radius:99px;font-size:.7rem;font-weight:700;border:1px solid var(--glass-border);background:var(--glass)}
+.pf-chip.ok{color:#9be8be;border-color:#6fd39a}.pf-chip.wait{color:#f3d98c;border-color:#d8b45f}.pf-chip.no{color:#f0a0a0;border-color:#e07a7a}
+.pf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 16px}
+.pf-stats div{padding:10px 6px;border-radius:14px;text-align:center;background:var(--glass);border:1px solid var(--glass-border)}
+.pf-stats small{display:block;font-size:.58rem;letter-spacing:.14em;color:var(--muted)}.pf-stats strong{font-size:.82rem;color:#f3d98c}
+.pf-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
+#mrgProfileModal .modal-note{padding:0 16px}
+.pf-card{display:none;margin:10px 16px;padding:14px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-border)}.pf-card.open{display:block;animation:fxRise .35s both}
+.pf-card label{display:block;font-size:.72rem;color:var(--muted);margin-top:8px}
+.pf-card input,.pf-card select{width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1px solid var(--glass-border);background:#0c0e20;color:var(--text)}
+.mrg-profile-hint{font-size:.7rem;color:var(--muted);margin:4px 0}.mrg-photo-tool-head{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.mrg-photo-remove{background:none;border:0;color:#f0a0a0;font-size:.72rem;min-width:0;min-height:0}.mrg-profile-save{width:100%;margin-top:12px}
+.mrg-profile-section{margin:12px 16px;padding:12px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-border)}.mrg-profile-section h3{margin:0 0 4px;font-size:.9rem;color:#f3d98c}
+.mrg-promotion-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mrg-promotion-status{margin-top:10px;font-size:.7rem;color:#aaa6bb}.mrg-app-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--glass-border)}
+.mrg-profile-account-actions{background:none;border:0;text-align:center}
+/* hub */
+#mgrHubScrim{position:fixed;inset:0;z-index:899;background:rgba(5,4,12,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
+#mgrHub{position:fixed;left:50%;bottom:0;z-index:900;width:min(560px,100vw);max-height:80dvh;overflow:auto;transform:translate(-50%,105%);padding:8px 14px calc(18px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;border:1px solid var(--glass-border);background:linear-gradient(180deg,#181b38,#0a0c1d);transition:transform .38s cubic-bezier(.2,.9,.2,1)}
+#mgrHub.open{transform:translate(-50%,0)}#mgrHubScrim.open{opacity:1;pointer-events:auto}
+#mgrHub:before{content:"";display:block;width:42px;height:4px;border-radius:4px;margin:2px auto 8px;background:var(--glass-border)}
+.hub-t{display:flex;justify-content:space-between;align-items:center}.hub-t b{font:700 1.2rem 'Cormorant Garamond',serif;color:#f3d98c}.hub-t button{background:none;border:0;color:var(--muted);font-size:1.4rem;min-width:0}
+.hub-s{margin:12px 2px 6px;font-size:.62rem;letter-spacing:.18em;color:var(--gold-2)}
+.hub-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hub-i{display:flex;gap:9px;align-items:center;padding:10px;min-height:0;border-radius:14px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text);text-align:left;cursor:pointer}
+.hub-i:hover{border-color:var(--gold-2);transform:translateY(-2px)}.hub-i i{font-style:normal;font-size:1.3rem}.hub-i b{display:block;font-size:.78rem}.hub-i small{display:block;font-size:.62rem;color:var(--muted)}
+/* billboard studio */
+#bbStudio{width:min(560px,94vw)!important;max-height:90dvh;overflow:auto}
+.bb-frame{position:relative;aspect-ratio:1/1;width:min(100%,260px);margin:10px auto 4px;border:3px solid rgba(232,203,130,.82);border-radius:16px;overflow:hidden;background:#0c0d1f;display:grid;place-items:center;color:var(--muted);font-size:.8rem}
+.bb-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bb-cap{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(5,4,12,.9));font-size:.78rem;color:#fff}.bb-cap b{display:block;font-size:.6rem;letter-spacing:.18em;color:#f3d98c}
+.bb-badge{display:block;text-align:center;font-size:.62rem;letter-spacing:.2em;color:#f3d98c}.bb-nav{display:flex;justify-content:center;align-items:center;gap:12px;font-size:.75rem}.bb-nav button{min-width:0;min-height:0;padding:4px 12px;border-radius:99px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text)}
+.bb-row{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;margin:8px 0;padding:8px;border-radius:12px;background:var(--glass);border:1px solid var(--glass-border)}
+.bb-row img{width:48px;height:48px;object-fit:cover;border-radius:8px}.bb-row input{width:100%;margin:2px 0;padding:6px 8px;border-radius:8px;border:1px solid var(--glass-border);background:#0c0e20;color:var(--text);font-size:.74rem}
+.bb-row div:last-child{display:flex;gap:4px}.bb-row button{min-width:0;min-height:0;padding:4px 8px;border-radius:8px;border:1px solid var(--glass-border);background:none;color:var(--text)}
+.bb-add,.bb-act button{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:99px;border:1px dashed var(--gold-2);color:#f3d98c;cursor:pointer;font-size:.8rem}
+.bb-act{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bb-act button{border-style:solid;background:var(--glass)}.bb-act .gold{background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#07050f;font-weight:700;border:0}
+#bbManage{min-width:0}
+.pf-cover{transition:height .35s}.pf-cover.vid{height:190px}.pf-cover.vid:after{display:none}
+.pf-cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf-cover.vid:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 55%,rgba(10,12,28,.85))}
+.pf-cover span{z-index:1}.pf-cvbtn{position:absolute;left:12px;bottom:10px;z-index:2;padding:6px 12px;border-radius:99px;background:rgba(8,8,20,.62);border:1px solid rgba(243,217,140,.5);font-size:.72rem;color:#f3d98c;cursor:pointer;backdrop-filter:blur(6px)}.pf-cv-duration-wrap{position:absolute;right:12px;bottom:10px;z-index:3;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:99px;background:rgba(8,8,20,.72);border:1px solid rgba(243,217,140,.42);color:#f3d98c;font-size:.68rem;backdrop-filter:blur(8px)}.pf-cv-duration-wrap select{border:0;background:transparent;color:#fff;font:600 .7rem Manrope, sans-serif;outline:none}.pf-cv-duration-wrap option{background:#111327;color:#fff}.pf-cv-duration-wrap[style*="display:none"]{display:none!important}
+</style>
 </head>
 <body>
 <!-- V29 RANKING BADGES MEDALS + V25 EXTRACTED MULTIVERSE CALENDAR PAYLOAD -->
@@ -1618,7 +1615,7 @@ body.light-mode .mrg-v57-billboard{background:linear-gradient(145deg,#f8f6ef,#dc
 <svg viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg><span>Comments</span>
 </button>
 <button class="bn-item bn-post" id="bnPost" type="button">
-<svg viewbox="0 0 24 24"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg><span>Post</span>
+<svg viewbox="0 0 24 24"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg><span>Create</span>
 </button>
 <button class="bn-item" data-open="notifyDrop" type="button">
 <svg viewbox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6v3.2c0 .6-.2 1.2-.6 1.7L4 15.5c-.6.8 0 2 1 2h14c1 0 1.6-1.2 1-2l-1.4-2.6a2.8 2.8 0 0 1-.6-1.7V8a6 6 0 0 0-6-6z"></path></svg><span>Alerts</span>
@@ -1635,35 +1632,26 @@ body.light-mode .mrg-v57-billboard{background:linear-gradient(145deg,#f8f6ef,#dc
 <button class="mrg-v23-post-option" data-post-type="image" type="button"><span class="ico">📷</span>Image / Photo</button>
 </div>
 <!-- V58 — Unified user/staff/admin profile -->
-<div class="modal" id="mrgProfileModal" aria-hidden="true" role="dialog" aria-labelledby="mrgProfileHeading"><button class="modal-close" data-close="" type="button" aria-label="Close profile">×</button><div class="mrg-profile-hero">
-  <div class="mrg-profile-cover"><span class="mrg-profile-orbit mrg-profile-orbit-one"></span><span class="mrg-profile-orbit mrg-profile-orbit-two"></span><span class="mrg-profile-cover-mark">MGR</span></div>
-  <div class="mrg-profile-head">
-    <div class="mrg-profile-avatar-wrap">
-      <div class="mrg-profile-avatar" id="mrgProfileAvatar" aria-label="Profile picture">M</div>
-      <label class="mrg-avatar-edit" for="mrgProfilePhotoInput" aria-label="Add or change profile photo" title="Add or change photo">✎</label>
-    </div>
-    <div class="mrg-profile-heading-copy"><span class="mrg-profile-eyebrow">YOUR MULTIVERSE IDENTITY</span><h2 id="mrgProfileHeading">My MGR Profile</h2><p class="modal-tag" id="mrgProfileRoleLabel">MGR Profile</p></div>
-  </div>
-</div>
+<div class="modal" id="mrgProfileModal" aria-hidden="true" role="dialog" aria-labelledby="mrgProfileHeading"><button class="modal-close" data-close="" type="button" aria-label="Close profile">×</button>
+<div class="pf-cover" id="pfCover"><video id="pfCoverVid" muted loop playsinline preload="metadata" hidden></video><span>MGR</span><label class="pf-cvbtn" id="pfCvBtn" for="pfCoverInput" style="display:none">🎬 Add cover video</label><label class="pf-cv-duration-wrap" id="pfCvDurationWrap" style="display:none"><span>Clip</span><select id="pfCoverDuration" aria-label="Cover video duration"><option value="2">2 sec</option><option value="3" selected>3 sec</option><option value="4">4 sec</option></select></label><input id="pfCoverInput" type="file" accept="video/*" hidden></div>
+<div class="pf-head"><div class="pf-hexw"><div class="pf-hex"><div class="pf-hex-in" id="mrgProfileAvatar" aria-label="Profile picture">M</div></div><label class="pf-cam mrg-avatar-edit" for="mrgProfilePhotoInput" title="Add or change photo" aria-label="Add or change profile photo">📷</label></div>
+<h2 id="mrgProfileHeading">My MGR Profile</h2><p class="pf-role" id="mrgProfileRoleLabel">MGR Profile</p><span class="pf-chip" id="mrgProfileMembership" hidden></span></div>
 <div id="mrgProfileGuest" style="display:none"><div class="mrg-profile-card"><p class="modal-note">You are browsing MGR as a guest. Sign in or register to get your own profile — available to individuals, students, teachers, schools, organisations and companies.</p><div class="mrg-promotion-actions"><button class="pill pill-gold" id="mrgProfileGuestSignIn" type="button">🔐 Sign In</button><button class="pill pill-ghost" id="mrgProfileGuestRegister" type="button">📝 Register</button></div></div></div>
 <div id="mrgProfileMember" style="display:none">
-<input id="mrgProfilePhotoInput" class="mrg-profile-photo-input" type="file" accept="image/*">
-<div class="mrg-profile-photo-tools" id="mrgProfilePhotoTools" hidden>
-  <div class="mrg-photo-tool-head"><strong>Profile photo</strong><button type="button" class="mrg-photo-remove" id="mrgProfilePhotoRemove">Remove photo</button></div>
-  <p>Adjust the framing, then save your profile. MGR automatically optimises the image for faster loading.</p>
-  <label class="mrg-photo-range">Zoom <input id="mrgProfilePhotoZoom" type="range" min="1" max="2.2" step=".05" value="1"></label>
-  <label class="mrg-photo-range">Vertical position <input id="mrgProfilePhotoY" type="range" min="0" max="100" step="1" value="50"></label>
-</div>
-<div class="mrg-profile-card">
-  <div class="mrg-profile-card-title"><span class="mrg-profile-section-icon">✦</span><div><strong>Personal details</strong><small>Keep your MGR identity up to date</small></div></div>
-  <label>Display name<input id="mrgProfileName" type="text" maxlength="80" autocomplete="name" placeholder="How should we address you?"></label>
-  <label>Email address<input id="mrgProfileEmail" type="email" readonly></label>
-  <label>Account type<select id="mrgProfileType"></select></label>
-  <p class="mrg-profile-hint" id="mrgProfileTypeHint"></p>
-  <div class="mrg-profile-extra" id="mrgProfileExtra"></div>
-  <div class="mrg-profile-grid"><div><small>ACCOUNT TYPE</small><strong id="mrgProfileAccountType">Regular user</strong></div><div><small>ACCESS ROLE</small><strong id="mrgProfileAccessRole">Member</strong></div></div>
-  <button class="pill pill-gold mrg-profile-save" id="mrgProfileSave" type="button"><span>Save profile</span><span aria-hidden="true">→</span></button>
-  <p class="modal-note" id="mrgProfileStatus" aria-live="polite"></p>
+<input id="mrgProfilePhotoInput" type="file" accept="image/*" hidden>
+<div class="pf-stats"><div><small>ACCOUNT</small><strong id="mrgProfileAccountType">Regular user</strong></div><div><small>ROLE</small><strong id="mrgProfileAccessRole">Member</strong></div><div><small>SPORTS</small><strong id="pfSports">0</strong></div></div>
+<div class="pf-actions"><button class="pill pill-gold" id="pfEdit" type="button">✎ Edit profile</button><button class="pill pill-ghost" id="pfCreate" type="button">＋ Create &amp; manage</button></div>
+<p class="modal-note" id="mrgProfileStatus" aria-live="polite"></p>
+<div class="pf-card" id="pfCard">
+<label>Display name<input id="mrgProfileName" type="text" maxlength="80" autocomplete="name" placeholder="How should we address you?"></label>
+<label>Email address<input id="mrgProfileEmail" type="email" readonly></label>
+<label>Account type<select id="mrgProfileType"></select></label>
+<p class="mrg-profile-hint" id="mrgProfileTypeHint"></p>
+<div class="mrg-profile-extra" id="mrgProfileExtra"></div>
+<div class="mrg-profile-photo-tools" id="mrgProfilePhotoTools" hidden><div class="mrg-photo-tool-head"><strong>Photo framing</strong><button type="button" class="mrg-photo-remove" id="mrgProfilePhotoRemove">Remove photo</button></div>
+<label>Zoom <input id="mrgProfilePhotoZoom" type="range" min="1" max="2.2" step=".05" value="1"></label><label>Vertical position <input id="mrgProfilePhotoY" type="range" min="0" max="100" step="1" value="50"></label></div>
+<button type="button" class="mrg-photo-remove" id="pfCoverRemove" hidden>Remove cover video</button>
+<button class="pill pill-gold mrg-profile-save" id="mrgProfileSave" type="button"><span>Save profile</span><span aria-hidden="true">→</span></button>
 </div>
 <div class="mrg-profile-section" id="mrgProfileAdminBox" style="display:none"><h3>Administration</h3><p class="modal-note">Your account holds administrator access. Opening the dashboard may ask for your administrator password.</p><div class="mrg-promotion-actions"><button class="pill pill-gold" id="mrgProfileAdminOpen" type="button">🔑 Open Admin Dashboard</button></div></div>
 <div class="mrg-profile-section" id="mrgProfilePromo"><h3>Request promotion</h3><p class="modal-note">Request MGR staff or administrator status. This opens the Admin Access request form with your details filled in; approval is handled separately by the Technical Admin.</p><div class="mrg-promotion-actions"><button class="pill pill-ghost" data-mrg-promotion="staff" type="button">Request Staff</button><button class="pill pill-gold" data-mrg-promotion="admin" type="button">Request Admin</button></div><div id="mrgPromotionStatus" class="mrg-promotion-status"></div></div>
@@ -1979,6 +1967,7 @@ function mgrSetProfileView(){
  if(g)g.style.display=member?'none':'block';
  if(m)m.style.display=member?'block':'none';
  const photoEdit=document.querySelector('.mrg-avatar-edit');if(photoEdit)photoEdit.style.display=member?'grid':'none';
+  window.mgrPaintCover&&window.mgrPaintCover(member?undefined:'');
  if(!member){
   const h=document.getElementById('mrgProfileHeading'),t=document.getElementById('mrgProfileRoleLabel'),a=document.getElementById('mrgProfileAvatar');
   if(h)h.textContent='MGR Profile';if(t)t.textContent='Guest visitor';if(a)a.textContent='👤';mgrApplyProfileAvatar('');
@@ -1988,7 +1977,7 @@ function mgrPaintMember(name){
  const ctx=mgrProfileCtx,role=mgrRoleLabel(),elevated=!!currentRole;
  const set=(id,fn)=>{const e=document.getElementById(id);if(e)fn(e);};
  set('mrgProfileAvatar',e=>{const avatar=ctx.details?.profile_avatar||'';if(avatar)mgrApplyProfileAvatar(avatar,ctx.details?.profile_avatar_zoom||1,ctx.details?.profile_avatar_y??50);else{mgrApplyProfileAvatar('');e.textContent=(String(name||'M').trim()[0]||'M').toUpperCase();}});
- set('mrgProfileHeading',e=>e.textContent=elevated?('MGR '+role+' Profile'):'My MGR Profile');
+ set('mrgProfileHeading',e=>e.textContent=name||'My MGR Profile');
  set('mrgProfileRoleLabel',e=>e.textContent=mgrTypeLabel(ctx.type)+(elevated?' · '+role:''));
  set('mrgProfileName',e=>e.value=name||'');
  set('mrgProfileEmail',e=>e.value=(currentUser&&currentUser.email)||'');
@@ -1996,7 +1985,7 @@ function mgrPaintMember(name){
  set('mrgProfileTypeHint',e=>e.textContent=ctx.typeLocked?'Your account type was set when you registered.':'Choose the type that fits you — individual, student, teacher, school or organization.');
  set('mrgProfileAccountType',e=>e.textContent=mgrTypeLabel(ctx.type));
  set('mrgProfileAccessRole',e=>e.textContent=role);
- mgrRenderExtra(ctx.type,ctx.details);
+ mgrRenderExtra(ctx.type,ctx.details);window.mgrPaintCover&&window.mgrPaintCover(ctx.details&&ctx.details.profile_cover||'');
  set('mrgProfileAdminBox',e=>e.style.display=mgrIsAdminRole()?'block':'none');
  set('mrgProfilePromo',e=>e.style.display=mgrIsAdminRole()?'none':'block');
  document.querySelectorAll('[data-mrg-promotion="staff"]').forEach(b=>b.style.display=currentRole==='staff'?'none':'');
@@ -2014,6 +2003,7 @@ async function mgrLoadPromotions(){
 async function openMGRProfile(){
  openModal('mrgProfileModal');
  mgrSetProfileView();
+  document.getElementById('pfCard')?.classList.remove('open');window.mgrPaintMembership&&window.mgrPaintMembership();
  if(!(isLoggedIn&&currentUser))return;
  const status=document.getElementById('mrgProfileStatus');
  const local=mgrLocalProfile(),meta=currentUser.user_metadata||{};
@@ -3874,61 +3864,24 @@ document.addEventListener('keydown',e=>{if(overlay.classList.contains('open')&&e
 </div>
 
 <script id="mrg-v57-billboard-js">
-(function(){
-  'use strict';
-  function initMrgV57Billboard(){
-    const root=document.getElementById('mrgV57Billboard');
-    if(!root) return;
-    const image=document.getElementById('mrgV57BillboardImage');
-    const caption=document.getElementById('mrgV57BillboardCaption');
-    const tag=document.getElementById('mrgV57BillboardTag');
-    const prev=document.getElementById('mrgV57Prev');
-    const next=document.getElementById('mrgV57Next');
-    const play=document.getElementById('mrgV57Play');
-    if(!image||!caption||!prev||!next||!play) return;
-
-    // Use the real image assets already embedded in the site as sample billboard media.
-    // De-duplicate identical assets and exclude the billboard's own image element.
-    const sources=[];
-    document.querySelectorAll('img[src]').forEach(function(el){
-      if(el===image) return;
-      const src=el.getAttribute('src');
-      if(!src || !src.startsWith('data:image/')) return;
-      if(!sources.some(function(item){return item.src===src;})){
-        sources.push({src:src,alt:(el.getAttribute('alt')||'MGR featured image').trim()});
-      }
-    });
-    if(!sources.length){
-      image.removeAttribute('src');
-      caption.textContent='MGR featured content';
-      return;
-    }
-
-    let index=0, timer=null, playing=true;
-    function render(){
-      const item=sources[index % sources.length];
-      image.src=item.src;
-      image.alt=item.alt||'MGR featured media';
-      caption.textContent=item.alt||'MGR featured media';
-      tag.textContent=sources.length>1 ? ('FEATURED · '+(index+1)+'/'+sources.length) : 'FEATURED';
-    }
-    function start(){
-      if(timer) clearInterval(timer);
-      timer=setInterval(function(){index=(index+1)%sources.length;render();},5000);
-      playing=true; play.textContent='Pause'; play.classList.add('active'); play.setAttribute('aria-label','Pause billboard rotation');
-    }
-    function stop(){
-      if(timer){clearInterval(timer);timer=null;}
-      playing=false; play.textContent='Play'; play.classList.remove('active'); play.setAttribute('aria-label','Play billboard rotation');
-    }
-    prev.addEventListener('click',function(){index=(index-1+sources.length)%sources.length;render();});
-    next.addEventListener('click',function(){index=(index+1)%sources.length;render();});
-    play.addEventListener('click',function(){playing?stop():start();});
-    render(); start();
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initMrgV57Billboard,{once:true});
-  else initMrgV57Billboard();
-})();
+(function(){try{
+var $=function(i){return document.getElementById(i)},img=$('mrgV57BillboardImage'),cap=$('mrgV57BillboardCaption'),tag=$('mrgV57BillboardTag'),pv=$('mrgV57Prev'),nx=$('mrgV57Next'),pl=$('mrgV57Play'),ctl=document.querySelector('.mrg-v57-controls');
+if(!img||!cap||!ctl)return;
+var items=[],i=0,t=0,can=function(){return typeof mgrIsAdminRole==='function'&&mgrIsAdminRole()};
+function show(){var n=items.length;[pv,nx,pl].forEach(function(b){b.style.display=n>1?'':'none'});
+ if(!n){img.removeAttribute('src');img.alt='';cap.textContent='Featured media coming soon';tag.textContent='FEATURED';return}
+ var it=items[i%n];img.src=it.img;img.alt=it.cap||'MGR featured media';cap.textContent=it.cap||'';tag.textContent=(it.tag||'FEATURED')+(n>1?' · '+(i%n+1)+'/'+n:'')}
+function loop(){clearInterval(t);t=0;if(items.length>1&&pl.classList.contains('active'))t=setInterval(function(){i=(i+1)%items.length;show()},5000)}
+function step(d){i=(i+d+items.length)%items.length;show()}
+pv.onclick=function(){step(-1)};nx.onclick=function(){step(1)};
+pl.onclick=function(){var on=pl.classList.toggle('active');pl.textContent=on?'Pause':'Play';loop()};
+window.mgrBillboard={set:function(a){items=Array.isArray(a)?a.filter(function(x){return x&&x.img}):[];i=0;show();loop()}};
+var mb=document.createElement('button');mb.id='bbManage';mb.type='button';mb.textContent='✎ Manage';mb.style.display='none';ctl.appendChild(mb);
+function perm(){mb.style.display=can()?'':'none'}
+window.addEventListener('mgr-auth-ready',function(){setTimeout(perm,350)});perm();
+try{window.mgrBillboard.set(JSON.parse(localStorage.getItem('mgrBbLive')||'[]'))}catch(e){show()}
+(async function(){try{var r=await mgrSupabase.from('mgr_billboard').select('items').eq('id','live').maybeSingle();if(r.data&&Array.isArray(r.data.items)){window.mgrBillboard.set(r.data.items);try{localStorage.setItem('mgrBbLive',JSON.stringify(r.data.items))}catch(e){}}}catch(e){}})();
+}catch(e){console.warn('MGR billboard',e)}})();
 </script>
 
 <script id="mgr-journey-js">
@@ -4110,7 +4063,7 @@ try{if(!localStorage.getItem('mgrNoticeOk'))setTimeout(function(){nt.classList.a
 nt.querySelector('button').addEventListener('click',function(){nt.classList.remove('show');try{localStorage.setItem('mgrNoticeOk','1')}catch(e){}});
 // membership state
 var MEM={status:'guest'},bar=document.createElement('div');bar.id='mgrMemberBar';document.body.appendChild(bar);
-function ui(){var s=MEM.status,msg=s=='pending'?'⏳ Registration pending verification by MGR admins. You can join sports once accepted.':s=='none'?'📝 You are signed in but not registered yet. Register to join sports.':s=='rejected'?'⚠️ Your registration was not accepted. Please contact MGR.':'';
+function ui(){window.dispatchEvent(new Event('mgr-member-ready'));var s=MEM.status,msg=s=='pending'?'⏳ Registration pending verification by MGR admins. You can join sports once accepted.':s=='none'?'📝 You are signed in but not registered yet. Register to join sports.':s=='rejected'?'⚠️ Your registration was not accepted. Please contact MGR.':'';
  if(!msg||sessionStorage.getItem('mgrBarX')==s){bar.classList.remove('show');return}
  var em=(typeof currentUser!=='undefined'&&currentUser&&currentUser.email)||'';
  bar.innerHTML='<span style="flex:1">'+msg+'</span><a href="mailto:multiverseglobalrecords@gmail.com,mdmasterdan@gmail.com?subject='+encodeURIComponent('MGR registration verification')+'&body='+encodeURIComponent('Please verify my MGR registration. Account email: '+em)+'">✉ Email admins</a><button type="button" aria-label="Dismiss">×</button>';
@@ -4139,6 +4092,101 @@ async function decide(b){if(!isAdm()){if(typeof mgrFeedback==='function')mgrFeed
  try{await mgrSupabase.from('mgr_audit_log').insert({action:'registration_'+act,target_user_id:b.dataset.uid,details:{by:currentUser.email}})}catch(e){}
  if(typeof mgrFeedback==='function')mgrFeedback(act=='approved'?'Member verified.':'Registration '+act+'.','ok');window.mgrAdminRegistrations()}
 }catch(e){console.warn('MGR member',e)}})();
+</script>
+<div class="modal" id="bbStudio"><button class="modal-close" data-close="" type="button">×</button><h2>Billboard Studio</h2><p class="modal-tag">Edit a draft and preview it. Visitors only ever see what you publish.</p>
+<span class="bb-badge">PREVIEW · NOT LIVE</span><div class="bb-frame" id="bbFrame"><span id="bbEmpty">No images yet</span><img id="bbPvImg" alt="" hidden><div class="bb-cap" id="bbPvCap" hidden><b id="bbPvTag"></b><span id="bbPvText"></span></div></div>
+<div class="bb-nav"><button id="bbPvPrev" type="button">‹</button><span id="bbPvN"></span><button id="bbPvNext" type="button">›</button></div>
+<div id="bbList"></div><label class="bb-add">＋ Add image<input id="bbFile" type="file" accept="image/*" hidden></label>
+<div class="bb-act"><button id="bbSave" type="button">💾 Save draft</button><button id="bbPub" class="gold" type="button">🚀 Publish live</button></div><p class="modal-note" id="bbMsg" aria-live="polite"></p></div>
+<div id="mgrHubScrim"></div><div id="mgrHub" role="dialog" aria-label="Create and manage"><div class="hub-t"><b>Create &amp; manage</b><button id="hubClose" type="button" aria-label="Close">×</button></div><div id="hubBody"></div></div>
+<script id="mgr-studio-js">
+(function(){try{
+var $=function(i){return document.getElementById(i)},esc=function(v){return typeof mgrEsc==='function'?mgrEsc(v):String(v==null?'':v).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})};
+var admin=function(){return typeof mgrIsAdminRole==='function'&&mgrIsAdminRole()},member=function(){return typeof isLoggedIn!=='undefined'&&isLoggedIn&&typeof currentUser!=='undefined'&&currentUser};
+function fb(m,k){if(typeof mgrFeedback==='function')mgrFeedback(m,k||'info')}
+/* ---- profile glue ---- */
+window.mgrPaintMembership=function(){var c=$('mrgProfileMembership');if(!c)return;var s=typeof mgrMemberStatus==='function'?mgrMemberStatus():'guest',m={verified:['✔ Verified member','ok'],pending:['⏳ Pending verification','wait'],none:['Not registered yet','wait'],rejected:['Not accepted','no']}[s];c.hidden=!m||!member();if(m){c.textContent=m[0];c.className='pf-chip '+m[1]}
+ var n=0;try{n=JSON.parse(localStorage.getItem('mgrSportEntries')||'[]').length}catch(e){}var e=$('pfSports');if(e)e.textContent=n};
+window.addEventListener('mgr-member-ready',window.mgrPaintMembership);
+$('pfEdit').addEventListener('click',function(){var o=$('pfCard').classList.toggle('open');this.textContent=o?'✕ Close editor':'✎ Edit profile'});
+$('mrgProfilePhotoInput').addEventListener('change',function(){$('pfCard').classList.add('open')});
+$('pfCreate').addEventListener('click',function(){if(typeof closeAllModals==='function')closeAllModals();hub(true)});
+function editProfile(photo){if(typeof openMGRProfile==='function')openMGRProfile();$('pfCard').classList.add('open');$('pfEdit').textContent='✕ Close editor';if(photo)setTimeout(function(){$('mrgProfilePhotoInput').click()},250)}
+/* ---- plus hub ---- */
+function go(id){if(typeof scrollToPage==='function')scrollToPage(id)}
+function post(t){return function(){var b=document.querySelector('.mrg-v23-post-option[data-post-type="'+t+'"]');if(b)b.click()}}
+function reg(tab){return function(){openModal('registerModal')}}
+function adm(m){return function(){var k=$('adminKeyBtn');if(k)k.click();setTimeout(function(){var b=document.querySelector('[data-admin-module="'+m+'"]');if(b&&b.offsetParent)b.click()},700)}}
+function items(){var G=[],A=!!member(),P=admin();
+ if(!A)return [['ACCOUNT',[['🔑','Sign in','Open your account',function(){openModal('signinModal')}],['📝','Register','Organisation, school, student…',reg()]]]];
+ G.push(['CREATE',[['✍️','Text post','Share an update',post('text')],['📷','Photo post','Share an image',post('image')],['🎧','Audio post','Share audio',post('audio')],['🎬','Video post','Share a video',post('video')]]]);
+ G.push(['MY PROFILE',[['👁','View profile','Your public card',function(){if(typeof openMGRProfile==='function')openMGRProfile()}],['✎','Edit profile','Name, type, details',function(){editProfile()}],['📸','Change photo','Hexagon picture',function(){editProfile(true)}],['🎬','Cover video','Short looping background',function(){editProfile();setTimeout(function(){$('pfCoverInput').click()},250)}],['⚽','Join sports','Pick your activities',function(){go('pageSports')}]]]);
+ G.push(['PEOPLE',[['📝','Register someone','Student, school, organisation',reg()]].concat(P?[['✅','Verify members','Accept pending registrations',adm('registrations')],['👥','Review profiles','All member profiles',adm('users')]]:[])]);
+ if(P)G.push(['SITE EDITING',[['🖼','Edit billboard','Draft, preview, publish',function(){window.mgrOpenStudio&&window.mgrOpenStudio()}],['⭐','Season plan','Choose sports to run first',function(){go('pageSports')}],['📅','Calendar activities','Add to the calendar',function(){go('page2')}],['🛡','Admin dashboard','All admin tools',adm('')]]]);
+ return G}
+var hubEl=$('mgrHub'),hs=$('mgrHubScrim'),hf=[];
+function hub(o){if(!o){hubEl.classList.remove('open');hs.classList.remove('open');return}
+ hf=[];$('hubBody').innerHTML=items().map(function(g){return '<div class="hub-s">'+g[0]+'</div><div class="hub-g">'+g[1].map(function(x){hf.push(x[3]);return '<button class="hub-i" type="button" data-f="'+(hf.length-1)+'"><i>'+x[0]+'</i><span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span></button>'}).join('')+'</div>'}).join('');
+ hubEl.classList.add('open');hs.classList.add('open')}
+$('hubBody').addEventListener('click',function(e){var b=e.target.closest('.hub-i');if(!b)return;var f=hf[+b.dataset.f];hub(false);setTimeout(f,120)});
+hs.addEventListener('click',function(){hub(false)});$('hubClose').addEventListener('click',function(){hub(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hub(false)});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#bnPost')){e.preventDefault();e.stopImmediatePropagation();hub(!hubEl.classList.contains('open'))}},true);
+window.mgrHub=hub;
+/* ---- billboard studio ---- */
+var D=[],pi=0,liveS='[]',msg=function(m){$('bbMsg').textContent=m||''};
+function pvw(){var it=D[pi],on=!!it;$('bbEmpty').hidden=on;$('bbPvImg').hidden=!on;$('bbPvCap').hidden=!on;if(on){$('bbPvImg').src=it.img;$('bbPvTag').textContent=it.tag||'FEATURED';$('bbPvText').textContent=it.cap||''}$('bbPvN').textContent=D.length?(pi+1)+' / '+D.length:''}
+function dirty(){msg(JSON.stringify(D)!==liveS?'Unpublished changes — preview above is not live yet.':'Matches the live billboard.')}
+function list(){$('bbList').innerHTML=D.map(function(x,k){return '<div class="bb-row" data-k="'+k+'"><img src="'+x.img+'" alt=""><div><input data-f="tag" maxlength="24" placeholder="Tag (e.g. FEATURED)" value="'+esc(x.tag||'')+'"><input data-f="cap" maxlength="90" placeholder="Caption" value="'+esc(x.cap||'')+'"></div><div><button data-a="up" type="button">↑</button><button data-a="dn" type="button">↓</button><button data-a="rm" type="button">✕</button></div></div>'}).join('');if(pi>=D.length)pi=Math.max(0,D.length-1);pvw();dirty()}
+$('bbList').addEventListener('input',function(e){var r=e.target.closest('.bb-row');if(!r||!e.target.dataset.f)return;D[+r.dataset.k][e.target.dataset.f]=e.target.value;pi=+r.dataset.k;pvw();dirty()});
+$('bbList').addEventListener('click',function(e){var b=e.target.closest('button[data-a]'),r=e.target.closest('.bb-row');if(!b)return;var k=+r.dataset.k,a=b.dataset.a;if(a=='rm')D.splice(k,1);else{var j=a=='up'?k-1:k+1;if(j<0||j>=D.length)return;var t=D[k];D[k]=D[j];D[j]=t;pi=j}list()});
+$('bbPvPrev').onclick=function(){if(D.length){pi=(pi-1+D.length)%D.length;pvw()}};$('bbPvNext').onclick=function(){if(D.length){pi=(pi+1)%D.length;pvw()}};
+function squeeze(f){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){URL.revokeObjectURL(u);var s=Math.min(1,960/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.72))};im.onerror=function(){no(new Error('This image could not be opened.'))};im.src=u})}
+$('bbFile').addEventListener('change',async function(e){var f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(D.length>=8){msg('Maximum 8 images.');return}try{D.push({img:await squeeze(f),tag:'FEATURED',cap:''});pi=D.length-1;list()}catch(x){msg(x.message)}});
+async function put(id){return mgrSupabase.from('mgr_billboard').upsert({id:id,items:D,updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:'id'})}
+function fail(e){msg(/relation|does not exist|schema/i.test(e.message||'')?'Run mgr_billboard.sql in Supabase first (table missing). Draft kept on this device.':'Could not save: '+(e.message||e))}
+$('bbSave').onclick=async function(){if(!admin())return;try{localStorage.setItem('mgrBbDraft',JSON.stringify(D))}catch(e){}msg('Saving…');var r=await put('draft');if(r.error)return fail(r.error);msg('Draft saved. Not live yet.')};
+$('bbPub').onclick=async function(){if(!admin())return;if(!D.length&&!confirm('Publish an empty billboard?'))return;if(!confirm('Publish this version to everyone?'))return;msg('Publishing…');var r=await put('draft');if(!r.error)r=await put('live');if(r.error)return fail(r.error);liveS=JSON.stringify(D);try{localStorage.setItem('mgrBbLive',liveS);localStorage.removeItem('mgrBbDraft')}catch(e){}window.mgrBillboard&&window.mgrBillboard.set(D);msg('🚀 Published. The live billboard is updated.');fb('Billboard published.','ok')};
+window.mgrOpenStudio=async function(){if(!admin()){fb('Only permitted admins can edit the billboard.','error');return}
+ D=[];pi=0;openModal('bbStudio');msg('Loading…');var d=null;liveS='[]';
+ try{var r=await mgrSupabase.from('mgr_billboard').select('id,items').in('id',['draft','live']);(r.data||[]).forEach(function(x){if(x.id=='draft'&&Array.isArray(x.items))d=x.items;if(x.id=='live')liveS=JSON.stringify(x.items||[])})}catch(e){}
+ if(!d){try{d=JSON.parse(localStorage.getItem('mgrBbDraft')||'null')}catch(e){}}
+ D=d||JSON.parse(liveS);list()};
+document.addEventListener('click',function(e){if(e.target.id==='bbManage')window.mgrOpenStudio()});
+}catch(e){console.warn('MGR studio',e)}})();
+</script>
+<script id="mgr-cover-js">
+(function(){try{
+var $=function(i){return document.getElementById(i)},v=$('pfCoverVid'),cv=$('pfCover'),rm=$('pfCoverRemove'),cur='',duration=$('pfCoverDuration'),durationWrap=$('pfCvDurationWrap');
+var mem=function(){return typeof isLoggedIn!=='undefined'&&isLoggedIn&&typeof currentUser!=='undefined'&&currentUser};
+function say(m){var e=$('mrgProfileStatus');if(e)e.textContent=m||''}
+function paint(u){if(!mem())u='';if(u!==undefined){cur=u||'';if(cur){v.src=cur;v.hidden=false}else{v.removeAttribute('src');v.hidden=true}cv.classList.toggle('vid',!!cur);rm.hidden=!cur}var editable=!!mem();$('pfCvBtn').style.display=editable?'':'none';if(durationWrap)durationWrap.style.display=editable?'':'none'}
+window.mgrPaintCover=paint;
+function keep(u){if(typeof mgrProfileCtx!=='undefined')mgrProfileCtx.details=Object.assign({},mgrProfileCtx.details||{},{profile_cover:u||''})}
+if(window.IntersectionObserver)new IntersectionObserver(function(e){if(!cur)return;if(e[0].isIntersecting&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(function(){});else v.pause()}).observe(v);
+function data(b){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=function(){no(new Error('Could not read the video.'))};r.readAsDataURL(b)})}
+async function make(f){
+ if(!/^video\//.test(f.type))throw new Error('Choose a video file.');
+ if(f.size>80*1048576)throw new Error('Choose a video under 80 MB.');
+ var u=URL.createObjectURL(f),m=document.createElement('video');m.muted=true;m.playsInline=true;m.preload='auto';m.src=u;
+ await new Promise(function(ok,no){m.onloadeddata=ok;m.onerror=function(){no(new Error('This video could not be opened.'))}});
+ var requested=Math.max(2,Math.min(4,Number(duration&&duration.value)||3)),d=Math.min(requested,isFinite(m.duration)?m.duration:requested),W=480,H=270,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+ var mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t)})[0];
+ if(!mime||!c.captureStream){URL.revokeObjectURL(u);if(f.size<=400*1024)return f;throw new Error('This browser cannot trim video covers. Try Chrome, or pick a clip under 400 KB.')}
+ var rec=new MediaRecorder(c.captureStream(24),{mimeType:mime,videoBitsPerSecond:650000}),ch=[],done=new Promise(function(r){rec.onstop=r});
+ rec.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
+ var s=Math.max(W/m.videoWidth,H/m.videoHeight),dw=m.videoWidth*s,dh=m.videoHeight*s;
+ rec.start(250);await m.play();var t0=performance.now();
+ await new Promise(function(r){(function f(){x.drawImage(m,(W-dw)/2,(H-dh)/2,dw,dh);say('Preparing your cover… '+Math.round(Math.min(1,m.currentTime/d)*100)+'%');if(m.currentTime>=d||m.ended||performance.now()-t0>(d+4)*1000)r();else requestAnimationFrame(f)})()});
+ m.pause();rec.stop();await done;URL.revokeObjectURL(u);return new Blob(ch,{type:mime.split(';')[0]})}
+async function store(b){var ext=b.type.indexOf('mp4')>-1?'mp4':'webm';
+ try{var path=currentUser.id+'/cover.'+ext,bk=mgrSupabase.storage.from('mgr-profile-media'),r=await bk.upload(path,b,{contentType:b.type,upsert:true});if(r.error)throw r.error;return bk.getPublicUrl(path).data.publicUrl+'?v='+Date.now()}
+ catch(e){if(b.size<=400*1024)return data(b);throw new Error('Cover could not be uploaded yet. Run mgr_profile_media.sql in Supabase. ('+(e.message||e)+')')}}
+$('pfCoverInput').addEventListener('change',async function(e){var f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!mem())return;
+ try{say('Preparing your cover…');var u=await store(await make(f));keep(u);paint(u);say('Cover ready. Tap Save profile to keep it.');if(typeof mgrFeedback==='function')mgrFeedback('Cover video ready — save your profile.','ok')}
+ catch(x){say(x.message||'Cover could not be prepared.')}});
+rm.addEventListener('click',function(){keep('');paint('');say('Cover removed. Tap Save profile to keep this.')});
+}catch(e){console.warn('MGR cover',e)}})();
 </script>
 <style id="mgrFX2">
 html{scroll-behavior:smooth}
