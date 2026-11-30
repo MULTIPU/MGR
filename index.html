@@ -1147,6 +1147,87 @@ body.light-mode .mrg-v57-billboard{background:linear-gradient(145deg,#f8f6ef,#dc
 .pf-cover.vid:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 55%,rgba(10,12,28,.85))}
 .pf-cover span{z-index:1}.pf-cvbtn{position:absolute;left:12px;bottom:10px;z-index:2;padding:6px 12px;border-radius:99px;background:rgba(8,8,20,.62);border:1px solid rgba(243,217,140,.5);font-size:.72rem;color:#f3d98c;cursor:pointer;backdrop-filter:blur(6px)}.pf-cv-duration-wrap{position:absolute;right:12px;bottom:10px;z-index:3;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:99px;background:rgba(8,8,20,.72);border:1px solid rgba(243,217,140,.42);color:#f3d98c;font-size:.68rem;backdrop-filter:blur(8px)}.pf-cv-duration-wrap select{border:0;background:transparent;color:#fff;font:600 .7rem Manrope, sans-serif;outline:none}.pf-cv-duration-wrap option{background:#111327;color:#fff}.pf-cv-duration-wrap[style*="display:none"]{display:none!important}
 </style>
+
+<style id="mgr-profile-responsive-audit">
+/* MGR profile: compact, responsive layout for phones, tablets and desktop. */
+#mrgProfileModal{
+  display:block!important;
+  box-sizing:border-box;
+  width:min(460px,calc(100vw - 24px - var(--mrg-safe-left,0px) - var(--mrg-safe-right,0px)))!important;
+  max-width:calc(100vw - 24px - var(--mrg-safe-left,0px) - var(--mrg-safe-right,0px))!important;
+  height:auto!important;
+  max-height:calc(100dvh - 20px - var(--mrg-safe-top,0px) - var(--mrg-safe-bottom,0px))!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  padding:0 0 max(12px,env(safe-area-inset-bottom,0px))!important;
+  gap:0!important;
+  text-align:initial!important;
+}
+#mrgProfileModal *{box-sizing:border-box;min-width:0}
+#mrgProfileModal>.modal-close{
+  position:sticky;float:right;top:10px;right:auto;
+  margin:10px 10px -42px auto;
+  width:36px;height:36px;min-width:36px;min-height:36px;
+  display:grid;place-items:center;font-size:1.25rem;line-height:1;
+  z-index:8;backdrop-filter:blur(10px);
+}
+#mrgProfileModal .pf-cover{height:82px;overflow:hidden}
+#mrgProfileModal .pf-cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#mrgProfileModal .pf-cover:after{pointer-events:none}
+#mrgProfileModal .pf-cvbtn{z-index:2;max-width:calc(100% - 110px);font-size:.68rem}
+#mrgProfileModal .pf-cv-duration-wrap{z-index:2;font-size:.65rem}
+#mrgProfileModal .pf-head{padding:0 14px 4px}
+#mrgProfileModal .pf-hexw{width:82px;margin:-43px auto 5px}
+#mrgProfileModal .pf-hex{width:82px;height:94px}
+#mrgProfileModal .pf-hex-in{font-size:2rem}
+#mrgProfileModal .pf-cam{width:32px;height:35px;right:-3px;bottom:5px;font-size:.85rem}
+#mrgProfileModal .pf-head h2{font-size:1.3rem;line-height:1.12;margin:3px 0}
+#mrgProfileModal .pf-role{font-size:.76rem;line-height:1.35;margin:2px 0 6px}
+#mrgProfileModal .pf-chip{font-size:.68rem;padding:4px 10px}
+#mrgProfileModal .pf-stats{gap:7px;padding:9px 12px}
+#mrgProfileModal .pf-stats div{padding:8px 5px;border-radius:12px;min-height:66px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+#mrgProfileModal .pf-stats small{font-size:.55rem;letter-spacing:.1em}
+#mrgProfileModal .pf-stats strong{font-size:.76rem;line-height:1.25;overflow-wrap:anywhere}
+#mrgProfileModal .pf-actions{gap:7px;padding:0 12px}
+#mrgProfileModal .pf-actions .pill{min-width:0;min-height:46px;padding:9px 8px;font-size:.82rem;line-height:1.25;white-space:normal}
+#mrgProfileModal .modal-note{padding:0 12px;margin:7px 0;font-size:.76rem;line-height:1.4}
+#mrgProfileModal .pf-card{margin:9px 12px;padding:11px}
+#mrgProfileModal .mrg-profile-section{margin:9px 12px;padding:11px;border-radius:13px}
+#mrgProfileModal .mrg-profile-section h3{font-size:.88rem}
+#mrgProfileModal .mrg-promotion-actions{gap:7px;margin-top:8px}
+#mrgProfileModal .mrg-promotion-actions .pill,
+#mrgProfileModal .mrg-profile-account-actions .pill{min-height:44px;padding:9px 12px;font-size:.82rem;line-height:1.25;white-space:normal}
+#mrgProfileModal .mrg-profile-account-actions{padding-bottom:2px}
+#mrgProfileModal input,#mrgProfileModal select,#mrgProfileModal button{max-width:100%}
+@media(max-width:420px){
+  #mrgProfileModal{width:calc(100vw - 16px - var(--mrg-safe-left,0px) - var(--mrg-safe-right,0px))!important;max-width:calc(100vw - 16px - var(--mrg-safe-left,0px) - var(--mrg-safe-right,0px))!important;max-height:calc(100dvh - 12px - var(--mrg-safe-top,0px) - var(--mrg-safe-bottom,0px))!important;border-radius:20px!important}
+  #mrgProfileModal .pf-cover{height:70px}
+  #mrgProfileModal .pf-hexw{width:72px;margin-top:-38px}
+  #mrgProfileModal .pf-hex{width:72px;height:82px}
+  #mrgProfileModal .pf-stats{gap:5px;padding:8px 9px}
+  #mrgProfileModal .pf-stats div{min-height:59px;padding:7px 3px}
+  #mrgProfileModal .pf-stats strong{font-size:.7rem}
+  #mrgProfileModal .pf-actions{padding:0 9px;gap:6px}
+  #mrgProfileModal .pf-actions .pill{font-size:.76rem}
+  #mrgProfileModal .mrg-profile-section{margin:8px 9px;padding:10px}
+  #mrgProfileModal .modal-note{font-size:.73rem}
+}
+@media(min-width:700px){
+  #mrgProfileModal{width:min(500px,calc(100vw - 48px))!important;max-width:min(500px,calc(100vw - 48px))!important;max-height:88dvh!important}
+  #mrgProfileModal .pf-cover{height:92px}
+}
+@media(orientation:landscape) and (max-height:560px){
+  #mrgProfileModal{max-height:calc(100dvh - 12px)!important}
+  #mrgProfileModal .pf-cover{height:56px}
+  #mrgProfileModal .pf-hexw{width:60px;margin-top:-31px}
+  #mrgProfileModal .pf-hex{width:60px;height:68px}
+  #mrgProfileModal .pf-hex-in{font-size:1.5rem}
+}
+</style>
+
 </head>
 <body>
 <!-- V29 RANKING BADGES MEDALS + V25 EXTRACTED MULTIVERSE CALENDAR PAYLOAD -->
@@ -2040,12 +2121,12 @@ async function saveMGRProfile(){
  let cloud=false;
  if(mgrSupabase){
   try{
-   const row={user_id:currentUser.id,display_name:name,onboarding_complete:true};
+   const row={user_id:currentUser.id,display_name:name,onboarding_complete:true,details:details};
    if(!mgrProfileCtx.typeLocked&&type!=='User')row.account_type=type;
    const {error}=await mgrSupabase.from('mgr_profiles').upsert(row,{onConflict:'user_id'});
    if(error)throw error;
    cloud=true;
-   try{await mgrSupabase.from('mgr_profiles').update({details:details}).eq('user_id',currentUser.id);}catch(_){}
+
    if(!mgrProfileCtx.typeLocked&&type!=='User')mgrProfileCtx.typeLocked=true;
    local.pending=false;mgrStoreLocalProfile(local);
   }catch(e){cloud=false;}
