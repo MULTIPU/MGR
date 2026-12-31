@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- MGR V79: donation centre interface and navigation update; based on supplied V78. -->
 <!-- MGR V69: expanded student achievement pathways, bespoke student insignia, and enhanced supplied intro video. -->
 <!-- MGR V63 CLOCK ↔ GLOBE INTERACTION FIX; preserves V61/V62 features -->
 <!-- MGR V68 student pathway expansion and actual supplied intro video enhancement. -->
@@ -12,7 +13,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#07050f" name="theme-color"/>
 <!-- MGR V58 authentication/profile integration -->
-<title>Multiverse Global Records — MGR V77</title>
+<title>Multiverse Global Records — MGR V79</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Dancing+Script:wght@600;700&amp;display=swap" rel="stylesheet"/>
 <style>
@@ -499,6 +500,29 @@ body.light-mode .theme-toggle .icon-moon{display:block;}
 }
 .bn-post span{display:none;}
 
+/* V79 — MGR Donation Centre (payment activation pending provider onboarding) */
+.bn-donate{color:var(--gold-2)!important}
+.bn-donate svg{stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#m grDonateModal{display:none}
+#mgrDonateModal{width:min(520px,94vw);max-height:86dvh;overflow-y:auto;text-align:left;align-items:stretch;padding:22px;background:linear-gradient(155deg,rgba(15,24,43,.98),rgba(7,10,23,.98));border-color:rgba(196,170,112,.42)}
+#mgrDonateModal h2{margin:0;text-align:left;font-family:'Cormorant Garamond',serif;font-size:1.75rem;line-height:1.1}
+#mgrDonateModal .donate-kicker{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);font-weight:800}
+#mgrDonateModal .donate-intro{font-size:.8rem;color:var(--muted);line-height:1.55;margin:0}
+#mgrDonateModal .donate-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:5px 0}
+#mgrDonateModal .donate-stat{padding:11px;border:1px solid var(--glass-border);border-radius:12px;background:rgba(255,255,255,.035)}
+#mgrDonateModal .donate-stat strong{display:block;font-size:.78rem;color:var(--gold-2)}
+#mgrDonateModal .donate-stat span{display:block;font-size:.65rem;color:var(--muted);margin-top:3px;line-height:1.4}
+#mgrDonateModal .donate-field{display:flex;flex-direction:column;gap:6px;text-align:left;font-size:.74rem;font-weight:700}
+#mgrDonateModal .donate-field input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--glass-border);border-radius:10px;background:var(--navy-2);color:var(--text);font:inherit}
+#mgrDonateModal .donate-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#mgrDonateModal .donate-choice{display:flex;align-items:center;gap:8px;padding:11px;border:1px solid var(--glass-border);border-radius:11px;background:rgba(255,255,255,.035);font-size:.76rem;font-weight:700}
+#mgrDonateModal .donate-choice input{accent-color:var(--gold);width:17px;height:17px}
+#mgrDonateModal .donate-coming{padding:12px;border-left:3px solid var(--gold);background:rgba(180,198,224,.07);border-radius:8px}
+#mgrDonateModal .donate-coming strong{font-size:.76rem;color:var(--gold-2)}
+#mgrDonateModal .donate-coming p{margin:5px 0 0;font-size:.7rem;color:var(--muted)}
+#mgrDonateModal .donate-disabled{width:100%;padding:12px;border:0;border-radius:10px;background:linear-gradient(120deg,var(--gold),var(--gold-2));color:#111827;font-weight:800;opacity:.78}
+#mgrDonateModal .donate-footnote{font-size:.65rem;color:var(--muted);line-height:1.45;margin:0}
+@media(max-width:420px){#mgrDonateModal{padding:19px 15px}#mgrDonateModal .donate-choice{font-size:.68rem;padding:9px}}
 /* ============ MODALS ============ */
 .modal-scrim{position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:150; opacity:0; pointer-events:none; transition:.3s ease;}
 .modal-scrim.open{opacity:1; pointer-events:auto;}
@@ -1428,7 +1452,7 @@ body.light-mode #mrgMultiverseOverlay .mrg-v15-card{background:#f4f0e7!important
   </form>
  </dialog>
 </section>
-<section id="mgrWall" aria-labelledby="wallTitle"><h2 id="wallTitle">Members’ Wall</h2><p class="wall-sub">Posts by registered members. These are not official MGR announcements.</p><button type="button" class="wall-btn wall-write" id="wallWrite">✍️ Write a post</button> <button type="button" class="wall-btn" id="wallRefresh">↻ Refresh</button><p class="wall-msg" id="wallMsg" role="status">Loading posts…</p><div id="wallList"></div></section>
+<section id="mgrWall" aria-labelledby="wallTitle"><div class="wall-top"><h2 id="wallTitle">Members’ Wall</h2><p class="wall-sub">Posts by registered members. These are not official MGR announcements.</p><button type="button" class="wall-write" id="wallWrite" style="border-radius:99px;padding:10px 16px;border:0">✍️ Write a post</button> <button type="button" class="wall-ref" id="wallRefresh" style="border-radius:99px;padding:10px 14px;border:1px solid">↻ Refresh</button></div><p class="wall-msg" id="wallMsg" role="status">Loading posts…</p><div id="wallList"></div></section>
 <section class="mgr-live-board" id="mgrNoticeBoard" aria-labelledby="mgrNoticeTitle">
  <div class="mgr-board-head"><div><span class="mgr-board-kicker"><span class="mgr-mono" role="img" aria-label="MGR"></span> LIVE UPDATES</span><h2 id="mgrNoticeTitle">Notice Board</h2><p>Competition schedules, live activities and official results</p></div><span class="mgr-live-dot">LIVE</span></div>
  <div class="mgr-board-tabs" role="tablist" aria-label="Notice board filters"><button class="active" type="button" data-board-filter="all">All updates</button><button type="button" data-board-filter="upcoming">Upcoming</button><button type="button" data-board-filter="live">Happening now</button><button type="button" data-board-filter="results">Results</button></div>
@@ -1799,8 +1823,8 @@ body.light-mode #mrgMultiverseOverlay .mrg-v15-card{background:#f4f0e7!important
 <button class="bn-item bn-post" id="bnPost" type="button">
 <svg viewbox="0 0 24 24"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg><span>Create</span>
 </button>
-<button class="bn-item" data-open="notifyDrop" type="button">
-<svg viewbox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6v3.2c0 .6-.2 1.2-.6 1.7L4 15.5c-.6.8 0 2 1 2h14c1 0 1.6-1.2 1-2l-1.4-2.6a2.8 2.8 0 0 1-.6-1.7V8a6 6 0 0 0-6-6z"></path></svg><span>Alerts</span>
+<button class="bn-item bn-donate" data-open="mgrDonateModal" type="button" aria-label="Open MGR donation centre">
+<svg viewbox="0 0 24 24"><path d="M12 21s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.3-8 11-8 11z"></path><path d="M12 8v7M9.5 11.5h5"></path></svg><span>Donate</span>
 </button>
 <button class="bn-item" id="bnProfile" type="button">
 <svg viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path></svg><span>Profile</span>
@@ -1842,6 +1866,36 @@ body.light-mode #mrgMultiverseOverlay .mrg-v15-card{background:#f4f0e7!important
 
 <!-- ============ MODALS ============ -->
 <div class="modal-scrim" id="modalScrim"></div>
+<!-- V79 — MGR Donation Centre. Payment collection remains disabled until a provider is approved and configured. -->
+<section class="modal" id="mgrDonateModal" role="dialog" aria-modal="true" aria-labelledby="mgrDonateTitle">
+<button class="modal-close" data-close type="button" aria-label="Close donation centre">×</button>
+<span class="donate-kicker">MULTIVERSE GLOBAL RECORDS · SUPPORT CENTRE</span>
+<h2 id="mgrDonateTitle">Help achievement go further.</h2>
+<p class="donate-intro">Your support can help MGR expand educational opportunities, recognise talent and develop programmes for individuals, schools and communities.</p>
+<div class="donate-stat-grid" aria-live="polite">
+<div class="donate-stat"><strong>Verified supporters</strong><span>Live count will appear after payment verification is connected.</span></div>
+<div class="donate-stat"><strong>Verified contributions</strong><span>Published totals will be based on confirmed transactions only.</span></div>
+</div>
+<label class="donate-field" for="mgrDonateAmount">Your intended contribution amount</label>
+<input id="mgrDonateAmount" inputmode="decimal" type="number" min="1" step="0.01" placeholder="Enter amount" aria-label="Intended donation amount" />
+<label class="donate-field" for="mgrDonateCurrency">Currency</label>
+<select id="mgrDonateCurrency" aria-label="Donation currency"><option value="NGN">NGN — Nigerian naira</option><option value="USD">USD — US dollar</option><option value="GBP">GBP — British pound</option><option value="EUR">EUR — Euro</option></select>
+<div class="donate-field" role="group" aria-labelledby="mgrDonateAnonymousLabel">
+<span id="mgrDonateAnonymousLabel">Would you like to donate anonymously?</span>
+<div class="donate-choices">
+<label class="donate-choice"><input type="radio" name="mgrDonateAnonymous" value="yes" checked> Yes, donate anonymously</label>
+<label class="donate-choice"><input type="radio" name="mgrDonateAnonymous" value="no"> No, show my information as a supporter</label>
+</div>
+</div>
+<label class="donate-field" for="mgrDonateDisplayName">Supporter display name <span style="font-weight:400;color:var(--muted)">(only used if you choose No)</span></label>
+<input id="mgrDonateDisplayName" type="text" maxlength="70" placeholder="Name to display publicly" autocomplete="name" />
+<div class="donate-coming">
+<strong>Coming soon at MGR</strong>
+<p>NGO / foundation developments, MGR bonds, educational trips, travel opportunities, cars and other planned programmes. These initiatives will be announced when officially ready.</p>
+</div>
+<button class="donate-disabled" id="mgrDonateContinue" type="button" disabled>Donations opening soon</button>
+<p class="donate-footnote">Payment collection is not active yet. MGR is preparing a suitable payment provider. No payment will be requested or recorded from this preview. Private payment details will not be displayed publicly.</p>
+</section>
 <div class="modal" id="aboutModal">
 <button class="modal-close" data-close="" type="button">×</button>
 <img decoding="async" alt="MGR" class="modal-logo" data-asset="mgrAssetCrest"/>
@@ -2559,6 +2613,24 @@ document.getElementById("adminLoginChoice").addEventListener("click", ()=>{
 document.getElementById("adminRequestChoice").addEventListener("click", ()=>{
   mgrPrepareAdminRequest("admin");
 });
+/* V79 donation form preview: anonymity wording and public-name field behaviour. */
+(function(){
+ const modal=document.getElementById('mgrDonateModal');
+ if(!modal)return;
+ const name=document.getElementById('mgrDonateDisplayName');
+ const radios=modal.querySelectorAll('input[name="mgrDonateAnonymous"]');
+ function sync(){
+   const choice=modal.querySelector('input[name="mgrDonateAnonymous"]:checked')?.value||'yes';
+   name.disabled=choice==='yes';
+   name.required=choice==='no';
+   name.placeholder=choice==='yes'?'Not displayed publicly':'Name to display publicly';
+ }
+ radios.forEach(r=>r.addEventListener('change',sync));
+ sync();
+ document.getElementById('mgrDonateContinue')?.addEventListener('click',()=>{
+   window.mgrFeedback&&window.mgrFeedback('MGR donations are not accepting payments yet. Payment-provider setup is still required.','info');
+ });
+})();
 document.querySelectorAll("[data-open]").forEach(btn=>{
   if (btn.closest("#navDrawer")) return; // already handled
   btn.addEventListener("click", ()=> {
@@ -5785,7 +5857,7 @@ function reg(tab){return function(){openModal('registerModal')}}
 function adm(m){return function(){var k=$('adminKeyBtn');if(k)k.click();setTimeout(function(){var b=document.querySelector('[data-admin-module="'+m+'"]');if(b&&b.offsetParent)b.click()},700)}}
 function items(){var G=[],A=!!member(),P=admin();
  if(!A)return [['ACCOUNT',[['🔑','Sign in','Open your account',function(){openModal('signinModal')}],['📝','Register','Organisation, school, student…',reg()]]]];
- G.push(['CREATE',[['✍️','Text post','Share an update',post('text')],['📷','Photo post','Share an image',post('image')]]]);
+ G.push(['CREATE',[['✍️','Text post','Share an update',post('text')],['📷','Photo post','Share an image',post('image')],['🎬','Video post','Up to 10 seconds',post('video')]]]);
  G.push(['MY PROFILE',[['👁','View profile','Your public card',function(){if(typeof openMGRProfile==='function')openMGRProfile()}],['✎','Edit profile','Name, type, details',function(){editProfile()}],['📸','Change photo','Hexagon picture',function(){editProfile(true)}],['🎬','Cover video','Short looping background',function(){editProfile();setTimeout(function(){$('pfCoverInput').click()},250)}],['⚽','Join sports','Pick your activities',function(){go('pageSports')}]]]);
  G.push(['PEOPLE',[['📝','Register someone','Student, school, organisation',reg()]].concat(P?[['✅','Verify members','Accept pending registrations',adm('registrations')],['👥','Review profiles','All member profiles',adm('users')]]:[])]);
  if(P)G.push(['SITE EDITING',[['🖊','Write on the board','Announcements, video, tables',function(){window.mgrOpenStudio&&window.mgrOpenStudio()}],['⭐','Season plan','Choose sports to run first',function(){go('pageSports')}],['📅','Calendar activities','Add to the calendar',function(){go('page2')}],['🛡','Admin dashboard','All admin tools',adm('')]]]);
@@ -7273,88 +7345,206 @@ body.light-mode .pen-btn{color:#122a55!important;-webkit-text-fill-color:#122a55
 #mgrNotice a{color:#a9ccff!important}
 #mgrNotice button{color:#fff!important}
 </style>
-<style id="mgr-v77-wall">
+<style id="mgr-v78-wall">
 #mgrNoticeBoard:not(.pen-editing){display:none!important}
 .wb-official{font:800 .58rem system-ui;letter-spacing:.14em;color:#fff;background:#14418f;border-radius:6px;padding:4px 7px;margin-left:8px;align-self:center}
-#mgrWall{--w-bg:#141a30;--w-card:#1c2342;--w-ink:#eef2fb;--w-soft:#c0c9df;--w-line:#3b4770;position:relative;margin:18px 0;padding:16px 14px;border-radius:22px;background:var(--w-bg);border:2px dashed #8a6fd8;color:var(--w-ink);text-align:left}
-body.light-mode #mgrWall{--w-bg:#f6f2ff;--w-card:#fff;--w-ink:#171c2e;--w-soft:#454d66;--w-line:#d5ccee}
-#mgrWall h2{margin:0;font-size:1.35rem;color:var(--w-ink)}#mgrWall .wall-sub{margin:4px 0 12px;font-size:.78rem;color:var(--w-soft)}
-#mgrWall button.wall-btn{font:700 .76rem system-ui;border-radius:99px;padding:9px 14px;border:1px solid var(--w-line);background:var(--w-card);color:var(--w-ink);cursor:pointer;min-width:0}
-#mgrWall button.wall-write{background:#6a45c4;border-color:#6a45c4;color:#fff}
-.wall-msg{font-size:.8rem;color:var(--w-soft);margin:12px 0 0}
-.wall-card{background:var(--w-card);border:1px solid var(--w-line);border-left:5px solid #8a6fd8;border-radius:16px;padding:12px;margin-top:10px;overflow-wrap:anywhere}
-.wall-who{display:flex;gap:10px;align-items:center}.wall-who img,.wall-who i{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
-.wall-who i{display:grid;place-items:center;background:#6a45c4;color:#fff;font:800 .95rem system-ui;font-style:normal}
-.wall-who b{display:block;font-size:.88rem;color:var(--w-ink)}.wall-who small{display:block;font-size:.68rem;color:var(--w-soft)}
-.wall-tag{margin-left:auto;font:800 .56rem system-ui;letter-spacing:.1em;border:1px solid #8a6fd8;border-radius:6px;padding:4px 6px;color:var(--w-ink);white-space:nowrap}
-.wall-card>p{margin:10px 0 0;font-size:.9rem;line-height:1.5;white-space:pre-wrap;color:var(--w-ink)}
-.wall-card>img{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:12px;margin-top:10px;background:#0b0e1a}
-.wall-state{margin-top:10px;font:700 .74rem system-ui;padding:7px 10px;border-radius:10px;background:#fff1c2;color:#4d3800}
+#mgrWall{--w-bg:#11162a;--w-card:#1a2140;--w-ink:#eef2fb;--w-soft:#b9c3dc;--w-line:#333f69;--w-chip:#232c52;position:relative;margin:18px 0;border-radius:24px;background:var(--w-bg);border:1px solid var(--w-line);color:var(--w-ink);text-align:left;overflow:hidden;box-shadow:0 14px 34px rgba(10,14,40,.22)}
+body.light-mode #mgrWall{--w-bg:#f4f1fd;--w-card:#fff;--w-ink:#171c2e;--w-soft:#4b546e;--w-line:#dcd5f1;--w-chip:#f1eefb}
+#mgrWall .wall-top{padding:18px 16px 14px;background:linear-gradient(120deg,#3d2a8c,#7b3fc4 55%,#c0447e);color:#fff}
+#mgrWall .wall-top h2{margin:0;font-size:1.45rem;color:#fff!important;-webkit-text-fill-color:#fff}
+#mgrWall .wall-sub{margin:4px 0 12px;font-size:.76rem;color:#fff!important}
+#mgrWall button{font:700 .76rem system-ui;cursor:pointer;min-width:0;min-height:0;margin:0;box-shadow:none;text-transform:none;letter-spacing:0}
+#mgrWall .wall-btn{border-radius:99px;padding:9px 14px;border:1px solid var(--w-line);background:var(--w-chip);color:var(--w-ink)}
+#mgrWall .wall-write{background:#fff;border-color:#fff;color:#3d2a8c}
+#mgrWall .wall-ref{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55);color:#fff}
+#wallList{padding:2px 10px 12px}.wall-msg{font-size:.8rem;color:var(--w-soft);margin:10px 14px 2px}.wall-msg:empty{display:none}
+.wall-card{background:var(--w-card);border:1px solid var(--w-line);border-radius:20px;margin-top:12px;overflow:hidden;overflow-wrap:anywhere}
+.wall-card.flash{outline:3px solid #c0447e}
+.wall-who{display:flex;gap:10px;align-items:center;padding:12px 12px 0}
+.wall-ava{width:42px;height:42px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#7b3fc4,#e0567f);flex:none}
+.wall-ava img,.wall-ava i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--w-card);color:var(--w-ink);font:800 .95rem system-ui;font-style:normal}
+.wall-who b{display:block;font-size:.9rem;color:var(--w-ink)}.wall-who small{display:block;font-size:.68rem;color:var(--w-soft)}
+.wall-tag{margin-left:auto;font:800 .54rem system-ui;letter-spacing:.1em;border-radius:99px;padding:5px 8px;background:var(--w-chip);color:var(--w-ink);white-space:nowrap}
+.wall-text{margin:10px 12px 0;font-size:.92rem;line-height:1.5;white-space:pre-wrap;color:var(--w-ink)}
+.wall-media{position:relative;margin:10px 0 0;background:#07090f}
+.wall-media img,.wall-media video{display:block;width:100%;max-height:440px;object-fit:contain}
+.wall-media img{cursor:zoom-in}
+#mgrWall .wall-full{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:1rem;padding:0}
+.wall-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px}
+.wall-mid{display:flex;gap:6px}
+#mgrWall .wall-ic{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;min-width:56px;padding:0 12px;border-radius:99px;border:0;background:var(--w-chip);color:var(--w-ink)}
+.wall-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wall-ic.down svg{transform:rotate(180deg)}
+#mgrWall .wall-ic[aria-pressed="true"].up{color:#fff;background:#d6305f}#mgrWall .wall-ic[aria-pressed="true"].down{color:#fff;background:#4a5578}
+.wall-ic[aria-pressed="true"] svg{fill:currentColor}
+.wall-ic.pop svg{animation:wallPop .35s ease}@keyframes wallPop{50%{scale:1.45}}
+.wall-cm{border-top:1px solid var(--w-line);padding:10px 12px}
+.wall-c{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}.wall-c>div{flex:1;background:var(--w-chip);border-radius:14px;padding:8px 11px;font-size:.84rem;line-height:1.45;color:var(--w-ink)}.wall-c b{display:block;font-size:.72rem}
+#mgrWall .wall-mini{background:none;border:0;color:var(--w-soft);font-size:.68rem;padding:8px 2px}
+.wall-form{display:flex;gap:8px}.wall-form input{flex:1;min-width:0;font:500 .86rem system-ui;border:1px solid var(--w-line);background:var(--w-card);color:var(--w-ink);border-radius:99px;padding:10px 14px}
+#mgrWall .wall-form button{background:#6a45c4;color:#fff;border:0;border-radius:99px;padding:0 16px}
+.wall-err{font-size:.74rem;color:#e0567f;margin-top:6px}
+.wall-state{margin:10px 12px 0;font:700 .74rem system-ui;padding:8px 11px;border-radius:12px;background:#fff1c2;color:#4d3800}
 .wall-state.no{background:#ffdcdc;color:#6d1010}
-.wall-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#mrgV23PostComposerModal .mrg-v23-media-grid label:nth-child(n+2),.mrg-v23-post-option[data-post-type="audio"],.mrg-v23-post-option[data-post-type="video"]{display:none!important}
+.wall-act{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px}.wall-act:empty{display:none}
+#wallView{border:0;padding:0;background:#000;color:#fff;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh}
+#wallView[open]{display:flex;flex-direction:column}#wallView::backdrop{background:#000}
+#wallView .wv-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#wallView img,#wallView video{max-width:100%;max-height:100%;object-fit:contain}
+#wallView .wv-bar{display:flex;justify-content:space-between;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+#wallView button{font:700 .85rem system-ui;color:#fff;background:#222a44;border:1px solid #56648a;border-radius:99px;padding:12px 22px;cursor:pointer}
+#mrgV23PostComposerModal .mrg-v23-media-grid label:nth-child(2),.mrg-v23-post-option[data-post-type="audio"]{display:none!important}
 </style>
-<script id="mgr-v77-wall-js">
+<dialog id="wallView" aria-label="Photo or video"><div class="wv-body" id="wvBody"></div><div class="wv-bar"><button type="button" id="wvClose">✕ Close</button><button type="button" id="wvSave">⬇ Save</button></div></dialog>
+<script id="mgr-v78-wall-js">
 (function(){'use strict';
-const $=i=>document.getElementById(i),BUCKET='mgr-member-media';
+const $=i=>document.getElementById(i),BUCKET='mgr-member-media',MAX=4194304;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const db=()=>window.mgrDb&&mgrDb(),adm=()=>window.mgrAdm&&mgrAdm(),me=()=>typeof currentUser!=='undefined'&&currentUser?currentUser:null;
 const list=$('wallList'),msg=t=>{$('wallMsg').textContent=t||''};
-let posts=[],seq=0;
+let posts=[],seq=0,shown='',social=true;const urls={},openC=new Set();
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 11.3-8.5 11.3Z"/></svg>';
+const TALK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.7-5.1A8.4 8.4 0 1 1 21 11.5Z"/></svg>';
+const SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="m8.4 10.7 7.2-4.4M8.4 13.3l7.2 4.4"/></svg>';
+const video=p=>/\.(mp4|webm)$/i.test(p||''),find=id=>posts.find(x=>String(x.id)===String(id));
 function why(e){const t=e&&e.message||'';return e&&(e.code==='PGRST202'||e.code==='42883'||/could not find the function|does not exist|schema cache/i.test(t))?'setup':t||'No connection.'}
-async function load(){const c=db(),n=++seq;if(!c){msg('The Members’ Wall cannot be reached. Check your connection.');return}
+/* signed links are reused for 50 minutes while the page is open, so refreshing does not download the same file again */
+async function sign(c,paths){const now=Date.now();const need=paths.filter(p=>!urls[p]||now-urls[p].t>3e6);
+ if(need.length){try{const s=await c.storage.from(BUCKET).createSignedUrls(need,3600);(s.data||[]).forEach(x=>{if(x.signedUrl)urls[x.path]={u:x.signedUrl,t:now}})}catch(e){}}}
+const src=p=>urls[p.media_path]&&urls[p.media_path].u;
+
+function card(p){const act=(a,t)=>`<button type="button" class="wall-btn" data-act="${a}">${t}</button>`,acts=[];
+ if(adm()&&p.status!=='approved')acts.push(act('approve','✓ Approve'));
+ if(adm()&&p.status!=='declined'&&!(p.status==='approved'&&!p.reports))acts.push(act('decline','Decline'));
+ if(adm()&&p.status==='approved'&&p.reports)acts.push(act('keep','Keep it'));
+ if(adm()||p.is_mine)acts.push(act('remove','Delete'));
+ else if(me()&&p.status==='approved')acts.push(act('report','⚑ Report'));
+ const u=src(p),ava=p.avatar&&/^(data:image\/|https:\/\/)/.test(p.avatar)?`<img src="${esc(p.avatar)}" alt="">`:`<i>${esc(String(p.author_name||'M')[0])}</i>`;
+ const media=!u?'':video(p.media_path)?`<div class="wall-media"><video src="${esc(u)}" controls playsinline preload="metadata" controlslist="nodownload"></video><button type="button" class="wall-full" data-act="view" aria-label="Open video">⤢</button></div>`:`<div class="wall-media"><img src="${esc(u)}" data-act="view" tabindex="0" role="button" alt="Photo posted by ${esc(p.author_name)}. Open it" loading="lazy"></div>`;
+ const heart=(k,n,l)=>`<button type="button" class="wall-ic ${k==='like'?'up':'down'}" data-act="${k}" aria-label="${l}" aria-pressed="${p.my_reaction===k}">${HEART}<span>${+n||0}</span></button>`;
+ const bar=p.status==='approved'&&social?`<div class="wall-bar">${heart('like',p.likes,'Like')}<div class="wall-mid"><button type="button" class="wall-ic" data-act="talk" aria-label="Comments" aria-expanded="${openC.has(String(p.id))}">${TALK}<span>${+p.comments||0}</span></button><button type="button" class="wall-ic" data-act="share" aria-label="Share">${SHARE}</button></div>${heart('dislike',p.dislikes,'Dislike')}</div>`:'';
+ return `<article class="wall-card" id="wall-${esc(p.id)}" data-id="${esc(p.id)}"><div class="wall-who"><span class="wall-ava">${ava}</span><div><b>${esc(p.author_name)}</b><small>${esc(p.account_type)} · ${esc(new Date(p.created_at).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}))}</small></div><span class="wall-tag">MEMBER POST</span></div>${p.body?`<p class="wall-text">${esc(p.body)}</p>`:''}${media}${p.status==='pending'?'<div class="wall-state">Waiting for an official to approve. Not public yet.</div>':p.status==='declined'?`<div class="wall-state no">Declined${p.decline_note?': '+esc(p.decline_note):''}</div>`:''}${adm()&&p.reports?`<div class="wall-state no">Reported (${+p.reports})</div>`:''}${bar}<div class="wall-act">${acts.join('')}</div>${openC.has(String(p.id))?'<div class="wall-cm"></div>':''}</article>`}
+
+async function load(force){const c=db(),n=++seq;if(!c){msg('The Members’ Wall cannot be reached. Check your connection.');return}
  let r;try{r=await c.rpc('mgr_wall')}catch(e){r={error:e}}
  if(n!==seq)return;
- if(r.error){posts=[];list.innerHTML='';msg(why(r.error)==='setup'?(adm()?'The Members’ Wall is not set up yet. Run mgr_run_once.sql in Supabase.':'The Members’ Wall is not open yet.'):'Posts could not be loaded.');return}
- posts=Array.isArray(r.data)?r.data:[];
- const paths=posts.map(p=>p.media_path).filter(Boolean),urls={};
- if(paths.length){try{const s=await c.storage.from(BUCKET).createSignedUrls(paths,3600);(s.data||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl})}catch(e){}}
- if(n!==seq)return;
- if(adm())posts.sort((a,b)=>(b.status==='pending'||b.reports>0)-(a.status==='pending'||a.reports>0));
+ if(r.error){posts=[];shown='';list.innerHTML='';msg(why(r.error)==='setup'?(adm()?'The Members’ Wall is not set up yet. Run the database scripts in Supabase.':'The Members’ Wall is not open yet.'):'Posts could not be loaded.');return}
+ posts=Array.isArray(r.data)?r.data:[];social=!posts.length||'likes' in posts[0];
+ await sign(c,posts.map(p=>p.media_path).filter(Boolean));if(n!==seq)return;
  const waiting=adm()?posts.filter(p=>p.status==='pending').length:0;
- msg(!posts.length?'No member posts yet.':waiting?waiting+' waiting for your approval.':'');
- list.innerHTML=posts.map(p=>{const b=(a,t)=>`<button type="button" class="wall-btn" data-act="${a}" data-id="${esc(p.id)}">${t}</button>`,acts=[];
-  if(adm()&&p.status!=='approved')acts.push(b('approve','✓ Approve'));
-  if(adm()&&p.status!=='declined'&&!(p.status==='approved'&&!p.reports))acts.push(b('decline','Decline'));
-  if(adm()&&p.status==='approved'&&p.reports)acts.push(b('approve','Keep it'));
-  if(adm()||p.is_mine)acts.push(b('remove','Delete'));
-  else if(me()&&p.status==='approved')acts.push(b('report','⚑ Report'));
-  return `<article class="wall-card"><div class="wall-who">${p.avatar&&/^(data:image\/|https:\/\/)/.test(p.avatar)?`<img src="${esc(p.avatar)}" alt="">`:`<i>${esc(String(p.author_name||'M')[0])}</i>`}<div><b>${esc(p.author_name)}</b><small>${esc(p.account_type)} · ${esc(new Date(p.created_at).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}))}</small></div><span class="wall-tag">MEMBER POST</span></div>${p.body?`<p>${esc(p.body)}</p>`:''}${urls[p.media_path]?`<img src="${esc(urls[p.media_path])}" alt="Photo posted by ${esc(p.author_name)}" loading="lazy">`:''}${p.status==='pending'?'<div class="wall-state">Waiting for an official to approve. Not public yet.</div>':p.status==='declined'?`<div class="wall-state no">Declined${p.decline_note?': '+esc(p.decline_note):''}</div>`:''}${adm()&&p.reports?`<div class="wall-state no">Reported by ${+p.reports}</div>`:''}<div class="wall-act">${acts.join('')}</div></article>`}).join('')}
-list.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const p=posts.find(x=>String(x.id)===b.dataset.id),c=db();if(!p||!c)return;const a=b.dataset.act;let r;
+ msg(!posts.length?'No member posts yet. Be the first.':waiting?waiting+' waiting for your approval.':!social&&adm()?'Hearts and comments need mgr_v78_social.sql to be run in Supabase.':'');
+ const sig=JSON.stringify([posts,!!adm(),me()&&me().id,posts.map(p=>src(p))]);
+ if(force||sig!==shown){shown=sig;list.innerHTML=posts.map(card).join('');openC.forEach(comments)}
+ jump()}
+function redraw(p){const el=$('wall-'+p.id);if(!el)return;const t=document.createElement('template');t.innerHTML=card(p);el.replaceWith(t.content);if(openC.has(String(p.id)))comments(String(p.id));shown=''}
+
+async function comments(id,note){const p=find(id),el=$('wall-'+id),box=el&&el.querySelector('.wall-cm'),c=db();if(!p||!box||!c)return;
+ const r=await c.rpc('mgr_comments',{p_post:p.id});const rows=Array.isArray(r.data)?r.data:[];
+ const old=box.querySelector('input'),typed=note?.keep??(old?old.value:'');
+ const mini=(a,cid,t)=>`<button type="button" class="wall-mini" data-cact="${a}" data-cid="${esc(cid)}">${t}</button>`;
+ box.innerHTML=(r.error?'<div class="wall-err">Comments could not be loaded.</div>':rows.slice().reverse().map(x=>`<div class="wall-c"><div><b>${esc(x.author_name)}</b>${esc(x.body)}</div>${adm()&&x.reports?mini('keep',x.id,'Keep ('+(+x.reports)+')'):''}${adm()||x.is_mine?mini('delete',x.id,'Delete'):me()?mini('report',x.id,'Report'):''}</div>`).join('')||'<div class="wall-msg">No comments yet.</div>')
+  +`<form class="wall-form"><input maxlength="300" placeholder="${me()?'Add a kind comment…':'Sign in to comment'}" aria-label="Your comment"><button type="submit">Send</button></form>${note?.text?`<div class="wall-err" role="alert">${esc(note.text)}</div>`:''}`;
+ box.querySelector('input').value=typed}
+list.addEventListener('submit',async e=>{e.preventDefault();const el=e.target.closest('.wall-card'),p=el&&find(el.dataset.id),input=e.target.querySelector('input'),c=db(),text=input.value.trim();
+ if(!p||!c)return;if(!me()){requireLogin();return}if(!text)return;const b=e.target.querySelector('button');b.disabled=true;
+ const r=await c.rpc('mgr_add_comment',{p_id:p.id,p_body:text});
+ if(r.error){comments(String(p.id),{text:why(r.error)==='setup'?'Comments are not open yet.':why(r.error),keep:text});return}
+ p.comments=(+p.comments||0)+1;input.value='';el.querySelector('[data-act="talk"] span').textContent=p.comments;shown='';comments(String(p.id),{keep:''})});
+
+async function share(p,btn){const url=location.href.split('#')[0]+'#wall-'+p.id,data={title:'MGR Members’ Wall',text:'See this post by '+p.author_name+' on MGR',url};
+ try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);msg('Link copied.');btn.setAttribute('aria-label','Link copied')}catch(e){prompt('Copy this link:',url)}}
+let viewing=null;const view=$('wallView');
+function open(p){const u=src(p);if(!u)return;viewing=p;list.querySelectorAll('video').forEach(v=>v.pause());
+ $('wvBody').innerHTML=video(p.media_path)?`<video src="${esc(u)}" controls playsinline autoplay controlslist="nodownload"></video>`:`<img src="${esc(u)}" alt="Photo posted by ${esc(p.author_name)}">`;
+ /* child safety: students' photos and videos can be viewed but not saved, except by the owner or an official */
+ $('wvSave').style.visibility=/student/i.test(p.account_type)&&!p.is_mine&&!adm()?'hidden':'';$('wvSave').textContent='⬇ Save';view.showModal()}
+view.addEventListener('close',()=>{$('wvBody').innerHTML='';viewing=null});
+$('wvClose').onclick=()=>view.close();
+$('wvSave').onclick=async()=>{const p=viewing;if(!p)return;const b=$('wvSave');b.textContent='Saving…';
+ try{const res=await fetch(src(p));if(!res.ok)throw 0;const a=document.createElement('a');a.href=URL.createObjectURL(await res.blob());a.download='MGR-post-'+String(p.id).slice(0,8)+'.'+p.media_path.split('.').pop();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);b.textContent='✓ Saved'}catch(e){b.textContent='Could not save'}};
+
+list.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('img[data-act]')){e.preventDefault();e.target.click()}});
+list.addEventListener('click',async e=>{const el=e.target.closest('.wall-card');if(!el)return;const p=find(el.dataset.id),c=db();if(!p||!c)return;
+ const cb=e.target.closest('[data-cact]');
+ if(cb){if(cb.dataset.cact==='delete'&&!confirm('Delete this comment?'))return;cb.disabled=true;const r=await c.rpc('mgr_comment_action',{p_id:cb.dataset.cid,p_action:cb.dataset.cact});
+  if(r.error){comments(String(p.id),{text:why(r.error)});return}
+  if(cb.dataset.cact==='report'){cb.textContent='Reported';return}
+  if(cb.dataset.cact==='delete'){p.comments=Math.max(0,(+p.comments||0)-1);el.querySelector('[data-act="talk"] span').textContent=p.comments}shown='';comments(String(p.id));return}
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;let r;
+ if(a==='view'){open(p);return}
+ if(a==='share'){share(p,b);return}
+ if(a==='talk'){const id=String(p.id);if(openC.delete(id)){el.querySelector('.wall-cm')?.remove();b.setAttribute('aria-expanded','false')}else{openC.add(id);const d=document.createElement('div');d.className='wall-cm';d.textContent='Loading…';el.append(d);b.setAttribute('aria-expanded','true');comments(id)}return}
+ if(a==='like'||a==='dislike'){if(!me()){requireLogin();return}if(p.busy)return;p.busy=true;
+  try{r=await c.rpc('mgr_react',{p_id:p.id,p_kind:a})}catch(x){r={error:x}}delete p.busy;
+  if(r.error){msg(why(r.error)==='setup'?'Hearts are not open yet.':why(r.error));return}
+  const d=Array.isArray(r.data)?r.data[0]:r.data;if(d){p.likes=d.likes;p.dislikes=d.dislikes;p.my_reaction=d.my_reaction;redraw(p);$('wall-'+p.id).querySelector('[data-act="'+a+'"]').classList.add('pop')}return}
  if(a==='remove'&&!confirm('Delete this post for everyone?'))return;
  if(a==='report'&&!confirm('Report this post to the officials?'))return;
  let note='';if(a==='decline'){note=prompt('Reason for the member (optional):','');if(note===null)return}
  b.disabled=true;
- try{r=a==='remove'?await c.rpc('mgr_remove_post',{p_id:p.id}):a==='report'?await c.rpc('mgr_report_post',{p_id:p.id}):await c.rpc('mgr_review_post',{p_id:p.id,p_approve:a==='approve',p_note:note||null})}catch(x){r={error:x}}
+ try{r=a==='remove'?await c.rpc('mgr_remove_post',{p_id:p.id}):a==='report'?await c.rpc('mgr_report_post',{p_id:p.id}):await c.rpc('mgr_review_post',{p_id:p.id,p_approve:a!=='decline',p_note:note||null})}catch(x){r={error:x}}
  if(r.error){b.disabled=false;msg('Not done: '+why(r.error));return}
- if(a==='remove'&&p.media_path){try{await c.storage.from(BUCKET).remove([p.media_path])}catch(x){}}
+ /* a removed or declined post gives its storage space back at once */
+ if((a==='remove'||a==='decline')&&p.media_path){try{await c.storage.from(BUCKET).remove([p.media_path])}catch(x){}}
  if(a==='report'){b.textContent='Reported';return}
- load()});
+ load(true)});
 
-/* composer: the plus button now sends to the wall */
+/* a shared link opens straight at its post */
+let want=(location.hash.match(/^#wall-([\w-]+)$/)||[])[1];
+function jump(){if(!want)return;const el=$('wall-'+want);if(!el)return;want=null;$('jskip')?.click();setTimeout(()=>{el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),3000)},1100)}
+
+/* ---------- composer: one photo, or one video of 10 seconds or less ---------- */
 const modal=$('mrgV23PostComposerModal'),old=$('mrgV23PostSubmit'),send=old.cloneNode(true);old.replaceWith(send);send.textContent='Send for approval';
 modal.querySelector('h2').textContent='Post to the Members’ Wall';
-modal.querySelector('.modal-tag').textContent='Text and one photo. An official checks every post before others can see it.';
-modal.querySelector('.comments-note').textContent='Do not share phone numbers, addresses or photos of other people without their permission.';
+modal.querySelector('.modal-tag').textContent='Text with one photo, or one video of up to 10 seconds. An official checks every post before others can see it.';
+modal.querySelector('.comments-note').textContent='Do not share phone numbers, addresses or videos of other people without their permission.';
 $('mrgV23PostText').maxLength=600;
 const say=t=>{$('mrgV23PostTypeHint').textContent=t};
-function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('That photo could not be read.')),'image/jpeg',.8)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('That photo could not be read.'))};i.src=u})}
-send.addEventListener('click',async()=>{const c=db(),u=me(),text=$('mrgV23PostText').value.trim(),file=$('mrgV23Image').files?.[0];
- if(!u){requireLogin();return}if(!c){say('NO CONNECTION. NOTHING WAS SENT.');return}if(!text&&!file){say('WRITE SOMETHING OR ADD A PHOTO.');return}
- send.disabled=true;say('SENDING…');let path=null;
- try{if(file){const blob=await shrink(file);const p=u.id+'/'+crypto.randomUUID()+'.jpg';const up=await c.storage.from(BUCKET).upload(p,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;path=p}
+$('mrgV23Image').addEventListener('change',()=>{if($('mrgV23Image').files[0])$('mrgV23Video').value=''});
+$('mrgV23Video').addEventListener('change',()=>{if($('mrgV23Video').files[0])$('mrgV23Image').value=''});
+function shrinkPhoto(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image(),bad=()=>no(new Error('That photo could not be read.'));i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):bad(),'image/jpeg',.82)};i.onerror=()=>{URL.revokeObjectURL(u);bad()};i.src=u})}
+/* re-records the clip at a smaller size (up to 720px). Takes as long as the clip itself. */
+async function shrinkVideo(file,ac){const u=URL.createObjectURL(file),v=document.createElement('video');v.playsInline=true;v.preload='auto';
+ try{await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(new Error('That video could not be read. Try an MP4.'));setTimeout(()=>no(new Error('That video could not be read. Try an MP4.')),15000);v.src=u;v.load()});
+  if(!isFinite(v.duration)||v.duration>10.5)throw new Error(isFinite(v.duration)?'That video is '+Math.round(v.duration)+' seconds. Please trim it to 10 seconds.':'The length of that video could not be read.');
+  const type=/mp4/.test(file.type)?'video/mp4':/webm/.test(file.type)?'video/webm':'';
+  const original=()=>{if(type&&file.size<=MAX)return{blob:file.slice(0,file.size,type),ext:type.slice(6)};throw new Error('This phone could not compress the video. Please choose a smaller or shorter one.')};
+  if(type&&file.size<=2097152)return original();
+  const mime=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp8,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+  const canvas=document.createElement('canvas');if(!mime||!canvas.captureStream)return original();
+  try{const k=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight));canvas.width=Math.round(v.videoWidth*k/2)*2;canvas.height=Math.round(v.videoHeight*k/2)*2;
+   const g=canvas.getContext('2d'),stream=canvas.captureStream(30);
+   if(ac){const dest=ac.createMediaStreamDestination();ac.createMediaElementSource(v).connect(dest);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}else v.muted=true;
+   const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2200000,audioBitsPerSecond:96000}),parts=[];rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+   const done=new Promise(ok=>rec.onstop=ok);let raf;const draw=()=>{g.drawImage(v,0,0,canvas.width,canvas.height);if(!v.ended)raf=requestAnimationFrame(draw)};
+   await v.play();draw();rec.start();
+   await new Promise((ok,no)=>{v.onended=ok;setTimeout(()=>no(new Error('slow')),25000)});
+   rec.stop();await done;cancelAnimationFrame(raf);stream.getTracks().forEach(t=>t.stop());
+   const ext=/mp4/.test(mime)?'mp4':'webm',blob=new Blob(parts,{type:'video/'+ext});
+   if(!blob.size||blob.size>MAX||(type&&blob.size>=file.size&&file.size<=MAX))return original();
+   return{blob,ext}}
+  catch(e){return original()}}
+ finally{v.pause();URL.revokeObjectURL(u)}}
+send.addEventListener('click',async()=>{const c=db(),u=me(),text=$('mrgV23PostText').value.trim(),photo=$('mrgV23Image').files?.[0],clip=$('mrgV23Video').files?.[0];
+ if(!u){requireLogin();return}if(!c){say('NO CONNECTION. NOTHING WAS SENT.');return}if(!text&&!photo&&!clip){say('WRITE SOMETHING, OR ADD A PHOTO OR VIDEO.');return}
+ let ac=null;if(clip){try{ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+ send.disabled=true;say(clip?'PREPARING YOUR VIDEO. KEEP THIS SCREEN OPEN…':'SENDING…');let path=null;
+ try{if(photo||clip){const made=clip?await shrinkVideo(clip,ac):{blob:await shrinkPhoto(photo),ext:'jpg'};
+   say('UPLOADING…');const p=u.id+'/'+crypto.randomUUID()+'.'+made.ext;const up=await c.storage.from(BUCKET).upload(p,made.blob,{contentType:made.blob.type,cacheControl:'31536000'});if(up.error)throw up.error;path=p}
   const r=await c.rpc('mgr_submit_post',{p_body:text,p_media:path});if(r.error)throw r.error;
-  $('mrgV23PostText').value='';$('mrgV23Image').value='';try{localStorage.removeItem('mrg_post_draft_v23')}catch(e){}
-  say('SENT. IT WILL APPEAR AFTER AN OFFICIAL APPROVES IT.');load()}
+  $('mrgV23PostText').value='';$('mrgV23Image').value='';$('mrgV23Video').value='';try{localStorage.removeItem('mrg_post_draft_v23')}catch(e){}
+  say('SENT. IT WILL APPEAR AFTER AN OFFICIAL APPROVES IT.');load(true)}
  catch(e){if(path){try{await c.storage.from(BUCKET).remove([path])}catch(x){}}
-  const w=why(e);say('NOT SENT: '+(w==='setup'||/bucket/i.test(w)?'the Members’ Wall is not open yet.':w))}
- send.disabled=false});
+  const w=why(e);say('NOT SENT: '+(w==='setup'||/bucket|mime/i.test(w)?'videos are not open yet.':/row-level security|policy/i.test(w)?'uploads are not allowed for this account, or storage is full.':w))}
+ finally{try{ac&&ac.close()}catch(e){}send.disabled=false}});
 $('wallWrite').addEventListener('click',()=>{if(!me()){requireLogin();return}say('');openModal('mrgV23PostComposerModal')});
-$('wallRefresh').addEventListener('click',load);
-let last=0;new IntersectionObserver(es=>{if(es[0].isIntersecting&&Date.now()-last>15000){last=Date.now();load()}}).observe($('mgrWall'));
-let who='';setInterval(()=>{const k=(me()?.id||'')+'|'+!!adm();if(k!==who){who=k;load()}},2000);
+$('wallRefresh').addEventListener('click',()=>load(true));
+let last=0;new IntersectionObserver(es=>{if(es[0].isIntersecting){if(Date.now()-last>30000){last=Date.now();load()}}else list.querySelectorAll('video').forEach(v=>v.pause())}).observe($('mgrWall'));
+let who='';setInterval(()=>{const k=(me()?.id||'')+'|'+!!adm();if(k!==who){who=k;openC.clear();load(true)}},2000);
 load();
 })();
 </script>
+
 </body>
 </html>
