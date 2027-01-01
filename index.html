@@ -14,7 +14,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#07050f" name="theme-color"/>
 <!-- MGR V58 authentication/profile integration -->
-<title>Multiverse Global Records — MGR V88</title>
+<title>Multiverse Global Records — MGR V89</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Dancing+Script:wght@600;700&amp;display=swap" rel="stylesheet"/>
 <style>
@@ -1153,6 +1153,7 @@ body.light-mode #mrgMultiverseOverlay .mrg-v15-card{background:#f4f0e7!important
 #bbManage{min-width:0}
 .pf-cover{transition:height .35s}.pf-cover.vid{height:190px}.pf-cover.vid:after{display:none}
 .pf-cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pf-cover.has-image:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 48%,rgba(10,12,28,.72))}
 .pf-cover.vid:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 55%,rgba(10,12,28,.85))}
 .pf-cover span{z-index:1}.pf-cvbtn{position:absolute;left:12px;bottom:10px;z-index:2;padding:6px 12px;border-radius:99px;background:rgba(8,8,20,.62);border:1px solid rgba(232,241,255,.5);font-size:.72rem;color:#e8f1ff;cursor:pointer;backdrop-filter:blur(6px)}.pf-cv-duration-wrap{position:absolute;right:12px;bottom:10px;z-index:3;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:99px;background:rgba(8,8,20,.72);border:1px solid rgba(232,241,255,.42);color:#e8f1ff;font-size:.68rem;backdrop-filter:blur(8px)}.pf-cv-duration-wrap select{border:0;background:transparent;color:#fff;font:600 .7rem Manrope, sans-serif;outline:none}.pf-cv-duration-wrap option{background:#111327;color:#fff}.pf-cv-duration-wrap[style*="display:none"]{display:none!important}
 </style>
@@ -1185,6 +1186,7 @@ body.light-mode #mrgMultiverseOverlay .mrg-v15-card{background:#f4f0e7!important
 }
 #mrgProfileModal .pf-cover{height:82px;overflow:hidden}
 #mrgProfileModal .pf-cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#mrgProfileModal .pf-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #mrgProfileModal .pf-cover:after{pointer-events:none}
 #mrgProfileModal .pf-cvbtn{z-index:2;max-width:calc(100% - 110px);font-size:.68rem}
 #mrgProfileModal .pf-cv-duration-wrap{z-index:2;font-size:.65rem}
@@ -1920,7 +1922,7 @@ body.light-mode #mgrWall .wall-top{background:#303437;color:#fff}
 </div>
 <!-- V58 — Unified user/staff/admin profile -->
 <div class="modal" id="mrgProfileModal" aria-hidden="true" role="dialog" aria-labelledby="mrgProfileHeading"><button class="modal-close" data-close="" type="button" aria-label="Close profile">×</button>
-<div class="pf-cover" id="pfCover"><video id="pfCoverVid" muted loop playsinline preload="metadata" hidden></video><span><span class="mgr-mono" role="img" aria-label="MGR"></span></span><label class="pf-cvbtn" id="pfCvBtn" for="pfCoverInput" style="display:none">🎬 Add cover video</label><label class="pf-cv-duration-wrap" id="pfCvDurationWrap" style="display:none"><span>Clip</span><select id="pfCoverDuration" aria-label="Cover video duration"><option value="2">2 sec</option><option value="3" selected>3 sec</option><option value="4">4 sec</option></select></label><input id="pfCoverInput" type="file" accept="video/*" hidden></div>
+<div class="pf-cover" id="pfCover"><img id="pfCoverImg" alt="Profile banner image" hidden><video id="pfCoverVid" muted loop playsinline preload="metadata" hidden></video><span><span class="mgr-mono" role="img" aria-label="MGR"></span></span><label class="pf-cvbtn" id="pfCvBtn" for="pfCoverInput" style="display:none">＋ Add banner image or video</label><label class="pf-cv-duration-wrap" id="pfCvDurationWrap" style="display:none"><span>Clip</span><select id="pfCoverDuration" aria-label="Cover video duration"><option value="2">2 sec</option><option value="3" selected>3 sec</option><option value="4">4 sec</option></select></label><input id="pfCoverInput" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" hidden></div>
 <div class="pf-head"><div class="pf-hexw"><div class="pf-hex"><div class="pf-hex-in" id="mrgProfileAvatar" aria-label="Profile picture">M</div></div><label class="pf-cam mrg-avatar-edit" for="mrgProfilePhotoInput" title="Add or change photo" aria-label="Add or change profile photo">📷</label></div>
 <h2 id="mrgProfileHeading">My <span class="mgr-mono" role="img" aria-label="MGR"></span> Profile</h2><p class="pf-role" id="mrgProfileRoleLabel">MGR Profile</p><span class="pf-chip" id="mrgProfileMembership" hidden></span></div>
 <div id="mrgProfileGuest" style="display:none"><div class="mrg-profile-card"><p class="modal-note">You are browsing MGR as a guest. Sign in or register to get your own profile — available to individuals, students, teachers, schools, organisations and companies.</p><div class="mrg-promotion-actions"><button class="pill pill-gold" id="mrgProfileGuestSignIn" type="button">🔐 Sign In</button><button class="pill pill-ghost" id="mrgProfileGuestRegister" type="button">📝 Register</button></div></div></div>
@@ -1937,7 +1939,7 @@ body.light-mode #mgrWall .wall-top{background:#303437;color:#fff}
 <div class="mrg-profile-extra" id="mrgProfileExtra"></div>
 <div class="mrg-profile-photo-tools" id="mrgProfilePhotoTools" hidden><div class="mrg-photo-tool-head"><strong>Photo framing</strong><button type="button" class="mrg-photo-remove" id="mrgProfilePhotoRemove">Remove photo</button></div>
 <label>Zoom <input id="mrgProfilePhotoZoom" type="range" min="1" max="2.2" step=".05" value="1"></label><label>Vertical position <input id="mrgProfilePhotoY" type="range" min="0" max="100" step="1" value="50"></label></div>
-<button type="button" class="mrg-photo-remove" id="pfCoverRemove" hidden>Remove cover video</button>
+<button type="button" class="mrg-photo-remove" id="pfCoverRemove" hidden>Remove banner</button>
 <button class="pill pill-gold mrg-profile-save" id="mrgProfileSave" type="button"><span>Save profile</span><span aria-hidden="true">→</span></button>
 </div>
 <div class="mrg-profile-section" id="mrgProfileAdminBox" style="display:none"><h3>Administration</h3><p class="modal-note">Your account holds administrator access. Opening the dashboard may ask for your administrator password.</p><div class="mrg-promotion-actions"><button class="pill pill-gold" id="mrgProfileAdminOpen" type="button">🔑 Open Admin Dashboard</button></div></div>
@@ -2348,7 +2350,7 @@ function mgrPaintMember(name){
  set('mrgProfileTypeHint',e=>e.textContent=ctx.typeLocked?'Your account type was set when you registered.':'Choose the type that fits you — individual, student, teacher, school or organization.');
  set('mrgProfileAccountType',e=>e.textContent=mgrTypeLabel(ctx.type));
  set('mrgProfileAccessRole',e=>e.textContent=role);
- mgrRenderExtra(ctx.type,ctx.details);window.mgrPaintCover&&window.mgrPaintCover(ctx.details&&ctx.details.profile_cover||'');
+ mgrRenderExtra(ctx.type,ctx.details);window.mgrPaintCover&&window.mgrPaintCover(ctx.details&&ctx.details.profile_cover||'',ctx.details&&ctx.details.profile_cover_type||'video');
  set('mrgProfileAdminBox',e=>e.style.display=mgrIsAdminRole()?'block':'none');
  set('mrgProfilePromo',e=>e.style.display=mgrIsAdminRole()?'none':'block');
  document.querySelectorAll('[data-mrg-promotion="staff"]').forEach(b=>b.style.display=currentRole==='staff'?'none':'');
@@ -5939,7 +5941,7 @@ function adm(m){return function(){var k=$('adminKeyBtn');if(k)k.click();setTimeo
 function items(){var G=[],A=!!member(),P=admin();
  if(!A)return [['ACCOUNT',[['🔑','Sign in','Open your account',function(){openModal('signinModal')}],['📝','Register','Organisation, school, student…',reg()]]]];
  G.push(['CREATE',[['✍️','Text post','Share an update',post('text')],['📷','Photo post','Share an image',post('image')],['🎬','Video post','Up to 10 seconds',post('video')]]]);
- G.push(['MY PROFILE',[['👁','View profile','Your public card',function(){if(typeof openMGRProfile==='function')openMGRProfile()}],['✎','Edit profile','Name, type, details',function(){editProfile()}],['📸','Change photo','Hexagon picture',function(){editProfile(true)}],['🎬','Cover video','Short looping background',function(){editProfile();setTimeout(function(){$('pfCoverInput').click()},250)}],['⚽','Join sports','Pick your activities',function(){go('pageSports')}]]]);
+ G.push(['MY PROFILE',[['👁','View profile','Your public card',function(){if(typeof openMGRProfile==='function')openMGRProfile()}],['✎','Edit profile','Name, type, details',function(){editProfile()}],['📸','Change photo','Hexagon picture',function(){editProfile(true)}],['🖼️','Profile banner','Upload an image or short video',function(){editProfile();setTimeout(function(){$('pfCoverInput').click()},250)}],['⚽','Join sports','Pick your activities',function(){go('pageSports')}]]]);
  G.push(['PEOPLE',[['📝','Register someone','Student, school, organisation',reg()]].concat(P?[['✅','Verify members','Accept pending registrations',adm('registrations')],['👥','Review profiles','All member profiles',adm('users')]]:[])]);
  if(P)G.push(['SITE EDITING',[['🖊','Write on the board','Announcements, video, tables',function(){window.mgrOpenStudio&&window.mgrOpenStudio()}],['⭐','Season plan','Choose sports to run first',function(){go('pageSports')}],['📅','Calendar activities','Add to the calendar',function(){go('page2')}],['🛡','Admin dashboard','All admin tools',adm('')]]]);
  return G}
@@ -5956,15 +5958,28 @@ window.mgrHub=hub;
 </script>
 <script id="mgr-cover-js">
 (function(){try{
-var $=function(i){return document.getElementById(i)},v=$('pfCoverVid'),cv=$('pfCover'),rm=$('pfCoverRemove'),cur='',duration=$('pfCoverDuration'),durationWrap=$('pfCvDurationWrap');
+var $=function(i){return document.getElementById(i)},v=$('pfCoverVid'),img=$('pfCoverImg'),cv=$('pfCover'),rm=$('pfCoverRemove'),cur='',curType='video',duration=$('pfCoverDuration'),durationWrap=$('pfCvDurationWrap'),pick=$('pfCoverInput');
 var mem=function(){return typeof isLoggedIn!=='undefined'&&isLoggedIn&&typeof currentUser!=='undefined'&&currentUser};
 function say(m){var e=$('mrgProfileStatus');if(e)e.textContent=m||''}
-function paint(u){if(!mem())u='';if(u!==undefined){cur=u||'';if(cur){v.src=cur;v.hidden=false}else{v.removeAttribute('src');v.hidden=true}cv.classList.toggle('vid',!!cur);rm.hidden=!cur}var editable=!!mem();$('pfCvBtn').style.display=editable?'':'none';if(durationWrap)durationWrap.style.display=editable?'':'none'}
+function paint(u,type){
+ if(!mem())u='';
+ if(u!==undefined){
+  cur=u||'';curType=type||'video';
+  if(cur){
+   if(curType==='image'){img.src=cur;img.hidden=false;v.pause();v.removeAttribute('src');v.hidden=true}
+   else{v.src=cur;v.hidden=false;img.removeAttribute('src');img.hidden=true;cv.classList.add('vid')}
+  }else{v.pause();v.removeAttribute('src');v.hidden=true;img.removeAttribute('src');img.hidden=true}
+  cv.classList.toggle('vid',!!cur&&curType==='video');cv.classList.toggle('has-image',!!cur&&curType==='image');
+  rm.hidden=!cur;
+ }
+ var editable=!!mem();if($('pfCvBtn'))$('pfCvBtn').style.display=editable?'':'none';
+ if(durationWrap)durationWrap.style.display=editable&&curType!=='image'?'':'none';
+}
 window.mgrPaintCover=paint;
-function keep(u){if(typeof mgrProfileCtx!=='undefined')mgrProfileCtx.details=Object.assign({},mgrProfileCtx.details||{},{profile_cover:u||''})}
-if(window.IntersectionObserver)new IntersectionObserver(function(e){if(!cur)return;if(e[0].isIntersecting&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(function(){});else v.pause()}).observe(v);
-function data(b){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=function(){no(new Error('Could not read the video.'))};r.readAsDataURL(b)})}
-async function make(f){
+function keep(u,type){if(typeof mgrProfileCtx!=='undefined')mgrProfileCtx.details=Object.assign({},mgrProfileCtx.details||{},{profile_cover:u||'',profile_cover_type:u?(type||'video'):''})}
+if(window.IntersectionObserver)new IntersectionObserver(function(e){if(!cur||curType!=='video')return;if(e[0].isIntersecting&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(function(){});else v.pause()}).observe(v);
+function readFile(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=function(){no(new Error('Could not read the selected file.'))};r.readAsDataURL(f)})}
+async function makeVideo(f){
  if(!/^video\//.test(f.type))throw new Error('Choose a video file.');
  if(f.size>80*1048576)throw new Error('Choose a video under 80 MB.');
  var u=URL.createObjectURL(f),m=document.createElement('video');m.muted=true;m.playsInline=true;m.preload='auto';m.src=u;
@@ -5976,15 +5991,38 @@ async function make(f){
  rec.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
  var s=Math.max(W/m.videoWidth,H/m.videoHeight),dw=m.videoWidth*s,dh=m.videoHeight*s;
  rec.start(250);await m.play();var t0=performance.now();
- await new Promise(function(r){(function f(){x.drawImage(m,(W-dw)/2,(H-dh)/2,dw,dh);say('Preparing your cover… '+Math.round(Math.min(1,m.currentTime/d)*100)+'%');if(m.currentTime>=d||m.ended||performance.now()-t0>(d+4)*1000)r();else requestAnimationFrame(f)})()});
- m.pause();rec.stop();await done;URL.revokeObjectURL(u);return new Blob(ch,{type:mime.split(';')[0]})}
-async function store(b){var ext=b.type.indexOf('mp4')>-1?'mp4':'webm';
- try{var path=currentUser.id+'/cover.'+ext,bk=mgrSupabase.storage.from('mgr-profile-media'),r=await bk.upload(path,b,{contentType:b.type,upsert:true});if(r.error)throw r.error;return bk.getPublicUrl(path).data.publicUrl+'?v='+Date.now()}
- catch(e){if(b.size<=400*1024)return data(b);throw new Error('Cover could not be uploaded yet. Run mgr_profile_media.sql in Supabase. ('+(e.message||e)+')')}}
-$('pfCoverInput').addEventListener('change',async function(e){var f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!mem())return;
- try{say('Preparing your cover…');var u=await store(await make(f));keep(u);paint(u);say('Cover ready. Tap Save profile to keep it.');if(typeof mgrFeedback==='function')mgrFeedback('Cover video ready — save your profile.','ok')}
- catch(x){say(x.message||'Cover could not be prepared.')}});
-rm.addEventListener('click',function(){keep('');paint('');say('Cover removed. Tap Save profile to keep this.')});
+ await new Promise(function(r){(function f(){x.drawImage(m,(W-dw)/2,(H-dh)/2,dw,dh);say('Preparing your cover video… '+Math.round(Math.min(1,m.currentTime/d)*100)+'%');if(m.currentTime>=d||m.ended||performance.now()-t0>(d+4)*1000)r();else requestAnimationFrame(f)})()});
+ m.pause();rec.stop();await done;URL.revokeObjectURL(u);return new Blob(ch,{type:mime.split(';')[0]})
+}
+async function makeImage(f){
+ if(!/^image\//.test(f.type))throw new Error('Choose an image file.');
+ if(f.size>20*1048576)throw new Error('Choose an image under 20 MB.');
+ var data=await readFile(f),im=new Image(),url=URL.createObjectURL(f);
+ await new Promise(function(ok,no){im.onload=ok;im.onerror=function(){no(new Error('This image could not be opened.'))};im.src=url});
+ var max=1600,s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*s)),h=Math.max(1,Math.round(im.naturalHeight*s)),c=document.createElement('canvas');c.width=w;c.height=h;
+ var x=c.getContext('2d');if(!x){URL.revokeObjectURL(url);throw new Error('Image optimisation is not supported on this device.')}
+ x.fillStyle='#101321';x.fillRect(0,0,w,h);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,h);URL.revokeObjectURL(url);
+ var blob=await new Promise(function(ok){c.toBlob(ok,'image/webp',.88)});
+ if(!blob)throw new Error('Could not optimise this banner image.');
+ return blob
+}
+async function store(blob,type){
+ var ext=type==='image'?'webp':(blob.type.indexOf('mp4')>-1?'mp4':'webm'),path=currentUser.id+'/cover.'+ext,bk=mgrSupabase.storage.from('mgr-profile-media');
+ var r=await bk.upload(path,blob,{contentType:blob.type,upsert:true,cacheControl:'3600'});
+ if(r.error)throw new Error('Banner upload failed: '+(r.error.message||'Storage rejected the file.'));
+ return bk.getPublicUrl(path).data.publicUrl+'?v='+Date.now()
+}
+pick.addEventListener('change',async function(e){
+ var f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!mem())return;
+ try{
+  say('Preparing your banner…');
+  var isImage=/^image\//.test(f.type),blob=isImage?await makeImage(f):await makeVideo(f),kind=isImage?'image':'video';
+  var u=await store(blob,kind);keep(u,kind);paint(u,kind);
+  say(kind==='image'?'Banner image uploaded. Tap Save profile to keep it.':'Banner video uploaded. Tap Save profile to keep it.');
+  if(typeof mgrFeedback==='function')mgrFeedback(kind==='image'?'Banner image ready — save your profile.':'Banner video ready — save your profile.','ok')
+ }catch(x){say(x.message||'Banner could not be prepared.');if(typeof mgrFeedback==='function')mgrFeedback(x.message||'Banner could not be prepared.','error')}
+});
+rm.addEventListener('click',function(){keep('','');paint('','');say('Banner removed. Tap Save profile to keep this.')});
 }catch(e){console.warn('MGR cover',e)}})();
 </script>
 <style id="mgrFX2">
