@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MGR V81: responsive refinement and community interaction layout -->
+<!-- MGR V84: verified competitor identity, annual theme and official matchup presentation; based on V83. -->
 <!-- MGR V80: donation centre interface and navigation update; based on supplied V78. -->
 <!-- MGR V69: expanded student achievement pathways, bespoke student insignia, and enhanced supplied intro video. -->
 <!-- MGR V63 CLOCK ↔ GLOBE INTERACTION FIX; preserves V61/V62 features -->
@@ -8,13 +8,13 @@
 
 <html lang="en">
 <head>
-<meta name="mrg-build" content="MGR V68">
+<meta name="mrg-build" content="MGR V84">
 <!-- V46 FRONT-END AUDIT: surgical stability pass from approved V45; no visual redesign. -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#07050f" name="theme-color"/>
 <!-- MGR V58 authentication/profile integration -->
-<title>Multiverse Global Records — MGR V80</title>
+<title>Multiverse Global Records — MGR V85</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Dancing+Script:wght@600;700&amp;display=swap" rel="stylesheet"/>
 <style>
@@ -1313,7 +1313,7 @@ body.light-mode #mrgMultiverseOverlay .mrg-v15-card{background:#f4f0e7!important
 @media(prefers-reduced-motion:reduce){#jv{filter:none}}
 </style>
 <style id="mgr-v69-arena-focus">#mgrArena.mrg-arena-focus{animation:mrgArenaFocus 1.8s ease-out}@keyframes mrgArenaFocus{0%{outline:2px solid rgba(236,194,104,.85);outline-offset:5px}100%{outline:2px solid transparent;outline-offset:12px}}@media(prefers-reduced-motion:reduce){#mgrArena.mrg-arena-focus{animation:none;outline:2px solid rgba(236,194,104,.7)}}</style>
-<!-- MGR V81: restrained visual system and adaptive community controls -->
+<!-- MGR V83: restrained visual system and adaptive community controls -->
 <style id="mgr-v81-refinement">
 :root{--mgr-v81-ink:#202326;--mgr-v81-muted:#62686d;--mgr-v81-paper:#f5f3ed;--mgr-v81-line:#d8d5cd;--mgr-v81-brass:#a68a50}
 /* Keep the page inside the device viewport without changing the existing layout model. */
@@ -1451,7 +1451,7 @@ body.light-mode #mgrWall .wall-top{background:#303437;color:#fff}
 <a class="nav-link" data-open="registerModal" href="#">📝 Register</a>
 <a class="nav-link" data-open="signinModal" href="#">🔑 Sign In</a>
 <a class="nav-link" data-open="joinModal" href="#">🤝 Join Us</a>
-<a class="nav-link" data-mgr-modal="aboutModal" href="#">ℹ️ About / Founder</a>
+<a class="nav-link" data-mgr-modal="aboutModal" href="#">About / Founder</a>
 <a class="nav-link" href="#" id="navLegal">⚖️ Legal &amp; Safety</a>
 <a class="nav-link" data-mgr-modal="waModal" href="#">📞 Contact</a>
 <a class="nav-link" href="#" id="signOutLink" style="display:none;">🚪 Sign Out</a>
@@ -1572,8 +1572,8 @@ body.light-mode #mgrWall .wall-top{background:#303437;color:#fff}
 <div class="stat"><span class="stat-num" data-target="142">0</span><span class="stat-label">Organisations</span></div>
 <div class="stat"><span class="stat-num" data-target="57">0</span><span class="stat-label">Competitions</span></div>
 </div>
-<button class="promo-bar" id="mgrCompPromo" type="button"><span class="promo-mark">🏅</span><span class="promo-text"><b>Competitions &amp; Tournaments</b><small>Sports • Academic • Talent</small></span><span class="promo-arrow">→</span></button>
-<button class="promo-bar mrg-market-launch" data-open="marketplaceModal" type="button"><span class="promo-mark">🛍️</span><span class="promo-text"><b>Multiverse Marketplace</b><small>Uniforms • Attire • Gifts • Learning • More</small></span><span class="promo-arrow">→</span></button>
+<button class="promo-bar" id="mgrCompPromo" type="button"><span class="promo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v4M8 20h8"></path></svg></span><span class="promo-text"><b>Competitions &amp; Tournaments</b><small>Sports • Academic • Talent</small></span><span class="promo-arrow">→</span></button>
+<button class="promo-bar mrg-market-launch" data-open="marketplaceModal" type="button"><span class="promo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"></path></svg></span><span class="promo-text"><b>Multiverse Marketplace</b><small>Uniforms • Attire • Gifts • Learning • More</small></span><span class="promo-arrow">→</span></button>
 <button class="promo-bar" id="eiPromoBar" type="button">
 <span class="promo-mark"><img decoding="async" alt="AI/EI" data-asset="mgrAssetEi"/></span>
 <span class="promo-text"><b>AI / EI — Ask or Learn</b><small>Ask questions • Research help • Guided learning</small></span>
@@ -1591,6 +1591,27 @@ body.light-mode #mgrWall .wall-top{background:#303437;color:#fff}
  <div class="ar-bar"><span id="arPath">All niches</span><button type="button" class="ar-btn ghost" id="arNew" hidden>+ New competition</button></div>
  <div class="ar-grid" id="arGrid" aria-live="polite"></div>
   <div class="ar-acts" id="arActs"></div>
+
+<section id="mgrV84CompetitionIdentity" aria-labelledby="mgrV84Title">
+  <div class="v84-head">
+    <div><span class="v84-kicker">OFFICIAL COMPETITION PRESENTATION</span><h2 id="mgrV84Title">Fixtures &amp; Matchups</h2><p>Verified competitor identities are automatically carried into official fixtures and season presentations.</p></div>
+    <span class="v84-season-mark" id="v84SeasonMark">MGR · 2027</span>
+  </div>
+  <div class="v84-fixture-tools"><label for="v84SeasonFilter">Competition year</label><select id="v84SeasonFilter"><option value="all">All seasons</option></select><button type="button" class="v84-btn v84-secondary" id="v84FixtureRefresh">Refresh fixtures</button></div>
+  <div id="v84FixtureList" class="v84-fixture-list" aria-live="polite"><p class="v84-state">Loading official fixtures…</p></div>
+  <section class="v84-entry" aria-labelledby="v84IdentityTitle">
+    <div><span class="v84-kicker">COMPETITOR REGISTRATION</span><h3 id="v84IdentityTitle">Submit your official identity</h3><p>Schools, national representatives, teams, individuals and organisations can submit their official badge, flag, emblem or portrait. MGR reviews submissions before they appear publicly.</p></div>
+    <div id="v84IdentityBody"><p class="v84-state">Sign in to connect an identity to your MGR registration.</p></div>
+  </section>
+  <section class="v84-admin" id="v84Admin" hidden aria-labelledby="v84AdminTitle">
+    <div class="v84-admin-head"><div><span class="v84-kicker">MGR STAFF WORKSPACE</span><h3 id="v84AdminTitle">Competition identity &amp; fixture control</h3></div><span class="v84-admin-tag">Authorised staff</span></div>
+    <div class="v84-admin-grid">
+      <section><h4>Identity verification</h4><div id="v84ReviewQueue"><p class="v84-state">Loading submissions…</p></div></section>
+      <section><h4>Annual competition theme</h4><form id="v84ThemeForm"><label>Season year<input name="year" type="number" min="2020" max="2100" value="2027" required></label><label>Theme name<input name="name" maxlength="70" placeholder="e.g. Heritage Gold" required></label><label>Unique theme colour<input name="colour" type="color" value="#B68B45" required></label><button class="v84-btn" type="submit">Save season theme</button><p class="v84-msg" id="v84ThemeMsg" role="status"></p></form><p class="v84-help">Each year keeps its own colour. A colour already assigned to another season cannot be reused.</p></section>
+      <section class="v84-fixture-admin"><h4>Create official fixture</h4><form id="v84FixtureForm"><label>Competition<select name="competition" required><option value="">Choose a competition</option></select></label><label>Season year<input name="year" type="number" min="2020" max="2100" value="2027" required></label><label>Fixture title<input name="title" maxlength="160" minlength="3" placeholder="e.g. National Schools Final" required></label><div class="v84-two"><label>Competitor A<select name="a" required><option value="">Select competitor</option></select></label><label>Competitor B<select name="b" required><option value="">Select competitor</option></select></label></div><label>Round<input name="round" maxlength="80" placeholder="Final / Semi-final / Heat"></label><label>Date and time<input name="date" type="datetime-local"></label><label>Venue<input name="venue" maxlength="160" placeholder="Venue or online location"></label><button class="v84-btn" type="submit">Publish fixture</button><p class="v84-msg" id="v84FixtureMsg" role="status"></p></form></section>
+    </div>
+  </section>
+</section>
  <dialog class="ar-dlg" id="arDlg" aria-label="Competition"><button type="button" class="ar-x" id="arX" aria-label="Close">×</button><div id="arBody"></div></dialog>
 </section>
 </div></section>
@@ -2454,7 +2475,7 @@ async function applySession(session){
    else {try{const r=await mgrSupabase.from('mgr_roles').select('developer,status,title,updated_at').eq('user_id',currentUser.id).eq('status','active').order('updated_at',{ascending:false}).limit(1).maybeSingle(); const role=r.data?.developer; currentRole=role?(role==='developer'?'developer':role==='admin'?'admin':(role==='staff'||role==='subordinate_developer')?'staff':null):null}catch(e){}}
  }
  if(currentUser){ try{await ensureMGRProfile();}catch(e){mgrFeedback('MGR profile could not be synchronised: '+(e?.message||e),'error');} await completePendingRegistration(); }
- refreshGateUI(); document.getElementById("adminKeyBtn")?.style.setProperty("display","flex"); if(currentRole){ mgrFeedback('Signed in: '+(currentRole==='developer'?'Master Admin':currentRole==='admin'?'Administrator':'MGR Staff'),'ok'); } else if(currentUser) mgrFeedback('Google sign-in succeeded. Your MGR user profile is active.','info'); window.dispatchEvent(new Event("mgr-auth-ready"));
+ refreshGateUI(); window.dispatchEvent(new CustomEvent("mgr-auth-state",{detail:{signedIn:!!currentUser,userId:currentUser?.id||null}})); document.getElementById("adminKeyBtn")?.style.setProperty("display","flex"); if(currentRole){ mgrFeedback('Signed in: '+(currentRole==='developer'?'Master Admin':currentRole==='admin'?'Administrator':'MGR Staff'),'ok'); } else if(currentUser) mgrFeedback('Google sign-in succeeded. Your MGR user profile is active.','info'); window.dispatchEvent(new Event("mgr-auth-ready"));
 }
 async function completePendingRegistration(){
   const raw=localStorage.getItem('mgrPendingRegistration'); if(!raw||!currentUser||!mgrSupabase)return;
@@ -6163,6 +6184,69 @@ function setup(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
 </script>
+
+<style id="mgr-v84-competition-identity-css">
+#mgrV84CompetitionIdentity{--v84-ink:#f3f0e8;--v84-muted:#b9b6ae;--v84-line:rgba(190,174,139,.24);--v84-panel:rgba(20,22,24,.88);--v84-gold:#b68b45;--v84-season:#b68b45;box-sizing:border-box;margin:clamp(22px,4vw,42px) 0 18px;padding:clamp(14px,2.8vw,24px);border:1px solid var(--v84-line);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),#151719;color:var(--v84-ink);text-align:left;overflow:hidden}
+#mgrV84CompetitionIdentity *{box-sizing:border-box}#mgrV84CompetitionIdentity .v84-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:1px solid var(--v84-line);padding-bottom:16px}#mgrV84CompetitionIdentity .v84-kicker{display:block;font:700 .58rem/1.4 ui-monospace,monospace;letter-spacing:.17em;color:var(--v84-season)}#mgrV84CompetitionIdentity h2{margin:5px 0;font-size:clamp(1.45rem,4vw,2.15rem);letter-spacing:-.035em}#mgrV84CompetitionIdentity h3{margin:5px 0 7px;font-size:clamp(1.05rem,2.6vw,1.35rem)}#mgrV84CompetitionIdentity p{margin:5px 0;color:var(--v84-muted);font-size:.78rem;line-height:1.55}#mgrV84CompetitionIdentity .v84-season-mark{flex:none;padding:7px 10px;border:1px solid var(--v84-season);color:var(--v84-season);font:700 .62rem ui-monospace,monospace;letter-spacing:.08em}#mgrV84CompetitionIdentity .v84-fixture-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:15px 0}#mgrV84CompetitionIdentity label{display:block;color:var(--v84-muted);font-size:.7rem;line-height:1.45}#mgrV84CompetitionIdentity input,#mgrV84CompetitionIdentity select{display:block;width:100%;min-width:0;margin-top:5px;padding:10px 11px;border:1px solid var(--v84-line);border-radius:7px;background:#202326;color:#f5f2ea;font:inherit;font-size:16px}#mgrV84CompetitionIdentity .v84-fixture-tools select{width:auto;min-width:125px;margin:0}#mgrV84CompetitionIdentity .v84-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid var(--v84-gold);border-radius:7px;background:var(--v84-gold);color:#171717;font-size:.7rem;font-weight:800;cursor:pointer}#mgrV84CompetitionIdentity .v84-secondary{background:transparent;color:var(--v84-ink)}#mgrV84CompetitionIdentity .v84-btn:disabled{opacity:.55;cursor:wait}#mgrV84CompetitionIdentity .v84-fixture-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}#mgrV84CompetitionIdentity .v84-state{grid-column:1/-1;padding:18px;border:1px dashed var(--v84-line);text-align:center}#mgrV84CompetitionIdentity .v84-poster{position:relative;min-width:0;padding:15px;border:1px solid color-mix(in srgb,var(--v84-season) 48%,transparent);border-top:3px solid var(--v84-season);background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--v84-season) 15%,transparent),transparent 62%),#202326;overflow:hidden}#mgrV84CompetitionIdentity .v84-poster-top{display:flex;justify-content:space-between;gap:8px;color:var(--v84-muted);font:700 .56rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}#mgrV84CompetitionIdentity .v84-poster-title{margin:12px 0 4px;font-size:1rem;font-weight:800;line-height:1.2}#mgrV84CompetitionIdentity .v84-category{color:var(--v84-season);font:700 .58rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}#mgrV84CompetitionIdentity .v84-faceoff{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:16px 0 13px}#mgrV84CompetitionIdentity .v84-side{min-width:0;text-align:center}#mgrV84CompetitionIdentity .v84-emblem{display:grid;place-items:center;width:clamp(58px,10vw,86px);height:clamp(58px,10vw,86px);margin:0 auto 8px;border:1px solid color-mix(in srgb,var(--v84-season) 55%,#777);border-radius:50%;background:#111416;overflow:hidden;color:#e9e4d9;font:800 .85rem ui-monospace,monospace}#mgrV84CompetitionIdentity .v84-emblem img{width:100%;height:100%;object-fit:contain;padding:5px}#mgrV84CompetitionIdentity .v84-side strong{display:block;overflow-wrap:anywhere;font-size:.78rem;line-height:1.25}#mgrV84CompetitionIdentity .v84-side small{display:block;margin-top:3px;color:var(--v84-muted);font-size:.58rem;text-transform:uppercase;letter-spacing:.07em}#mgrV84CompetitionIdentity .v84-vs{color:var(--v84-season);font:800 .85rem ui-monospace,monospace}#mgrV84CompetitionIdentity .v84-meta{display:flex;flex-wrap:wrap;gap:6px 13px;padding-top:10px;border-top:1px solid var(--v84-line);color:var(--v84-muted);font-size:.64rem}#mgrV84CompetitionIdentity .v84-status{margin-left:auto;color:var(--v84-season);font-weight:800;text-transform:uppercase}#mgrV84CompetitionIdentity .v84-entry{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;margin-top:20px;padding:16px;border:1px solid var(--v84-line);background:rgba(0,0,0,.14)}#mgrV84CompetitionIdentity .v84-entry form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}#mgrV84CompetitionIdentity .v84-entry form label:nth-child(1),#mgrV84CompetitionIdentity .v84-entry form label:nth-child(2),#mgrV84CompetitionIdentity .v84-entry form .v84-upload,#mgrV84CompetitionIdentity .v84-entry form button,#mgrV84CompetitionIdentity .v84-entry form .v84-msg{grid-column:1/-1}#mgrV84CompetitionIdentity .v84-help{font-size:.65rem}#mgrV84CompetitionIdentity .v84-admin{margin-top:20px;padding:15px;border:1px solid var(--v84-line);background:#191c1e}#mgrV84CompetitionIdentity .v84-admin[hidden]{display:none!important}#mgrV84CompetitionIdentity .v84-admin-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}#mgrV84CompetitionIdentity .v84-admin-tag{color:#d5b16e;font:700 .58rem ui-monospace,monospace;text-transform:uppercase}#mgrV84CompetitionIdentity .v84-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#mgrV84CompetitionIdentity .v84-admin-grid>section{min-width:0;padding:12px;border:1px solid var(--v84-line)}#mgrV84CompetitionIdentity .v84-admin-grid>section h4{margin:0 0 10px;color:var(--v84-season);font:700 .65rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}#mgrV84CompetitionIdentity .v84-fixture-admin{grid-column:1/-1}#mgrV84CompetitionIdentity .v84-fixture-admin form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#mgrV84CompetitionIdentity .v84-fixture-admin form>label:first-child,#mgrV84CompetitionIdentity .v84-fixture-admin form>button,#mgrV84CompetitionIdentity .v84-fixture-admin form>.v84-msg{grid-column:1/-1}#mgrV84CompetitionIdentity .v84-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#mgrV84CompetitionIdentity .v84-review-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--v84-line);font-size:.7rem}#mgrV84CompetitionIdentity .v84-review-row span{min-width:0;overflow-wrap:anywhere}#mgrV84CompetitionIdentity .v84-review-row button{margin:3px 0 3px 5px;padding:6px 8px;border:1px solid var(--v84-line);border-radius:5px;background:transparent;color:var(--v84-ink);font-size:.62rem}#mgrV84CompetitionIdentity .v84-msg{min-height:1em;color:#d5b16e;font-size:.68rem}body.light-mode #mgrV84CompetitionIdentity{--v84-ink:#202326;--v84-muted:#5f625f;--v84-line:rgba(75,66,48,.22);--v84-panel:#fff;background:#f2f0ea;color:var(--v84-ink)}body.light-mode #mgrV84CompetitionIdentity .v84-poster{background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--v84-season) 12%,transparent),transparent 62%),#fff}body.light-mode #mgrV84CompetitionIdentity .v84-emblem{background:#e6e3dc;color:#202326}body.light-mode #mgrV84CompetitionIdentity input,body.light-mode #mgrV84CompetitionIdentity select{background:#fff;color:#202326}body.light-mode #mgrV84CompetitionIdentity .v84-admin{background:#e8e5dd}body.light-mode #mgrV84CompetitionIdentity .v84-admin-grid>section{background:#f7f5ef}
+@media(max-width:680px){#mgrV84CompetitionIdentity .v84-fixture-list{grid-template-columns:1fr}#mgrV84CompetitionIdentity .v84-entry{grid-template-columns:1fr}#mgrV84CompetitionIdentity .v84-admin-grid{grid-template-columns:1fr}#mgrV84CompetitionIdentity .v84-fixture-admin{grid-column:auto}#mgrV84CompetitionIdentity .v84-admin-head{align-items:flex-start}#mgrV84CompetitionIdentity .v84-fixture-tools{align-items:stretch}#mgrV84CompetitionIdentity .v84-fixture-tools select{flex:1}#mgrV84CompetitionIdentity .v84-entry form{grid-template-columns:1fr}#mgrV84CompetitionIdentity .v84-entry form label{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){#mgrV84CompetitionIdentity *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+
+<script id="mgr-v84-competition-identity-js">
+(function(){
+'use strict';
+const root=document.getElementById('mgrV84CompetitionIdentity');if(!root)return;
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const db=()=>typeof mgrSupabase!=='undefined'?mgrSupabase:null,admin=()=>typeof mgrIsAdminRole==='function'&&mgrIsAdminRole(),user=()=>typeof currentUser!=='undefined'?currentUser:null;
+const bucket='mgr-competitor-identity';let fixtures=[],identities=[],competitions=[],themes=[],categories=[],loaded=false;
+function feedback(msg,kind){if(typeof mgrFeedback==='function')mgrFeedback(msg,kind||'info')}
+function setMsg(id,msg){const n=$(id);if(n)n.textContent=msg}
+function typeLabel(t){return ({school:'School',nation:'Nation',team:'Team',individual:'Individual',organisation:'Organisation'})[t]||'Competitor'}
+function initials(v){return String(v||'MGR').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'MGR'}
+function themeFor(year){return themes.find(x=>Number(x.season_year)===Number(year))||null}
+function categoryName(id){return categories.find(x=>String(x.id)===String(id))?.name||'Official competition'}
+async function imageUrl(path){if(!path||!db())return '';try{const r=await db().storage.from(bucket).createSignedUrl(path,3600);return r.error?'':r.data?.signedUrl||''}catch(_){return ''}}
+function identityImage(i){return i.competitor_type==='nation'?(i.flag_path||i.badge_path):(['individual','team'].includes(i.competitor_type)?(i.portrait_path||i.badge_path):(i.badge_path||i.portrait_path))}
+async function poster(f){const a=identities.find(x=>x.id===f.competitor_a_id),b=identities.find(x=>x.id===f.competitor_b_id);if(!a||!b)return '';const [au,bu]=await Promise.all([imageUrl(identityImage(a)),imageUrl(identityImage(b))]);const c=competitions.find(x=>x.id===f.competition_id);const th=themeFor(f.season_year);const date=f.scheduled_at?new Date(f.scheduled_at).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'Date to be announced';const cat=c?categoryName(c.category_id):'Official fixture';const emblem=(i,url)=>`<div class="v84-emblem">${url?`<img src="${esc(url)}" alt="${esc(i.organisation_name)} official identity" loading="lazy">`:esc(i.competitor_type==='nation'&&i.country_code?i.country_code:initials(i.organisation_name))}</div>`;
+return `<article class="v84-poster" style="--v84-season:${esc(th?.theme_colour||'#B68B45')}"><div class="v84-poster-top"><span>MGR OFFICIAL FIXTURE</span><span>SEASON ${esc(f.season_year)}</span></div><div class="v84-poster-title">${esc(f.fixture_title)}</div><div class="v84-category">${esc(cat)}${f.round_name?' · '+esc(f.round_name):''}</div><div class="v84-faceoff"><div class="v84-side">${emblem(a,au)}<strong>${esc(a.organisation_name)}</strong><small>${esc(typeLabel(a.competitor_type))}</small></div><div class="v84-vs">VS</div><div class="v84-side">${emblem(b,bu)}<strong>${esc(b.organisation_name)}</strong><small>${esc(typeLabel(b.competitor_type))}</small></div></div><div class="v84-meta"><span>${esc(date)}</span><span>${esc(f.venue||'Venue to be announced')}</span><span class="v84-status">${esc(f.status||'scheduled')}</span></div></article>`}
+async function renderFixtures(){const box=$('v84FixtureList');if(!box)return;if(!db()){box.innerHTML='<p class="v84-state">Competition data is not connected yet. Please refresh after signing in.</p>';return}
+const filter=$('v84SeasonFilter')?.value||'all';const list=fixtures.filter(f=>filter==='all'||String(f.season_year)===filter).sort((a,b)=>String(a.scheduled_at||'9999').localeCompare(String(b.scheduled_at||'9999')));if(!list.length){box.innerHTML='<p class="v84-state">No official fixtures have been published for this season yet.</p>';return}const cards=await Promise.all(list.map(poster));box.innerHTML=cards.filter(Boolean).join('')||'<p class="v84-state">Fixture identities are awaiting MGR verification.</p>'}
+function updateThemeDisplay(){const y=Number($('v84SeasonFilter')?.value)||new Date().getFullYear(),th=themeFor(y),mark=$('v84SeasonMark');root.style.setProperty('--v84-season',th?.theme_colour||'#B68B45');if(mark)mark.textContent=`MGR · ${y}${th?.theme_name?' · '+th.theme_name:''}`}
+async function refresh(){if(!db())return;const [fr,ir,tr,cr]=await Promise.all([
+ db().from('mgr_competition_fixtures').select('*').order('scheduled_at',{ascending:true}).limit(200),
+ db().from('mgr_competitor_identities').select('id,organisation_name,competitor_type,country_code,badge_path,flag_path,portrait_path,verified,active,registration_id,metadata,created_at').order('created_at',{ascending:false}).limit(300),
+ db().from('mgr_competition_year_themes').select('season_year,theme_name,theme_colour').order('season_year',{ascending:false}),
+ db().from('mgr_competitions').select('id,title,category_id,status').order('created_at',{ascending:false}).limit(200),
+ db().from('mgr_categories').select('id,name,parent_id').order('name')
+]);
+if(fr.error||ir.error||tr.error||cr.error||catr.error){const e=fr.error||ir.error||tr.error||cr.error||catr.error;console.warn('MGR V84 load',e.message);$('v84FixtureList').innerHTML='<p class="v84-state">Official competition data could not be loaded. Use Refresh fixtures to try again.</p>';return}
+fixtures=fr.data||[];identities=ir.data||[];themes=tr.data||[];competitions=cr.data||[];categories=catr.data||[];
+const select=$('v84SeasonFilter'),old=select.value,years=[...new Set(fixtures.map(x=>String(x.season_year)).concat(themes.map(x=>String(x.season_year))))].sort((a,b)=>Number(b)-Number(a));select.innerHTML='<option value="all">All seasons</option>'+years.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join('');if(years.includes(old))select.value=old;else if(years.includes(String(new Date().getFullYear())))select.value=String(new Date().getFullYear());
+updateThemeDisplay();await renderFixtures();await renderIdentityForm();if(admin()){ $('v84Admin').hidden=false;await renderAdmin();}else{$('v84Admin').hidden=true;}loaded=true;
+}
+async function renderIdentityForm(){const box=$('v84IdentityBody'),u=user();if(!u){box.innerHTML='<p class="v84-state">Sign in to submit your official school badge, national flag, team emblem or competitor portrait.</p><button class="v84-btn" id="v84IdentityLogin" type="button">Sign in</button>';$('v84IdentityLogin').onclick=()=>typeof requireLogin==='function'?requireLogin():openModal('registerModal');return}
+const reg=await db().from('mgr_registrations').select('id,account_type,display_name,status').eq('user_id',u.id).maybeSingle();if(reg.error||!reg.data){box.innerHTML='<p class="v84-state">Complete your MGR registration first. The identity will be linked to your registered account.</p><button type="button" class="v84-btn" id="v84IdentityRegister">Open registration</button>';$('v84IdentityRegister').onclick=()=>openModal('registerModal');return}
+const mine=identities.find(x=>x.registration_id===reg.data.id);if(mine){box.innerHTML=`<p><strong>${esc(mine.organisation_name)}</strong> · ${esc(typeLabel(mine.competitor_type))}</p><p>${mine.verified&&mine.active?'MGR verified. This identity is available for official fixture presentation.':mine.active?'Submitted and awaiting MGR verification.':'This submission was not approved. Contact MGR to resubmit.'}</p>`;return}
+box.innerHTML=`<form id="v84IdentityForm"><label>Registered school / nation / team / competitor name<input name="name" maxlength="140" required value="${esc(reg.data.display_name||'')}"></label><label>Competitor type<select name="type"><option value="school">School</option><option value="nation">Nation</option><option value="team">Team</option><option value="individual">Individual</option><option value="organisation">Organisation</option></select></label><label>Country code (2 letters, for nations)<input name="country" maxlength="2" placeholder="NG"></label><label class="v84-upload">Official badge / flag / emblem / portrait<input name="image" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" required></label><button class="v84-btn" type="submit">Submit identity for verification</button><p class="v84-msg" id="v84IdentityMsg" role="status"></p></form>`;
+$('v84IdentityForm').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,btn=f.querySelector('button'),file=f.elements.image.files[0],name=f.elements.name.value.trim(),type=f.elements.type.value,cc=f.elements.country.value.trim().toUpperCase();if(!file)return setMsg('v84IdentityMsg','Choose an official image.');if(file.size>3*1024*1024)return setMsg('v84IdentityMsg','Image must be 3 MB or smaller.');if(type==='nation'&&!/^[A-Z]{2}$/.test(cc))return setMsg('v84IdentityMsg','Enter the two-letter country code for this nation.');btn.disabled=true;setMsg('v84IdentityMsg','Uploading image securely…');
+try{const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/svg+xml':'svg'})[file.type];if(!ext)throw new Error('Use PNG, JPEG, WebP or SVG.');const path=`${u.id}/${crypto.randomUUID()}.${ext}`;const up=await db().storage.from(bucket).upload(path,file,{contentType:file.type,upsert:false});if(up.error)throw up.error;const row={registration_id:reg.data.id,organisation_name:name,competitor_type:type,country_code:type==='nation'?cc:null,badge_path:type==='school'||type==='organisation'?path:null,flag_path:type==='nation'?path:null,portrait_path:type==='team'||type==='individual'?path:null,verified:false,active:true,metadata:{submitted_by:u.id}};const ins=await db().from('mgr_competitor_identities').insert(row).select('id').single();if(ins.error){await db().storage.from(bucket).remove([path]);throw ins.error}setMsg('v84IdentityMsg','Submitted. MGR will verify the identity before it appears publicly.');feedback('Competitor identity submitted for MGR verification.','ok');await refresh();}catch(err){setMsg('v84IdentityMsg','Submission failed: '+(err.message||'Please try again.'));btn.disabled=false;}
+};}
+async function renderAdmin(){if(!admin())return;const q=$('v84ReviewQueue');const pending=identities.filter(x=>!x.verified&&x.active);q.innerHTML=pending.length?pending.map(x=>`<div class="v84-review-row" data-review="${esc(x.id)}"><span><strong>${esc(x.organisation_name)}</strong><br>${esc(typeLabel(x.competitor_type))} · Pending</span><span><button type="button" data-approve="${esc(x.id)}">Approve</button><button type="button" data-reject="${esc(x.id)}">Reject</button></span></div>`).join(''):'<p class="v84-state">No identity submissions awaiting review.</p>';
+q.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>reviewIdentity(b.dataset.approve,true));q.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>reviewIdentity(b.dataset.reject,false));
+const cf=$('v84FixtureForm').elements.competition;cf.innerHTML='<option value="">Choose a competition</option>'+competitions.map(c=>`<option value="${esc(c.id)}">${esc(c.title)}</option>`).join('');
+const opts=identities.filter(i=>i.verified&&i.active).map(i=>`<option value="${esc(i.id)}">${esc(i.organisation_name)} · ${esc(typeLabel(i.competitor_type))}</option>`).join('');['a','b'].forEach(k=>{$('v84FixtureForm').elements[k].innerHTML='<option value="">Select verified competitor</option>'+opts});
+}
+async function reviewIdentity(id,approve){if(!admin())return;const r=await db().from('mgr_competitor_identities').update({verified:approve,active:approve,updated_at:new Date().toISOString()}).eq('id',id);if(r.error){feedback('Identity review failed: '+r.error.message,'error');return}feedback(approve?'Competitor identity approved.':'Competitor identity rejected.','ok');await refresh()}
+$('v84FixtureForm').onsubmit=async e=>{e.preventDefault();if(!admin())return;const f=e.currentTarget,v=f.elements,btn=f.querySelector('button');if(v.a.value===v.b.value)return setMsg('v84FixtureMsg','Choose two different competitors.');btn.disabled=true;const data={competition_id:v.competition.value,season_year:Number(v.year.value),fixture_title:v.title.value.trim(),competitor_a_id:v.a.value,competitor_b_id:v.b.value,round_name:v.round.value.trim(),scheduled_at:v.date.value?new Date(v.date.value).toISOString():null,venue:v.venue.value.trim(),status:'scheduled'};const r=await db().from('mgr_competition_fixtures').insert(data);btn.disabled=false;if(r.error){setMsg('v84FixtureMsg','Could not publish: '+r.error.message);return}setMsg('v84FixtureMsg','Fixture published.');feedback('Official fixture published.','ok');f.reset();await refresh()};
+$('v84ThemeForm').onsubmit=async e=>{e.preventDefault();if(!admin())return;const f=e.currentTarget,v=f.elements,btn=f.querySelector('button');btn.disabled=true;const r=await db().from('mgr_competition_year_themes').upsert({season_year:Number(v.year.value),theme_name:v.name.value.trim(),theme_colour:v.colour.value.toUpperCase(),created_by:user()?.id||null},{onConflict:'season_year'});btn.disabled=false;if(r.error){setMsg('v84ThemeMsg','Theme not saved: '+r.error.message);return}setMsg('v84ThemeMsg','Season theme saved. Existing years retain their assigned colour.');feedback('Annual competition theme saved.','ok');await refresh()};
+$('v84FixtureRefresh').addEventListener('click',refresh);$('v84SeasonFilter').addEventListener('change',()=>{updateThemeDisplay();renderFixtures()});
+window.addEventListener('mgr-auth-ready',()=>setTimeout(refresh,200));window.addEventListener('mgr-registered',()=>setTimeout(refresh,250));
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(refresh,900),{once:true});else setTimeout(refresh,900);
+window.MGRV84Refresh=refresh;
+})();
+</script>
+
 <style id="mgr-glass-css">
 /* ---- orbiting-star loader ---- */
 .loader-ring{display:none}
@@ -6439,8 +6523,32 @@ body.light-mode :is(#jskip,.jskip){color:#101522}
 #mgrCheer{position:fixed;left:50%;top:max(150px,22vh);transform:translate(-50%,14px) scale(.94);z-index:851;width:max-content;max-width:min(92vw,520px);display:grid;justify-items:center;gap:4px;padding:16px 26px;border-radius:22px;background:rgba(10,12,30,.86);border:1px solid rgba(255,255,255,.3);color:#fff;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s,transform .6s,visibility .6s}
 #mgrCheer.show{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
 #mgrCheer span{font-size:2.4rem}#mgrCheer b{font:700 clamp(1.6rem,7vw,2.6rem)/1.2 'MGR Calli',serif}#mgrCheer small{font:600 .85rem system-ui,sans-serif;color:#d9def2}
-#mgrChip{position:fixed;left:10px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:120;max-width:min(62vw,300px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:9px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(16,19,40,.92);color:#fff;font:700 .78rem system-ui,sans-serif;cursor:pointer}
+#mgrChip{position:static;display:flex;align-items:center;width:100%;max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;padding:10px 9px;border:0;border-radius:9px;background:transparent;color:inherit;font:700 .84rem system-ui,sans-serif;cursor:pointer;text-align:left}
 #mgrChip[hidden]{display:none}
+#notifyDrop .mgr-celebration-notice{
+ display:flex;align-items:center;width:100%;gap:8px;margin-top:7px;
+ padding:10px 9px;border:1px solid rgba(190,164,104,.42);
+ border-radius:9px;background:rgba(190,164,104,.10);color:var(--text,#f4f1e8);
+ text-align:left;font:700 .84rem system-ui,sans-serif;cursor:pointer;
+}
+#notifyDrop .mgr-celebration-notice:before{
+ content:"";width:7px;height:7px;flex:none;border-radius:50%;
+ background:#d7b65f;box-shadow:0 0 0 3px rgba(215,182,95,.15);
+}
+.bell-btn.mgr-has-celebration{position:relative}
+.bell-btn.mgr-has-celebration:after{
+ content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;
+ border-radius:50%;background:#e33b42;border:2px solid var(--navy,#090d1b);
+ box-shadow:0 0 0 0 rgba(227,59,66,.55);animation:mgrBellPulse 1.6s ease-out infinite;
+ pointer-events:none;
+}
+@keyframes mgrBellPulse{
+ 0%{box-shadow:0 0 0 0 rgba(227,59,66,.55)}
+ 70%{box-shadow:0 0 0 7px rgba(227,59,66,0)}
+ 100%{box-shadow:0 0 0 0 rgba(227,59,66,0)}
+}
+@media(prefers-reduced-motion:reduce){.bell-btn.mgr-has-celebration:after{animation:none}}
+
 #mgrCelPanel{width:min(420px,94vw);max-height:88dvh;border:0;border-radius:18px;padding:16px;background:#fff;color:#12151c;font:500 .88rem system-ui,sans-serif}
 #mgrCelPanel::backdrop{background:rgba(0,0,0,.7)}
 #mgrCelPanel label{display:grid;gap:4px;margin:10px 0;font-weight:700}#mgrCelPanel label.row{display:flex;align-items:center;gap:8px}
@@ -6935,7 +7043,12 @@ function frame(now){
  cv.style.opacity=intro?1:.7;
  parts=parts.filter(p=>step(p,dt,t));
 }
-function stop(){cancelAnimationFrame(raf);raf=0;ev=null;parts=[];g.clearRect(0,0,W,H);cv.remove();card.classList.remove('show')}
+let animationTimer=0;
+function stop(){cancelAnimationFrame(raf);raf=0;clearTimeout(animationTimer);animationTimer=0;ev=null;parts=[];g.clearRect(0,0,W,H);cv.remove();card.classList.remove('show')}
+function showGreeting(e){
+ card.innerHTML=`<span>${e.icon}</span><b>${esc(e.greeting)}</b><small>${esc([e.name!==e.greeting&&!e.greeting.includes(e.name)?e.name:'',country?countryName(country):''].filter(Boolean).join(' · '))}</small>`;
+ card.classList.add('show');clearTimeout(cardTimer);cardTimer=setTimeout(()=>card.classList.remove('show'),8500);
+}
 
 /* ---------- greeting, chip and country panel ---------- */
 const card=document.createElement('div');card.id='mgrCheer';card.setAttribute('role','status');
@@ -6943,22 +7056,27 @@ const chip=document.createElement('button');chip.id='mgrChip';chip.type='button'
 const panel=document.createElement('dialog');panel.id='mgrCelPanel';panel.setAttribute('aria-label','Celebrations');
 let cardTimer=0;
 function play(e,full=true){
- if(!e)return;stop();
- card.innerHTML=`<span>${e.icon}</span><b>${esc(e.greeting)}</b><small>${esc([e.name!==e.greeting&&!e.greeting.includes(e.name)?e.name:'',country?countryName(country):''].filter(Boolean).join(' · '))}</small>`;
- card.classList.add('show');clearTimeout(cardTimer);cardTimer=setTimeout(()=>card.classList.remove('show'),8500);
- if(reduced())return;
- ev=e;intensity=1;document.body.append(cv);size();t0=last=performance.now();if(!full)t0-=INTRO*1000;raf=requestAnimationFrame(frame);
+ if(!e)return;stop();card.classList.remove('show');
+ if(reduced()||!full){showGreeting(e);return}
+ ev=e;intensity=1;document.body.append(cv);size();t0=last=performance.now();raf=requestAnimationFrame(frame);
+ animationTimer=setTimeout(()=>{stop();showGreeting(e)},INTRO*1000);
 }
 let shownFor='';
+let activeUserId='';
+function presentForSignedInUser(){
+ const e=current();
+ if(!activeUserId||!e||get('mgrCelOff'))return;
+ const key='mgrCelSeen:'+activeUserId+':'+todayKey()+':'+country+':'+e.theme;
+ let seen=false;
+ try{seen=sessionStorage.getItem(key)==='1';if(!seen)sessionStorage.setItem(key,'1')}catch(_){}
+ if(!seen)play(e,true);
+}
 function refresh(){
  const e=current(),key=todayKey()+':'+country+':'+(e?e.theme:'');
  chip.hidden=!e||get('mgrCelHide')===todayKey();
  if(e)chip.textContent=e.icon+' '+e.greeting;
  window.dispatchEvent(new CustomEvent('mgr-celebration',{detail:e?{...e,country:countryName(country)}:null}));
- if(key===shownFor)return;shownFor=key;
- if(!e||get('mgrCelOff')){if(ev)stop();return}
- let seen=false;try{seen=sessionStorage.getItem('mgrCelSeen')===key;sessionStorage.setItem('mgrCelSeen',key)}catch(_){}
- if(!seen)play(e);else if(e.theme!=='solemn')play(e,false),card.classList.remove('show');
+ if(key!==shownFor){shownFor=key;if(!e&&ev)stop()}
 }
 function openPanel(){
  const e=current(),list=upcoming(5),codes=Object.keys(D.data).sort((a,b)=>countryName(a).localeCompare(countryName(b)));
@@ -6981,7 +7099,40 @@ panel.addEventListener('change',x=>{
  if(x.target.dataset.off!==undefined){set('mgrCelOff',x.target.checked?null:'1');if(!x.target.checked)stop();else{shownFor='';try{sessionStorage.removeItem('mgrCelSeen')}catch(_){};refresh()}}
 });
 chip.onclick=openPanel;
-document.body.append(card,chip,panel);
+document.body.append(card,panel);
+const notifyDrop=document.getElementById('notifyDrop');
+const bellBtn=document.getElementById('bellBtn');
+if(notifyDrop){
+ chip.className='notify-item mgr-celebration-notice';
+ chip.setAttribute('aria-label','Open celebrations and holiday updates');
+ chip.textContent='🎉 Celebrations and special days';
+ notifyDrop.append(chip);
+}else{document.body.append(chip)}
+if(bellBtn){
+ window.addEventListener('mgr-celebration',event=>{
+  const active=!!event.detail;
+  bellBtn.classList.toggle('mgr-has-celebration',active);
+  bellBtn.setAttribute('aria-label',active?'Notifications, new celebration available':'Notifications');
+  bellBtn.setAttribute('title',active?'A celebration is available in notifications':'Notifications');
+ });
+}
+window.addEventListener('mgr-auth-state',event=>{
+ const detail=event.detail||{};
+ if(!detail.signedIn){
+  if(activeUserId){
+   try{Object.keys(sessionStorage).filter(k=>k.startsWith('mgrCelSeen:'+activeUserId+':')).forEach(k=>sessionStorage.removeItem(k))}catch(_){}
+  }
+  activeUserId='';
+  stop();
+  return;
+ }
+ activeUserId=String(detail.userId||'');
+ if(activeUserId)presentForSignedInUser();
+});
+if(typeof isLoggedIn!=='undefined'&&isLoggedIn&&typeof currentUser!=='undefined'&&currentUser?.id){
+ activeUserId=String(currentUser.id);
+ presentForSignedInUser();
+}
 const drawer=$('navDrawer');
 if(drawer){const l=document.createElement('button');l.type='button';l.className='nav-link';l.id='mgrCelLink';l.textContent='🎉 Celebrations';l.onclick=()=>{drawer.classList.remove('open');document.querySelector('.scrim.open')?.classList.remove('open');openPanel()};drawer.append(l)}
 addEventListener('resize',()=>ev&&size());
@@ -7647,5 +7798,108 @@ body.light-mode #mgrNoticeBoard .mgr-board-head{background:#292b2c!important}
 @media(max-width:600px){#mgrWall{border-radius:14px;margin:12px 0}.mgr-community-section{padding:9px 7px 0}#mgrNoticeBoard .mgr-board-tabs button{font-size:.66rem;padding:7px 8px!important}.wall-bar{flex-wrap:wrap;justify-content:space-between}.wall-mid{gap:5px}}
 </style>
 
+<style id="mgr-v85-polish">
+/* MGR V85 — one visual system: midnight pages, silver record-book plates, blue for focus, gold for medals and giving. */
+html body{--v-night:#090c1a;--v-plate:rgba(19,25,48,.94);--v-raise:#1b2342;--v-line:rgba(180,198,224,.2);--v-silver:linear-gradient(180deg,#fff 0%,#e3ecfa 48%,#b9c9e4 100%);--v-on-silver:#101736;--v-blue:#5c97ff;--v-gold:#ffc46b;
+ --v-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 14px 34px rgba(0,0,0,.34);--bg-overlay:linear-gradient(180deg,rgba(9,12,26,.88),rgba(9,12,26,.95));--muted:#bcc3da;--text:#f1f4fc;text-rendering:optimizeLegibility}
+html body.light-mode{--v-plate:rgba(255,255,255,.96);--v-raise:#eaeff9;--v-line:rgba(44,66,112,.18);--v-silver:linear-gradient(180deg,#31508c,#1c2f5c);--v-on-silver:#fff;--v-blue:#2460c4;
+ --v-shadow:0 10px 28px rgba(30,48,90,.12);--bg-overlay:linear-gradient(180deg,rgba(238,241,248,.91),rgba(238,241,248,.97));--muted:#47516b;--text:#141b30}
+h1,h2,h3{text-wrap:balance;line-height:1.14}p{text-wrap:pretty}
+html body :focus-visible{outline:2px solid var(--v-blue);outline-offset:3px}
+html body ::selection{background:rgba(92,151,255,.4)}
+html body button,html body .pill,html body .nav-link{transition:background-color .18s,border-color .18s,transform .12s,filter .18s}
+html body button:active{transform:scale(.97)}
+
+/* headings engraved like the book cover */
+html body :is(.home-title,.page-heading){font-size:clamp(1.9rem,7.4vw,2.7rem)!important;font-weight:700;letter-spacing:.005em;text-align:center}
+html body:not(.light-mode) :is(.home-title,.page-heading){background:var(--v-silver);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html body :is(.home-title,.page-heading)::after{content:"";display:block;width:72px;height:2px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--v-blue),#fff,var(--v-gold),transparent)}
+
+/* top and bottom bars */
+html body .topbar{background:rgba(9,12,26,.9)!important;backdrop-filter:blur(16px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+html body.light-mode .topbar{background:rgba(255,255,255,.94)!important}
+html body .bottom-nav{background:var(--v-plate)!important;border:1px solid var(--v-line)!important;box-shadow:var(--v-shadow)!important}
+html body .bn-item{font-size:.66rem!important;letter-spacing:.01em!important}
+html body .bn-item svg{width:23px;height:23px}
+html body .bn-item.bn-post{background:var(--v-silver)!important;color:var(--v-on-silver)!important;box-shadow:0 6px 18px rgba(92,151,255,.32)!important}
+html body .bn-item.bn-donate{color:var(--v-gold)!important}
+html body.light-mode .bn-item.bn-donate{color:#8a5600!important}
+html body .bn-item.active:not(.bn-post){color:var(--v-blue)!important;background:rgba(92,151,255,.13)!important}
+
+/* plates: every major panel shares one surface */
+html body :is(#mgrWall,#mgrArena.ar,#mgrV84CompetitionIdentity,.mrg-v20-anthem-shell){background:var(--v-plate)!important;border:1px solid var(--v-line)!important;border-radius:20px!important;box-shadow:var(--v-shadow)!important}
+html body #mgrWall{--w-bg:var(--v-plate);--w-card:var(--v-raise);--w-ink:var(--text);--w-soft:var(--muted);--w-line:var(--v-line);--w-chip:rgba(127,150,200,.15);overflow:hidden}
+html body #mgrWall .wall-top{position:relative;background:linear-gradient(180deg,rgba(92,151,255,.13),transparent)!important;border-bottom:1px solid var(--v-line);color:var(--text)}
+html body #mgrWall .wall-top :is(h2,.wall-sub){color:var(--text)!important}
+html body #mgrWall .mgr-live-board,html body #mgrWall .mgr-live-board .mgr-board-head{background:var(--v-raise)!important;border-color:var(--v-line)!important;color:var(--text)}
+html body .mgr-live-board :is(h2,p,.mgr-board-empty){color:var(--text)}
+html body .mgr-community-section{background:transparent!important;color:var(--text)}
+html body .mgr-community-label{color:var(--muted)!important;letter-spacing:.02em!important;text-transform:none!important;font-size:.86rem!important}
+
+/* one button language */
+html body :is(.pill-gold,#mgrWall .wall-write,#mgrWall .wall-form button,.mgr-board-tabs button.active,.cal-tab.active,#spTabs button.on,.comments-submit,.comments-contact-btn,.wb-publish){background:var(--v-silver)!important;color:var(--v-on-silver)!important;-webkit-text-fill-color:var(--v-on-silver);border-color:transparent!important}
+html body :is(.pill-ghost,#mgrWall .wall-ref,.mgr-board-tabs button:not(.active),.wb-tray button,.pen-btn,.globe-controls button){background:var(--v-raise)!important;border:1px solid var(--v-line)!important;color:var(--text)!important;-webkit-text-fill-color:currentColor}
+html body :is(.pill,.wall-write,.wall-ref){min-height:44px;border-radius:12px!important}
+html body #mgrWall .wall-donate{background:linear-gradient(180deg,#ffd896,#f2b04c);border:0;color:#2a1a00}
+html body #mgrWall .wall-ava{background:linear-gradient(135deg,#4d8dff,#23478f)}
+html body #mgrWall .wall-tag{background:rgba(92,151,255,.18)}
+html body #mgrWall .wall-ic[aria-pressed="true"].up{background:var(--v-blue);color:#081128}
+html body .mgr-live-dot{background:rgba(79,227,161,.16)!important;color:#4fe3a1!important;border:1px solid rgba(79,227,161,.45)}
+html body.light-mode .mgr-live-dot{color:#08703c!important}
+html body .mgr-board-head .mgr-live-dot{border-radius:99px;padding:6px 11px}
+html body .pen-btn{border-radius:12px!important}
+
+/* whiteboard controls stay on one row */
+html body .wb-tray{flex-wrap:nowrap;gap:5px}
+html body .wb-tray button{min-width:0;flex:0 1 auto;padding:0 11px;font-size:.82rem}
+@media(max-width:420px){html body .wb-tray button{padding:0 9px}html body .wb-tray #wbHistory{font-size:.76rem}}
+
+/* the pen sits in the panel's corner instead of taking a blank row */
+html body :is(#mgrArena,#mgrWall)>.pen-row{height:0;margin:0;overflow:visible;position:relative;z-index:6}
+html body #mgrArena>.pen-row .pen-btn{margin-top:-4px}
+html body #mgrWall>.pen-row .pen-btn{margin:10px 10px 0 0}
+html body #mgrWall .wall-top{padding-right:62px}
+html body .ar-head{padding-right:52px}
+html body .ar-head>:first-child{letter-spacing:.04em!important;text-transform:none!important}
+html body .ar-niches button{min-height:42px}
+html body :is(.ar-grid,.ar-list) button:hover,html body .sp-c:hover{border-color:var(--v-blue)!important}
+
+/* fields */
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){min-height:46px;border-radius:12px;font-size:16px}
+html body :is(input,select,textarea):focus{border-color:var(--v-blue)!important;box-shadow:0 0 0 3px rgba(92,151,255,.24);outline:0}
+
+/* home shortcuts */
+html body .promo-bar{background:var(--v-plate)!important;border:1px solid var(--v-line)!important;border-radius:16px!important;box-shadow:var(--v-shadow);min-height:70px}
+html body .promo-bar:hover{border-color:var(--v-blue)!important}
+html body .promo-mark{display:grid;place-items:center;border-radius:12px!important;background:var(--v-raise)!important;color:var(--text)}
+html body .promo-mark svg{width:22px;height:22px}
+html body .promo-text small{font-size:.74rem!important;color:var(--muted)}
+html body .date-circle{background:var(--v-plate);border:1px solid var(--v-line);box-shadow:0 0 0 4px rgba(180,198,224,.07)}
+html body #page1 .globe-controls{right:0;bottom:-6px}
+html body #page1 .globe-controls button{width:36px;height:36px}
+
+/* menu and sheets */
+html body .nav-drawer{background:rgba(11,15,32,.98)!important;border-left:1px solid var(--v-line);box-shadow:-24px 0 60px rgba(0,0,0,.45)}
+html body.light-mode .nav-drawer{background:rgba(255,255,255,.98)!important}
+html body #navDrawer .nav-link{min-height:48px;border-radius:12px;padding-left:12px;border-bottom-color:transparent}
+html body #navDrawer .nav-link:is(:hover,:focus-visible){background:var(--v-raise)}
+html body .modal{border-color:var(--v-line)!important}
+
+@media(min-width:900px){html body :is(#mgrWall,#mgrArena.ar,#mgrV84CompetitionIdentity){width:min(100%,860px);margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){html body *{transition:none!important}}
+/* replace the leftover tan and graphite accents */
+html body #mgrNoticeBoard .mgr-board-tabs button.active{background:var(--v-silver)!important;color:var(--v-on-silver)!important;border-color:transparent!important}
+html body #mgrNoticeBoard .mgr-live-dot{background:rgba(79,227,161,.14)!important;color:#4fe3a1!important;border:1px solid rgba(79,227,161,.45)!important}
+html body.light-mode #mgrNoticeBoard .mgr-live-dot{color:#08703c!important}
+html body #mgrV84CompetitionIdentity :is(section:not(.v84-admin),.v84-entry){background:var(--v-raise)!important;border-color:var(--v-line)!important;border-radius:14px}
+html body #mgrV84CompetitionIdentity .v84-btn{border-color:var(--v-line)!important;background:var(--v-raise)!important;color:var(--text)!important;border-radius:12px}
+html body #mgrV84CompetitionIdentity :is([class*=kicker],[class*=eyebrow],.v84-label){color:var(--v-blue)!important;text-transform:none;letter-spacing:.02em}
+html body #mgrDonateModal :is(input:not([type=radio]),select,textarea){background:var(--v-raise);border:1px solid var(--v-line);color:var(--text)}
+html body #mgrDonateModal select option{background:#141a30;color:#fff}
+html body.light-mode #mgrDonateModal select option{background:#fff;color:#141b30}
+/* light mode: keep headings readable on light plates */
+html body.light-mode #mgrWall :is(.wall-top h2,#mgrNoticeTitle,.mgr-board-head h2){color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;background:none}
+html body.light-mode #mgrWall :is(.mgr-community-members,.mgr-community-members+*,.mgr-board-feed,.mgr-board-empty){background:transparent!important}
+</style>
 </body>
 </html>
