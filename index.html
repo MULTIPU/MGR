@@ -14,7 +14,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#07050f" name="theme-color"/>
 <!-- MGR V58 authentication/profile integration -->
-<title>Multiverse Global Records — MGR V85</title>
+<title>Multiverse Global Records — MGR V88</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Dancing+Script:wght@600;700&amp;display=swap" rel="stylesheet"/>
 <style>
@@ -6238,7 +6238,7 @@ const cf=$('v84FixtureForm').elements.competition;cf.innerHTML='<option value=""
 const opts=identities.filter(i=>i.verified&&i.active).map(i=>`<option value="${esc(i.id)}">${esc(i.organisation_name)} · ${esc(typeLabel(i.competitor_type))}</option>`).join('');['a','b'].forEach(k=>{$('v84FixtureForm').elements[k].innerHTML='<option value="">Select verified competitor</option>'+opts});
 }
 async function reviewIdentity(id,approve){if(!admin())return;const r=await db().from('mgr_competitor_identities').update({verified:approve,active:approve,updated_at:new Date().toISOString()}).eq('id',id);if(r.error){feedback('Identity review failed: '+r.error.message,'error');return}feedback(approve?'Competitor identity approved.':'Competitor identity rejected.','ok');await refresh()}
-$('v84FixtureForm').onsubmit=async e=>{e.preventDefault();if(!admin())return;const f=e.currentTarget,v=f.elements,btn=f.querySelector('button');if(v.a.value===v.b.value)return setMsg('v84FixtureMsg','Choose two different competitors.');btn.disabled=true;const data={competition_id:v.competition.value,season_year:Number(v.year.value),fixture_title:v.title.value.trim(),competitor_a_id:v.a.value,competitor_b_id:v.b.value,round_name:v.round.value.trim(),scheduled_at:v.date.value?new Date(v.date.value).toISOString():null,venue:v.venue.value.trim(),status:'scheduled'};const r=await db().from('mgr_competition_fixtures').insert(data);btn.disabled=false;if(r.error){setMsg('v84FixtureMsg','Could not publish: '+r.error.message);return}setMsg('v84FixtureMsg','Fixture published.');feedback('Official fixture published.','ok');f.reset();await refresh()};
+$('v84FixtureForm').onsubmit=async e=>{e.preventDefault();if(!admin())return;const f=e.currentTarget,v=f.elements,btn=f.querySelector('button');if(v.a.value===v.b.value)return setMsg('v84FixtureMsg','Choose two different competitors.');btn.disabled=true;const data={competition_id:v.competition.value,season_year:Number(v.year.value),fixture_title:v.title.value.trim(),competitor_a_id:v.a.value,competitor_b_id:v.b.value,round_name:v.round.value.trim(),scheduled_at:v.date.value?new Date(v.date.value).toISOString():null,venue:v.venue.value.trim(),status:'scheduled',...(v.field&&v.field.value?{field_id:v.field.value}:{})};const r=await db().from('mgr_competition_fixtures').insert(data);btn.disabled=false;if(r.error){setMsg('v84FixtureMsg','Could not publish: '+r.error.message);return}setMsg('v84FixtureMsg','Fixture published.');window.MGRFieldsRefresh&&window.MGRFieldsRefresh();feedback('Official fixture published.','ok');f.reset();await refresh()};
 $('v84ThemeForm').onsubmit=async e=>{e.preventDefault();if(!admin())return;const f=e.currentTarget,v=f.elements,btn=f.querySelector('button');btn.disabled=true;const r=await db().from('mgr_competition_year_themes').upsert({season_year:Number(v.year.value),theme_name:v.name.value.trim(),theme_colour:v.colour.value.toUpperCase(),created_by:user()?.id||null},{onConflict:'season_year'});btn.disabled=false;if(r.error){setMsg('v84ThemeMsg','Theme not saved: '+r.error.message);return}setMsg('v84ThemeMsg','Season theme saved. Existing years retain their assigned colour.');feedback('Annual competition theme saved.','ok');await refresh()};
 $('v84FixtureRefresh').addEventListener('click',refresh);$('v84SeasonFilter').addEventListener('change',()=>{updateThemeDisplay();renderFixtures()});
 window.addEventListener('mgr-auth-ready',()=>setTimeout(refresh,200));window.addEventListener('mgr-registered',()=>setTimeout(refresh,250));
@@ -7901,5 +7901,353 @@ html body.light-mode #mgrDonateModal select option{background:#fff;color:#141b30
 html body.light-mode #mgrWall :is(.wall-top h2,#mgrNoticeTitle,.mgr-board-head h2){color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;background:none}
 html body.light-mode #mgrWall :is(.mgr-community-members,.mgr-community-members+*,.mgr-board-feed,.mgr-board-empty){background:transparent!important}
 </style>
+<style id="mgr-fields-css">
+#mgrVenue,#mgrFields{width:min(94vw,640px);margin:0 auto 18px;flex:none;text-align:left;background:var(--v-plate);border:1px solid var(--v-line);border-radius:20px;box-shadow:var(--v-shadow);color:var(--text);overflow:hidden}
+#mgrVenue[hidden]{display:none}
+#mgrVenue img,#fdBody img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.fl-pad{padding:16px}.fl-pad h2,.fl-pad h3{margin:0 0 4px}.fl-pad p{margin:3px 0;color:var(--muted);font-size:.88rem;line-height:1.5}
+#mgrVenue .fl-when{color:var(--v-gold);font-weight:800;font-size:.86rem}body.light-mode #mgrVenue .fl-when{color:#8a5600}
+.fl-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fl-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--v-line);background:var(--v-raise);color:var(--text);font:700 .86rem 'Manrope',sans-serif;cursor:pointer}
+.fl-btn.main{background:var(--v-silver);color:var(--v-on-silver);border-color:transparent}
+.fl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#flList{display:grid;gap:8px;margin-top:10px}
+.fl-item{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:14px;border:1px solid var(--v-line);background:var(--v-raise);color:var(--text);cursor:pointer}
+.fl-item.next{border-color:var(--v-gold)}
+.fl-thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;display:grid;place-items:center;background:rgba(127,150,200,.16)}
+.fl-item b{display:block;font-size:.92rem}.fl-item small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}.fl-item em{display:block;color:var(--v-gold);font-style:normal;font-weight:800;font-size:.76rem}body.light-mode .fl-item em{color:#8a5600}
+.fl-areas{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}.fl-areas button{flex:none;min-height:40px}
+#flForm{display:grid;gap:9px;margin-top:12px}#flForm[hidden]{display:none}#flForm label{display:grid;gap:4px;font-size:.8rem;font-weight:700}
+#flForm input,#flForm textarea,#flSearch{width:100%;background:var(--v-raise);border:1px solid var(--v-line);color:var(--text);padding:10px 12px;font-family:inherit}
+#flSearch{margin-top:10px}
+#fdDlg{width:min(94vw,480px);max-height:88dvh;margin:auto;padding:0;border:1px solid var(--v-line);border-radius:20px;background:var(--v-plate);color:var(--text);overflow:auto}
+#fdDlg::backdrop{background:rgba(3,5,12,.75)}
+.fl-flash{transform-box:fill-box;transform-origin:center;animation:flFlash 1.2s ease-out infinite}
+@keyframes flFlash{0%{transform:scale(1);opacity:1}100%{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fl-flash{animation:none}}
+</style>
+<dialog id="fdDlg" aria-label="Field details"><div id="fdBody"></div></dialog>
+<script id="mgr-fields-js">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const db=()=>typeof mgrSupabase!=='undefined'?mgrSupabase:null;
+const admin=()=>typeof mgrIsAdminRole==='function'&&mgrIsAdminRole();
+const say=(m,k)=>typeof mgrFeedback==='function'?mgrFeedback(m,k||'info'):alert(m);
+const board=$('mgrBoard'),stats=$('statsBar');if(!board)return;
+board.insertAdjacentHTML('afterend','<section id="mgrVenue" hidden aria-label="Next competition field"></section>');
+document.querySelector('#pageCompetitions .page-inner').insertAdjacentHTML('beforeend',`<section id="mgrFields" aria-labelledby="flTitle"><div class="fl-pad">
+<div class="fl-head"><div><h2 id="flTitle">Competition fields</h2><p>Choose an area. The globe on the home page shows the same areas; a flashing gold point is hosting next.</p></div><button type="button" class="pen-btn" id="flPen" aria-label="Add a field">🖊</button></div>
+<form id="flForm" hidden>
+<input type="hidden" name="id">
+<label>Field name<input name="name" required minlength="2" maxlength="140"></label>
+<label>Country<input name="country" required></label>
+<label>State or area<input name="region" required></label>
+<label>Town<input name="town"></label>
+<label>Street address<input name="address"></label>
+<div class="fl-acts"><button type="button" class="fl-btn" id="flHere">I am at the field now</button><button type="button" class="fl-btn" id="flFind">Find from address</button></div>
+<label>Latitude<input name="lat" required inputmode="decimal"></label>
+<label>Longitude<input name="lng" required inputmode="decimal"></label>
+<label>Sports played here<input name="sports" placeholder="Football, athletics"></label>
+<label>Surface<input name="surface" placeholder="Grass, synthetic track, indoor court"></label>
+<label>Seats for spectators<input name="capacity" type="number" min="0"></label>
+<label>Anything visitors should know<textarea name="about" rows="3" maxlength="600"></textarea></label>
+<label>Photo (optional)<input name="photo" type="file" accept="image/*"></label>
+<div class="fl-acts"><button class="fl-btn main" type="submit">Save field</button><button class="fl-btn" type="button" id="flCancel">Cancel</button></div>
+<p id="flMsg" role="status"></p></form>
+<input id="flSearch" type="search" placeholder="Search by field, town, area or sport" aria-label="Search fields">
+<div class="fl-areas" id="flAreas"></div><div id="flList"><p>Loading fields…</p></div></div></section>`);
+
+let fields=[],fixtures=[],areas=[],areaKey='',dots=[],state='loading';
+const keyOf=f=>(f.region+'|'+f.country).trim().toLowerCase();
+const photo=f=>f.photo_path&&db()?db().storage.from('mgr-fields').getPublicUrl(f.photo_path).data.publicUrl:'';
+const when=x=>x.scheduled_at?new Date(x.scheduled_at).toLocaleString(undefined,{dateStyle:'full',timeStyle:'short'}):'Date to be announced';
+const upcoming=()=>fixtures.filter(x=>x.field_id&&['scheduled','live'].includes(x.status||'scheduled')&&(!x.scheduled_at||Date.parse(x.scheduled_at)>Date.now()-21600000)).sort((a,b)=>String(a.scheduled_at||'9999').localeCompare(String(b.scheduled_at||'9999')));
+const nextAt=id=>upcoming().find(x=>x.field_id===id);
+const where=f=>[f.town,f.region,f.country].filter(Boolean).join(', ');
+const mapUrl=f=>`https://www.google.com/maps/search/?api=1&query=${+f.lat},${+f.lng}`;
+
+function group(){
+ const m=new Map();fields.forEach(f=>{const k=keyOf(f);if(!m.has(k))m.set(k,{key:k,name:f.region,country:f.country,list:[]});m.get(k).list.push(f)});
+ areas=[...m.values()].map(a=>{const r=Math.PI/180;let x=0,y=0,z=0;a.list.forEach(f=>{x+=Math.cos(f.lat*r)*Math.cos(f.lng*r);y+=Math.cos(f.lat*r)*Math.sin(f.lng*r);z+=Math.sin(f.lat*r)});
+  a.lat=Math.atan2(z,Math.hypot(x,y))/r;a.lng=Math.atan2(y,x)/r;a.hot=a.list.some(f=>nextAt(f.id));return a}).sort((p,q)=>(q.hot-p.hot)||p.name.localeCompare(q.name));
+}
+function list(){
+ const q=$('flSearch').value.trim().toLowerCase(),box=$('flList');
+ $('flAreas').innerHTML=areas.length?[{key:'',name:'All areas',list:fields}].concat(areas).map(a=>`<button type="button" class="fl-btn${a.key===areaKey?' main':''}" data-area="${esc(a.key)}">${esc(a.name)} (${a.list.length})</button>`).join(''):'';
+ if(state!=='ready'){box.innerHTML=`<p>${state==='loading'?'Loading fields…':'Fields could not be loaded. Check your connection and reload the page.'}</p>`;return}
+ const show=fields.filter(f=>(!areaKey||keyOf(f)===areaKey)&&(!q||[f.name,where(f),f.sports].join(' ').toLowerCase().includes(q)))
+  .sort((a,b)=>(!!nextAt(b.id)-!!nextAt(a.id))||a.name.localeCompare(b.name));
+ box.innerHTML=show.length?show.map(f=>{const n=nextAt(f.id),p=photo(f);return `<button type="button" class="fl-item${n?' next':''}" data-field="${esc(f.id)}">${p?`<img class="fl-thumb" src="${esc(p)}" alt="" loading="lazy">`:'<span class="fl-thumb" aria-hidden="true">🏟</span>'}<span><b>${esc(f.name)}</b><small>${esc(where(f))}${f.sports?'. '+esc(f.sports):''}</small>${n?`<em>Next: ${esc(n.fixture_title)}</em>`:''}</span></button>`}).join(''):`<p>${fields.length?'No field matches that search.':'No fields have been registered yet.'}</p>`;
+}
+function banner(){
+ const n=upcoming().find(x=>fields.some(f=>f.id===x.field_id)),el=$('mgrVenue');
+ if(!n){el.hidden=true;el.innerHTML='';return}
+ const f=fields.find(x=>x.id===n.field_id),p=photo(f);el.hidden=false;
+ el.innerHTML=`${p?`<img src="${esc(p)}" alt="${esc(f.name)}">`:''}<div class="fl-pad"><p class="fl-when">${esc(when(n))}</p><h2>${esc(n.fixture_title)}</h2><p><strong>${esc(f.name)}</strong>, ${esc(where(f))}</p><div class="fl-acts"><button type="button" class="fl-btn main" data-globe="${esc(f.id)}">Show on the globe</button><button type="button" class="fl-btn" data-field="${esc(f.id)}">Field details</button><a class="fl-btn" href="${esc(mapUrl(f))}" target="_blank" rel="noopener">Directions</a></div></div>`;
+}
+function open(id){
+ const f=fields.find(x=>x.id===id);if(!f)return;const p=photo(f),next=upcoming().filter(x=>x.field_id===id),row=(k,v)=>v||v===0?`<p><strong>${k}:</strong> ${esc(v)}</p>`:'';
+ $('fdBody').innerHTML=`${p?`<img src="${esc(p)}" alt="${esc(f.name)}">`:''}<div class="fl-pad"><h2>${esc(f.name)}</h2><p>${esc([f.address,where(f)].filter(Boolean).join(', '))}</p>${row('Sports',f.sports)}${row('Surface',f.surface)}${row('Seats',f.capacity)}${f.about?`<p>${esc(f.about)}</p>`:''}<h3>Coming up here</h3>${next.length?next.map(x=>`<p><strong>${esc(x.fixture_title)}</strong><br>${esc(when(x))}</p>`).join(''):'<p>Nothing scheduled yet.</p>'}<div class="fl-acts"><a class="fl-btn main" href="${esc(mapUrl(f))}" target="_blank" rel="noopener">Directions</a><button type="button" class="fl-btn" data-globe="${esc(f.id)}">Show on the globe</button>${admin()?`<button type="button" class="fl-btn" data-edit="${esc(f.id)}">Edit</button><button type="button" class="fl-btn" data-hide="${esc(f.id)}">Remove</button>`:''}<button type="button" class="fl-btn" data-close>Close</button></div></div>`;
+ if(!$('fdDlg').open)$('fdDlg').showModal();
+}
+
+/* Globe points: one per area, with the number of fields. Gold and flashing when a field there hosts next. */
+const NSS='http://www.w3.org/2000/svg';
+function node(tag,at){const e=document.createElementNS(NSS,tag);for(const k in at)e.setAttribute(k,at[k]);return e}
+function buildDots(){
+ dots=areas.map(a=>{const g=node('g',{role:'button','aria-label':`${a.name}: ${a.list.length} fields`});
+  if(a.hot)g.appendChild(node('circle',{r:10,fill:'none',stroke:'#ffc46b','stroke-width':2.5,class:'fl-flash','pointer-events':'none'}));
+  g.appendChild(node('circle',{r:10,fill:a.hot?'#ffc46b':'#5c97ff',stroke:'#fff','stroke-width':1.5}));
+  const t=node('text',{'text-anchor':'middle',dy:'4','font-size':11,'font-weight':800,fill:a.hot?'#2a1a00':'#fff'});t.textContent=a.list.length;g.appendChild(t);
+  g.appendChild(node('circle',{r:16,fill:'transparent'}));g.style.cursor='pointer';
+  g.addEventListener('click',e=>{e.stopPropagation();pick(a.key)});return {a,g}});
+}
+function place(){
+ const svg=$('globeSvg');if(!svg||typeof projectSphere!=='function')return;
+ dots.forEach(d=>{const p=projectSphere(d.a.lat,d.a.lng);if(!p){d.g.remove();return}if(d.g.parentNode!==svg)svg.appendChild(d.g);d.g.setAttribute('transform',`translate(${p.x} ${p.y})`)});
+}
+if(typeof syncDots==='function'){const base=syncDots;syncDots=function(){base();place()}}
+function fly(lat,lng){
+ const r=Math.PI/180,x=Math.cos(lat*r)*Math.sin(lng*r),y=Math.sin(lat*r),z=Math.cos(lat*r)*Math.cos(lng*r);
+ $('globeStage').scrollIntoView({behavior:'smooth',block:'center'});
+ setTimeout(()=>{yaw=lastYaw=Math.atan2(-x,z)+.001;pitch=lastPitch=Math.atan2(y,Math.hypot(x,z));vYaw=vPitch=0;glide=null;intro=null;idleAt=performance.now()+12000;drawGlobe();wake()},350);
+}
+function pick(key){const a=areas.find(x=>x.key===key),r=$('locResult');if(!a||!r)return;r.classList.add('found');
+ r.innerHTML=`<strong>${esc(a.name)}, ${esc(a.country)}</strong>: ${a.list.length} registered field${a.list.length===1?'':'s'}<br><button type="button" class="fl-btn" id="flSee">See these fields</button>`;
+ $('flSee').onclick=()=>{areaKey=key;$('flSearch').value='';list();window.MGRTab&&MGRTab('fields')}}
+function redraw(){const svg=$('globeSvg');dots.forEach(d=>d.g.remove());group();buildDots();list();banner();if(svg)place();fillSelect()}
+
+/* Field choice on the official fixture form */
+function fillSelect(){
+ const form=$('v84FixtureForm');if(!form)return;let s=form.elements.field;
+ if(!s){form.elements.venue.closest('label').insertAdjacentHTML('beforebegin','<label>Registered field<select name="field"></select></label>');s=form.elements.field;
+  s.addEventListener('change',()=>{const f=fields.find(x=>x.id===s.value);if(f)form.elements.venue.value=f.name+(f.town?', '+f.town:'')})}
+ const old=s.value;s.innerHTML='<option value="">Not at a registered field</option>'+fields.map(f=>`<option value="${esc(f.id)}">${esc(f.name)} (${esc(f.region)})</option>`).join('');s.value=old;
+}
+
+async function load(){
+ if(!db()){state='error';list();return}
+ try{
+  const [a,b]=await Promise.all([db().from('mgr_fields').select('*').eq('active',true).limit(1000),db().from('mgr_competition_fixtures').select('id,fixture_title,scheduled_at,status,field_id').not('field_id','is',null).limit(200)]);
+  if(a.error)throw a.error;fields=a.data||[];fixtures=b.error?[]:b.data||[];state='ready';
+ }catch(e){console.warn('MGR fields',e.message||e);state='error'}
+ redraw();
+}
+
+/* officials: add and edit */
+const form=$('flForm');
+function edit(f){
+ if(!admin()){say('Only authorised officials can add or edit fields.');return}
+ form.reset();form.elements.id.value=f?f.id:'';if(f)['name','country','region','town','address','lat','lng','sports','surface','capacity','about'].forEach(k=>form.elements[k].value=f[k]??'');
+ $('flMsg').textContent='';form.hidden=false;if($('fdDlg').open)$('fdDlg').close();form.scrollIntoView({behavior:'smooth'});
+}
+$('flPen').onclick=()=>form.hidden?edit():form.hidden=true;
+$('flCancel').onclick=()=>form.hidden=true;
+$('flHere').onclick=()=>{if(!navigator.geolocation){$('flMsg').textContent='This phone cannot give its location.';return}$('flMsg').textContent='Finding your location…';navigator.geolocation.getCurrentPosition(p=>{form.elements.lat.value=p.coords.latitude.toFixed(6);form.elements.lng.value=p.coords.longitude.toFixed(6);$('flMsg').textContent='Location added.'},()=>$('flMsg').textContent='Location was not allowed. Use "Find from address".',{enableHighAccuracy:true,timeout:15000})};
+$('flFind').onclick=async()=>{const q=['address','town','region','country'].map(k=>form.elements[k].value.trim()).filter(Boolean).join(', ');if(!q){$('flMsg').textContent='Enter the address first.';return}$('flMsg').textContent='Searching…';
+ try{const r=await (await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q))).json();if(!r.length)throw 0;form.elements.lat.value=(+r[0].lat).toFixed(6);form.elements.lng.value=(+r[0].lon).toFixed(6);$('flMsg').textContent='Found: '+r[0].display_name+'. Check this is right.'}catch(_){$('flMsg').textContent='Address not found. Try the town only, or use your location at the field.'}};
+async function shrink(file){const img=await createImageBitmap(file),k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('Photo could not be read.')),'image/jpeg',.82))}
+form.onsubmit=async e=>{e.preventDefault();if(!admin()||!db())return;const v=form.elements,btn=form.querySelector('[type=submit]'),lat=Number(v.lat.value),lng=Number(v.lng.value);
+ if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180){$('flMsg').textContent='Check the latitude and longitude.';return}
+ const row={name:v.name.value.trim(),country:v.country.value.trim(),region:v.region.value.trim(),town:v.town.value.trim(),address:v.address.value.trim(),lat,lng,sports:v.sports.value.trim(),surface:v.surface.value.trim(),capacity:v.capacity.value===''?null:Number(v.capacity.value),about:v.about.value.trim()};
+ btn.disabled=true;$('flMsg').textContent='Saving…';
+ try{const file=v.photo.files[0];if(file){const path=crypto.randomUUID()+'.jpg',up=await db().storage.from('mgr-fields').upload(path,await shrink(file),{contentType:'image/jpeg'});if(up.error)throw up.error;row.photo_path=path}
+  const r=v.id.value?await db().from('mgr_fields').update(row).eq('id',v.id.value):await db().from('mgr_fields').insert(row);if(r.error)throw r.error;
+  form.hidden=true;say('Field saved.','ok');await load();
+ }catch(err){$('flMsg').textContent='Not saved: '+(err.message||err)}finally{btn.disabled=false}};
+
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('#mgrFields [data-area],#mgrFields [data-field],#mgrVenue [data-field],#mgrVenue [data-globe],#fdDlg button');if(!t)return;const d=t.dataset;
+ if(d.area!==undefined){areaKey=d.area;list()}
+ else if(d.field)open(d.field);
+ else if(d.globe){const f=fields.find(x=>x.id===d.globe);if($('fdDlg').open)$('fdDlg').close();if(f){areaKey=keyOf(f);list();fly(f.lat,f.lng)}}
+ else if(d.edit)edit(fields.find(x=>x.id===d.edit));
+ else if(d.hide){if(!admin()||!confirm('Remove this field from the site?'))return;const r=await db().from('mgr_fields').update({active:false}).eq('id',d.hide);if(r.error){say('Not removed: '+r.error.message,'error');return}$('fdDlg').close();load()}
+ else if('close' in d)$('fdDlg').close();
+});
+$('flSearch').addEventListener('input',()=>{areaKey='';list()});
+/* the globe search box also finds fields and areas */
+$('locGo')?.addEventListener('click',e=>{const q=$('locInput').value.trim().toLowerCase();if(!q)return;const f=fields.find(x=>[x.name,where(x)].join(' ').toLowerCase().includes(q));if(!f)return;e.stopImmediatePropagation();pick(keyOf(f));fly(f.lat,f.lng)},true);
+$('v84FixtureRefresh')?.addEventListener('click',load);
+window.addEventListener('mgr-auth-ready',()=>setTimeout(load,300));
+setTimeout(load,1200);
+window.MGRFieldsRefresh=load;
+})();
+</script>
+<style id="mgr-tickets-css">
+#compTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:min(94vw,640px);margin:0 auto 14px;padding:4px;position:sticky;top:0;z-index:12;flex:none;background:var(--v-plate);border:1px solid var(--v-line);border-radius:16px}
+#compTabs button{min-height:44px;border-radius:12px;font:700 .8rem 'Manrope',sans-serif;color:var(--muted)}
+#compTabs button[aria-selected="true"]{background:var(--v-silver);color:var(--v-on-silver)}
+.comp-panel{width:100%;flex:none}.comp-panel[hidden]{display:none!important}
+#panel-fixtures #mgrV84CompetitionIdentity{margin-top:0}
+#mgrTickets{width:min(94vw,640px);margin:0 auto 18px;background:var(--v-plate);border:1px solid var(--v-line);border-radius:20px;box-shadow:var(--v-shadow);color:var(--text);text-align:left}
+.tk-card{border:1px solid var(--v-line);background:var(--v-raise);border-radius:14px;padding:12px;margin-top:8px}
+.tk-card .tk-code{font:800 1.15rem ui-monospace,monospace;letter-spacing:.06em;word-break:break-all}
+#mgrTickets form{display:grid;gap:9px;margin-top:10px}#mgrTickets form[hidden],#tkTools[hidden]{display:none}
+#mgrTickets label{display:grid;gap:4px;font-size:.8rem;font-weight:700}
+#mgrTickets input:not([type=checkbox]),#mgrTickets select{width:100%;background:var(--v-raise);border:1px solid var(--v-line);color:var(--text);padding:8px 12px;font-family:inherit}
+#mgrTickets select option{color:#111}
+#mgrTickets .tk-check{display:flex;gap:8px;align-items:center}
+</style>
+<script id="mgr-tickets-js">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const db=()=>typeof mgrSupabase!=='undefined'?mgrSupabase:null;
+const me=()=>typeof currentUser!=='undefined'?currentUser:null;
+const admin=()=>typeof mgrIsAdminRole==='function'&&mgrIsAdminRole();
+const say=(m,k)=>typeof mgrFeedback==='function'?mgrFeedback(m,k||'info'):alert(m);
+
+/* one tab per job on the Competitions page */
+const inner=document.querySelector('#pageCompetitions .page-inner'),arena=$('mgrArena'),fx=$('mgrV84CompetitionIdentity'),fl=$('mgrFields');
+if(!inner||!arena||!fx||!fl)return;
+const TABS=[['challenges','Challenges',arena],['fixtures','Fixtures',fx],['fields','Fields',fl],['tickets','Tickets',null]];
+const bar=document.createElement('div');bar.id='compTabs';bar.setAttribute('role','tablist');inner.prepend(bar);
+TABS.forEach(([k,label,node])=>{bar.insertAdjacentHTML('beforeend',`<button type="button" role="tab" id="tab-${k}" aria-controls="panel-${k}" data-tab="${k}">${label}</button>`);
+ const p=document.createElement('div');p.className='comp-panel';p.id='panel-'+k;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab-'+k);inner.appendChild(p);if(node)p.appendChild(node)});
+function show(k){TABS.forEach(([n])=>{$('panel-'+n).hidden=n!==k;$('tab-'+n).setAttribute('aria-selected',n===k)});if(k==='tickets')load()}
+bar.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){show(b.dataset.tab);$('pageCompetitions').scrollTop=0}});
+window.MGRTab=k=>{show(k);if(typeof scrollToPage==='function')scrollToPage('pageCompetitions');else $('pageCompetitions').scrollIntoView();$('pageCompetitions').scrollTop=0};
+
+$('panel-tickets').innerHTML=`<section id="mgrTickets" aria-labelledby="tkTitle"><div class="fl-pad">
+<div class="fl-head"><div><h2 id="tkTitle">Tickets</h2><p>Get tickets for official MGR fixtures.</p></div><button type="button" class="pen-btn" id="tkPen" aria-label="Manage tickets">🖊</button></div>
+<div id="tkTools" hidden>
+<form id="tkNew"><h3>Add a ticket</h3><label>Fixture<select name="fixture" required></select></label><label>Ticket name<input name="name" required minlength="2" maxlength="80" placeholder="Regular, VIP, Student"></label><label>Price (0 for free)<input name="price" type="number" min="0" step="0.01" value="0" required></label><label>Currency<input name="currency" value="NGN" maxlength="3" required></label><label>How many<input name="quantity" type="number" min="1" required></label><label class="tk-check"><input type="checkbox" name="on_sale">Put on sale now</label><button class="fl-btn main">Save ticket</button></form>
+<form id="tkGate"><h3>Check a ticket</h3><label>Ticket code<input name="code" required placeholder="MGR-…" autocapitalize="characters"></label><div class="fl-acts"><button class="fl-btn" name="act" value="paid">Confirm payment</button><button class="fl-btn main" name="act" value="used">Admit</button><button class="fl-btn" name="act" value="cancelled">Cancel ticket</button></div><p id="tkGateMsg" role="status"></p></form></div>
+<div id="tkSale"><p>Loading tickets…</p></div><h3 style="margin-top:16px">My tickets</h3><div id="tkMine"></div></div></section>`;
+
+let types=[],fixtures=[];
+const money=(n,c)=>+n===0?'Free':c+' '+Number(n).toLocaleString(undefined,{minimumFractionDigits:+n%1?2:0});
+const fix=id=>fixtures.find(f=>String(f.id)===String(id));
+const over=f=>f&&f.scheduled_at&&Date.parse(f.scheduled_at)<Date.now()-21600000;
+const title=id=>{const f=fix(id);return f?f.fixture_title+(f.scheduled_at?', '+new Date(f.scheduled_at).toLocaleDateString(undefined,{dateStyle:'medium'}):''):'Fixture'};
+async function load(){
+ if(!db()){$('tkSale').innerHTML='<p>Tickets could not be loaded. Check your connection.</p>';return}
+ const [t,f]=await Promise.all([db().rpc('mgr_ticket_list'),db().from('mgr_competition_fixtures').select('id,fixture_title,scheduled_at,status').limit(200)]);
+ fixtures=f.data||[];
+ if(t.error){$('tkSale').innerHTML='<div class="tk-card">Coming soon. Tickets are not on sale yet.</div>';types=[]}else{types=t.data||[];sale()}
+ $('tkNew').elements.fixture.innerHTML='<option value="">Choose a fixture</option>'+fixtures.filter(x=>!over(x)).map(x=>`<option value="${esc(x.id)}">${esc(title(x.id))}</option>`).join('');
+ mine();
+}
+function sale(){
+ window.MGRTicketsLive=types.some(t=>t.on_sale&&!over(fix(t.fixture_id)));window.dispatchEvent(new Event('mgr-tickets-state'));
+ const list=types.filter(t=>(t.on_sale||admin())&&!over(fix(t.fixture_id)));
+ $('tkSale').innerHTML=list.length?list.map(t=>`<div class="tk-card"><strong>${esc(title(t.fixture_id))}</strong><p>${esc(t.name)}: <strong>${esc(money(t.price,t.currency))}</strong>. ${t.remaining>0?esc(t.remaining)+' left':'Sold out'}${t.on_sale?'':'. Not on sale'}</p><div class="fl-acts">${t.on_sale&&t.remaining>0?`<button type="button" class="fl-btn main" data-buy="${esc(t.id)}">${+t.price?'Reserve':'Get free ticket'}</button>`:''}${admin()?`<button type="button" class="fl-btn" data-sale="${esc(t.id)}">${t.on_sale?'Stop sales':'Start sales'}</button>`:''}</div></div>`).join(''):'<div class="tk-card">Coming soon. Tickets are not on sale yet.</div>';
+}
+async function mine(){
+ const box=$('tkMine'),u=me();if(!u){box.innerHTML='<p>Sign in to see your tickets.</p>';return}
+ const r=await db().from('mgr_ticket_orders').select('id,code,type_id,buyer_name,qty,total,currency,status,created_at').eq('user_id',u.id).order('created_at',{ascending:false}).limit(50);
+ if(r.error||!r.data?.length){box.innerHTML='<p>You have no tickets.</p>';return}
+ const word={reserved:'Reserved, not yet paid. An official must confirm payment within 48 hours.',paid:'Confirmed. Show this code at the gate.',used:'Used',cancelled:'Cancelled'};
+ box.innerHTML=r.data.map(o=>{const t=types.find(x=>x.id===o.type_id);return `<div class="tk-card"><p>${esc(t?title(t.fixture_id)+', '+t.name:'Ticket')}</p><div class="tk-code">${esc(o.code)}</div><p>${esc(o.buyer_name)}, ${esc(o.qty)} ticket${o.qty>1?'s':''}, ${esc(money(o.total,o.currency))}</p><p>${esc(word[o.status]||o.status)}</p>${o.status==='reserved'?`<div class="fl-acts"><button type="button" class="fl-btn" data-cancel="${esc(o.id)}">Cancel reservation</button></div>`:''}</div>`}).join('');
+}
+function buy(id,card){
+ if(!me()){if(typeof requireLogin==='function')requireLogin();else say('Sign in to get a ticket.');return}
+ const old=card.querySelector('form');if(old){old.remove();return}
+ card.insertAdjacentHTML('beforeend','<form><label>Name on the ticket<input name="who" required minlength="2" maxlength="100"></label><label>How many<input name="qty" type="number" min="1" max="10" value="1" required></label><button class="fl-btn main">Confirm</button></form>');
+ const f=card.querySelector('form');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;
+  const r=await db().rpc('mgr_buy_ticket',{p_type:id,p_qty:Number(f.elements.qty.value),p_name:f.elements.who.value});
+  if(r.error){say(r.error.message,'error');b.disabled=false;return}say('Your ticket is in "My tickets".','ok');load()};
+}
+$('mgrTickets').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-buy],[data-sale],[data-cancel]');if(!b)return;
+ if(b.dataset.buy)return buy(b.dataset.buy,b.closest('.tk-card'));
+ b.disabled=true;let r;
+ if(b.dataset.sale){const t=types.find(x=>x.id===b.dataset.sale);r=await db().from('mgr_ticket_types').update({on_sale:!t.on_sale}).eq('id',t.id)}
+ else r=await db().rpc('mgr_cancel_ticket',{p_order:b.dataset.cancel});
+ if(r.error)say(r.error.message,'error');load();
+});
+$('tkPen').onclick=()=>{if(!admin()){say('Only authorised officials can manage tickets.');return}$('tkTools').hidden=!$('tkTools').hidden;sale()};
+$('tkNew').onsubmit=async e=>{e.preventDefault();if(!admin())return;const f=e.currentTarget,v=f.elements;
+ const r=await db().from('mgr_ticket_types').insert({fixture_id:v.fixture.value,name:v.name.value.trim(),price:Number(v.price.value),currency:v.currency.value.trim().toUpperCase(),quantity:Number(v.quantity.value),on_sale:v.on_sale.checked});
+ if(r.error){say('Not saved: '+r.error.message,'error');return}f.reset();say('Ticket saved.','ok');load()};
+$('tkGate').onsubmit=async e=>{e.preventDefault();if(!admin())return;const f=e.currentTarget,act=e.submitter?.value;if(!act)return;
+ if(act==='cancelled'&&!confirm('Cancel this ticket?'))return;
+ const r=await db().rpc('mgr_set_ticket',{p_code:f.elements.code.value,p_status:act}),o=r.data;
+ $('tkGateMsg').textContent=r.error?r.error.message:`${({paid:'Payment confirmed',used:'Admit',cancelled:'Cancelled'})[act]}: ${o.buyer_name}, ${o.qty} ticket(s).`;load()};
+window.addEventListener('mgr-auth-ready',()=>setTimeout(load,300));
+show('challenges');
+setTimeout(load,1500);
+})();
+</script>
+<style id="mgr-soon-css">
+.soon-tag{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:99px;border:1px solid rgba(255,196,107,.6);color:var(--v-gold);font:800 .58rem/1.4 'Manrope',sans-serif;letter-spacing:.02em;-webkit-text-fill-color:currentColor;vertical-align:middle}
+body.light-mode .soon-tag{color:#8a5600;border-color:rgba(138,86,0,.45)}
+.bn-donate{position:relative}.bn-donate>.soon-tag{position:absolute;top:1px;right:0;margin:0;font-size:.5rem;padding:0 5px;background:var(--v-plate)}
+#compTabs .soon-tag{display:block;width:max-content;margin:1px auto 0;font-size:.52rem;padding:0 5px}
+#navDrawer .soon-head{margin:18px 12px 4px;font:800 .82rem 'Manrope',sans-serif;color:var(--muted)}
+#navDrawer .nav-link.soon-link{opacity:.78}#navDrawer .nav-link.soon-link .soon-tag{margin-left:auto}#navDrawer .nav-link.soon-link .lock-mark{display:none}
+#soonDlg{width:min(94vw,460px);max-height:86dvh;margin:auto;padding:0;border:1px solid var(--v-line);border-radius:20px;background:var(--v-plate);color:var(--text);overflow:auto}
+#soonDlg::backdrop{background:rgba(3,5,12,.75)}
+#soonDlg ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+#soonDlg li{border:1px solid var(--v-line);background:var(--v-raise);border-radius:14px;padding:11px 13px}
+#soonDlg li.now{border-color:var(--v-gold)}
+#soonDlg li b{display:block;font-size:.92rem}#soonDlg li span{display:block;color:var(--muted);font-size:.8rem;margin-top:2px;line-height:1.45}
+html body #mgrDonateModal h2{padding-right:0}html body #mgrDonateModal :is([class*=kicker],[class*=eyebrow],h2+p:first-of-type),html body #mgrDonateModal h2~*:not(p){max-width:100%}html body #mgrDonateModal *:has(+h2){padding-right:44px;letter-spacing:.03em;text-transform:none}
+.soon-note{margin:10px 0;padding:11px 13px;border:1px solid rgba(255,196,107,.55);border-radius:12px;font-size:.84rem;line-height:1.5;text-align:left}
+#mgrDonateModal :is(label,input,select,.donate-choices,.donate-stat-grid,.donate-stat,.donate-coming,#mgrDonateContinue){display:none!important}
+</style>
+<dialog id="soonDlg" aria-labelledby="soonTitle"><div class="fl-pad"><h2 id="soonTitle">Coming soon</h2><p>These are being prepared and are not open yet.</p><ul id="soonList"></ul><div class="fl-acts"><button type="button" class="fl-btn main" id="soonClose">Close</button></div></div></dialog>
+<script id="mgr-soon-js">
+(function(){
+'use strict';
+/* THE LIST. When a feature goes live, delete its line here and it returns to normal everywhere. */
+const SOON=[
+ {k:'tickets',name:'Tickets',text:'Book seats for official fixtures.'},
+ {k:'donate',name:'Online donations',text:'Giving will open once secure payment is connected.',sel:'[data-open="mgrDonateModal"]',note:'#mgrDonateModal'},
+ {k:'market',name:'Multiverse Marketplace',text:'Uniforms, gifts and learning materials.',sel:'[data-open="marketplaceModal"]',note:'#marketplaceModal'},
+ {k:'ei',name:'AI / EI, ask or learn',text:'Guided answers and research help.',sel:'#eiPromoBar,[data-open="eiModal"]',note:'#eiModal'},
+ {k:'attendance',name:'Attendance',text:'Records of who was present.',sel:'#navDrawer a[href="#page6"],#attendanceBtn'},
+ {k:'facebook',name:'MGR on Facebook',text:'Our page is not open yet.',sel:'#mgrFacebook'},
+ {k:'more',name:'Foundation, bonds, trips and cars',text:'Planned programmes. Details will be announced.'}
+];
+const $=id=>document.getElementById(id);
+const admin=()=>typeof mgrIsAdminRole==='function'&&mgrIsAdminRole();
+const tag=()=>{const s=document.createElement('span');s.className='soon-tag';s.textContent='Soon';return s};
+const mark=el=>{if(el&&!el.querySelector(':scope>.soon-tag'))el.appendChild(tag())};
+const live=k=>k==='tickets'&&window.MGRTicketsLive;
+function openList(k){
+ $('soonList').innerHTML=SOON.filter(x=>!live(x.k)).map(x=>`<li${x.k===k?' class="now"':''}><b>${x.name}</b><span>${x.text}</span></li>`).join('');
+ if(!$('soonDlg').open)$('soonDlg').showModal();
+ $('soonList').querySelector('.now')?.scrollIntoView({block:'nearest'});
+}
+$('soonClose').onclick=()=>$('soonDlg').close();
+
+/* menu: unready items move under one "Coming soon" heading */
+const drawer=$('navDrawer'),head=document.createElement('p');head.className='soon-head';head.textContent='Coming soon';
+const moved=['[data-open="marketplaceModal"]','a[href="#page6"]'].map(s=>drawer?.querySelector(s)).filter(Boolean);
+if(drawer&&moved.length){const out=$('signOutLink'),at=out&&out.parentElement===drawer?out:null;drawer.insertBefore(head,at);
+ moved.forEach(a=>{a.classList.add('soon-link');drawer.insertBefore(a,at);mark(a)});
+ const all=document.createElement('button');all.type='button';all.className='nav-link soon-link';all.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>See everything coming';all.onclick=()=>openList();drawer.insertBefore(all,at)}
+
+/* home: two unready shortcuts become one tidy row */
+const ei=$('eiPromoBar'),mk=document.querySelector('.promo-bar[data-open="marketplaceModal"]');
+if(ei){const row=document.createElement('button');row.type='button';row.className='promo-bar';row.id='soonBar';
+ row.innerHTML='<span class="promo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span class="promo-text"><b>Coming soon</b><small>Marketplace, AI / EI, tickets and more</small></span><span class="promo-arrow">→</span>';
+ row.onclick=()=>openList();ei.after(row);ei.hidden=true;ei.style.display='none';if(mk){mk.hidden=true;mk.style.display='none'}}
+
+document.querySelectorAll('#mgrDonateModal *').forEach(el=>{if(!el.children.length&&/donate anonymously\?/i.test(el.textContent))el.style.display='none'});
+SOON.forEach(x=>{
+ if(x.sel)document.querySelectorAll(x.sel).forEach(el=>{if(!el.classList.contains('promo-bar')&&el.id!=='mgrFacebook')mark(el)});
+ if(x.note){const m=document.querySelector(x.note),box=m?.querySelector('h2')||m?.querySelector('h3');if(box)box.insertAdjacentHTML('afterend',`<p class="soon-note"><strong>Coming soon.</strong> ${x.text}</p>`)}
+});
+
+/* visitors get the coming-soon list; signed-in officials can still open a feature to prepare it */
+window.addEventListener('click',e=>{
+ const x=SOON.find(x=>x.sel&&e.target.closest(x.sel));if(!x||admin())return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(e.target.closest('#navDrawer'))$('hamburgerBtn')?.click();
+ openList(x.k);
+},true);
+
+/* Tickets loses its badge by itself once something is on sale */
+function tickets(){const t=$('tab-tickets');if(!t)return;const s=t.querySelector('.soon-tag');if(window.MGRTicketsLive)s?.remove();else mark(t);
+ const b=$('soonBar')?.querySelector('small');if(b)b.textContent=window.MGRTicketsLive?'Marketplace, AI / EI and more':'Marketplace, AI / EI, tickets and more'}
+window.addEventListener('mgr-tickets-state',tickets);tickets();
+})();
+</script>
 </body>
 </html>
