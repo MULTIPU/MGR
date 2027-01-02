@@ -1909,11 +1909,11 @@ body.light-mode #mgrPathways li em{color:#8a5600}
 <div class="page-inner mrg-attendance-page">
 <h2 class="page-heading">Attendance</h2>
 <p class="page-sub">Every presence counted.</p>
-<button class="mrg-v30-attendance-btn" id="attendanceBtn" type="button">
-<span>ATTENDANCE</span>
-<small>Attendance records</small>
+<button class="mrg-v30-attendance-btn" id="attendanceBtn" type="button" onclick="location.href='attendance.html'">
+<span>ATTENDANCE &amp; RANKING</span>
+<small>Staff check-in and medal positions</small>
 </button>
-<div class="mrg-v30-attendance-note" id="attendanceNote"></div>
+
 </div>
 </section>
 </main>
@@ -2002,7 +2002,7 @@ body.light-mode #mgrPathways li em{color:#8a5600}
 <label class="donate-field" for="mgrDonateAmount">Your intended contribution amount</label>
 <input id="mgrDonateAmount" inputmode="decimal" type="number" min="1" step="0.01" placeholder="Enter amount" aria-label="Intended donation amount" />
 <label class="donate-field" for="mgrDonateCurrency">Currency</label>
-<select id="mgrDonateCurrency" aria-label="Donation currency"><option value="NGN">NGN — Nigerian naira</option><option value="USD">USD — US dollar</option><option value="GBP">GBP — British pound</option><option value="EUR">EUR — Euro</option></select>
+<select id="mgrDonateCurrency" aria-label="Donation currency"><option value="NGN">NGN — Nigerian naira</option></select>
 <div class="donate-field" role="group" aria-labelledby="mgrDonateAnonymousLabel">
 <span id="mgrDonateAnonymousLabel">Would you like to donate anonymously?</span>
 <div class="donate-choices">
@@ -2016,8 +2016,10 @@ body.light-mode #mgrPathways li em{color:#8a5600}
 <strong>Coming soon at MGR</strong>
 <p>NGO / foundation developments, MGR bonds, educational trips, travel opportunities, cars and other planned programmes. These initiatives will be announced when officially ready.</p>
 </div>
-<button class="donate-disabled" id="mgrDonateContinue" type="button" disabled>Donations opening soon</button>
-<p class="donate-footnote">Payment collection is not active yet. MGR is preparing a suitable payment provider. No payment will be requested or recorded from this preview. Private payment details will not be displayed publicly.</p>
+<label class="donate-field" for="mgrDonateEmail">Email for your receipt</label>
+<input id="mgrDonateEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+<button id="mgrPay" type="button" style="padding:13px;border-radius:11px;border:0;background:var(--gold);color:#0b1020;font-weight:800">Donate with Paystack (TEST)</button>
+<p class="donate-footnote">Test mode: use Paystack test cards only. No real money moves.</p>
 </section>
 <div class="modal" id="aboutModal">
 <button class="modal-close" data-close="" type="button">×</button>
@@ -2750,9 +2752,6 @@ document.getElementById("adminRequestChoice").addEventListener("click", ()=>{
  }
  radios.forEach(r=>r.addEventListener('change',sync));
  sync();
- document.getElementById('mgrDonateContinue')?.addEventListener('click',()=>{
-   window.mgrFeedback&&window.mgrFeedback('MGR donations are not accepting payments yet. Payment-provider setup is still required.','info');
- });
 })();
 document.querySelectorAll("[data-open]").forEach(btn=>{
   if (btn.closest("#navDrawer")) return; // already handled
@@ -3577,11 +3576,7 @@ mgrClockCenter.addEventListener("click", (e)=>{
 });
 
 /* ===================== ATTENDANCE / RANK WORKFLOW ===================== */
-const attendanceBtn = document.getElementById("attendanceBtn");
-if (attendanceBtn) attendanceBtn.addEventListener("click", () => {
-  if (typeof openAwardsSoftware === "function") { openAwardsSoftware(); mgrFeedback("MGR recognition software opened.", "ok"); }
-  else { mgrFeedback("MGR recognition software is unavailable.", "error"); }
-});
+
 
 /* ===================== LOVELY MEMORY ===================== */
 const memoryBtn = document.getElementById("memoryBtn");
@@ -8284,7 +8279,6 @@ const SOON=[
  {k:'donate',name:'Online donations',text:'Giving will open once secure payment is connected.',sel:'[data-open="mgrDonateModal"]',note:'#mgrDonateModal'},
  {k:'market',name:'Multiverse Marketplace',text:'Uniforms, gifts and learning materials.',sel:'[data-open="marketplaceModal"]',note:'#marketplaceModal'},
  {k:'ei',name:'AI / EI, ask or learn',text:'Guided answers and research help.',sel:'#eiPromoBar,[data-open="eiModal"]',note:'#eiModal'},
- {k:'attendance',name:'Attendance',text:'Records of who was present.',sel:'#navDrawer a[href="#page6"],#attendanceBtn'},
  {k:'facebook',name:'MGR on Facebook',text:'Our page is not open yet.',sel:'#mgrFacebook'},
  {k:'more',name:'Foundation, bonds, trips and cars',text:'Planned programmes. Details will be announced.'}
 ];
@@ -8576,5 +8570,25 @@ document.addEventListener('visibilitychange',check);
 #commentsModal #commentsStars button{color:#8b93ab!important;-webkit-text-fill-color:#8b93ab;opacity:1}
 #commentsModal #commentsStars button.is-active{color:#d99400!important;-webkit-text-fill-color:#d99400}
 </style>
+<script src="https://js.paystack.co/v2/inline.js"></script>
+<script id="mgr-pay-js">
+(function(){
+var KEY='pk_test_0f311740eb68a4c8028898ca865824d225d51549'; // public key only
+var $=function(i){return document.getElementById(i)};
+$('mgrPay').addEventListener('click',async function(){
+ var amount=Number($('mgrDonateAmount').value),email=$('mgrDonateEmail').value.trim();
+ if(!(amount>=100))return alert('Enter at least ₦100.');
+ if(!/^\S+@\S+\.\S+$/.test(email))return alert('Enter a valid email.');
+ if(typeof PaystackPop==='undefined')return alert('Paystack did not load. Check your connection.');
+ var ref='MGR-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+ var anon=document.querySelector('input[name="mgrDonateAnonymous"]:checked').value==='yes';
+ try{await mgrSupabase.from('mgr_payments').insert({reference:ref,email:email,amount_kobo:Math.round(amount*100),display_name:anon?null:$('mgrDonateDisplayName').value.trim()})}catch(e){}
+ document.querySelector('#mgrDonateModal [data-close]').click();
+ new PaystackPop().newTransaction({key:KEY,email:email,amount:Math.round(amount*100),currency:'NGN',reference:ref,
+  onSuccess:function(){alert('Test payment completed. Reference: '+ref)},
+  onCancel:function(){alert('Payment cancelled.')}});
+});
+})();
+</script>
 </body>
 </html>
